@@ -1,0 +1,50 @@
+<project version="4">
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/bg_button.xml" value="0.138" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/bg_rectangle.xml" value="0.138" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/bg_rectangle_2.xml" value="0.191" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/bg_search.xml" value="0.1815" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/bg_splash.xml" value="0.121" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/ic_arrow_down_16.xml" value="0.1625" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/ic_avater.xml" value="0.121" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/ic_empty.xml" value="0.1815" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/ic_more_vert_24.xml" value="0.138" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/drawable/ic_preview_18.xml" value="0.191" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/abc.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/activity_assigned.xml" value="0.18" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/activity_assigned_task.xml" value="0.16" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/activity_home.xml" value="0.22" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/activity_login.xml" value="0.18" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/dl_loading.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/dl_task_detail.xml" value="0.25" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/error.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/flipper_assigned_task_page1.xml" value="0.25" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/flipper_assigned_task_page2.xml" value="0.25" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/flipper_assigned_task_page3.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/flipper_assigned_task_page4.xml" value="0.2" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/image_holder.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/item_sp_option.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/item_sub_problem.xml" value="0.33" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/item_ticket.xml" value="0.25" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/layout/toolbar.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/menu/menu.xml" value="0.20416666666666666" />
+        <entry key="..\:/Android Studio Projects/Live project/RELeService/app/src/main/res/menu/popup.xml" value="0.20416666666666666" />
+      </map>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" project-jdk-name="jbr-17" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/build/classes" />
+  </component>
+  <component name="ProjectType">
+    <option name="id" value="Android" />
+  </component>
+  <component name="VisualizationToolProject">
+    <option name="state">
+      <ProjectState>
+        <option name="scale" value="0.05013215859030837" />
+      </ProjectState>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,27 @@
+package com.prangroup.mis.rele_service.dashboard
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.prgmis.libservice.models.DepotResponse
+import com.prgmis.libservice.utils.ApiState
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
+
+class DashVM : ViewModel() {
+    private val depotResponseSF: MutableStateFlow<ApiState<DepotResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mDepotResponseSF: StateFlow<ApiState<DepotResponse>> = depotResponseSF
+
+    fun counter(
+        userId: String
+    ) = viewModelScope.launch {
+        depotResponseSF.value = ApiState.loading(null)
+        DashRepo.counter(userId).catch { e ->
+            depotResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            depotResponseSF.value = ApiState.success(it)
+        }
+    }
+}

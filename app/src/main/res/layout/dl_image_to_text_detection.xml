@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <!-- main container -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/mcv_main_container"
+        android:layout_width="@dimen/dl_message2_hw"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_48dp"
+        app:cardCornerRadius="@dimen/_16dp"
+        app:cardElevation="@dimen/_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/_16dp">
+
+            <ImageButton
+                android:id="@+id/ib_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4dp"
+                android:layout_marginEnd="@dimen/_4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/_null"
+                android:padding="@dimen/_8dp"
+                android:src="@drawable/ic_close_16"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/black" />
+            <!-- barcode -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_barcode_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ib_back">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/til_bar_code"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:endIconDrawable="@drawable/ic_camera_alt_24"
+                    app:endIconMode="custom"
+                    app:helperText="@string/helper_text_itt"
+                    app:helperTextTextColor="@color/purple_200"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto"
+                        android:hint="@string/serial_no"
+                        android:inputType="number"
+                        android:textIsSelectable="true"
+                        android:textSize="@dimen/_12sp"
+                        tools:ignore="TextContrastCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <!-- button save -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_ok"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:text="@string/ok"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/cl_barcode_container" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!-- top container -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/mcv_head"
+        android:layout_width="@dimen/dl_message_hw"
+        android:layout_height="@dimen/dl_message_hw"
+        app:cardBackgroundColor="@color/purple_700"
+        app:cardCornerRadius="40dp"
+        app:cardElevation="@dimen/_8dp"
+        app:layout_constraintBottom_toTopOf="@+id/mcv_main_container"
+        app:layout_constraintEnd_toEndOf="@+id/mcv_main_container"
+        app:layout_constraintStart_toStartOf="@+id/mcv_main_container"
+        app:layout_constraintTop_toTopOf="@+id/mcv_main_container"
+        app:strokeWidth="@dimen/_4dp">
+
+        <ImageView
+            android:layout_width="@dimen/_24dp"
+            android:layout_height="@dimen/_24dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/_null"
+            android:src="@drawable/ic_feedback_24"
+            app:tint="@color/white"
+            tools:ignore="ImageContrastCheck" />
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

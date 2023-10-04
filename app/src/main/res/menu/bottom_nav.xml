@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/checkFragment"
+        android:icon="@drawable/search_24"
+        android:title="@string/check" />
+    <item
+        android:id="@+id/regFragment"
+        android:icon="@drawable/ic_save_24"
+        android:title="@string/registration" />
+</menu>

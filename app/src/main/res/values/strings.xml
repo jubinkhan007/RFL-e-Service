@@ -1,0 +1,169 @@
+<resources>
+    <string name="app_name">REL e-Service</string>
+
+    <!-- TODO: LOGIN -->
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="remember_me">Remember me</string>
+    <string name="login">Login</string>
+    <string name="required">*required</string>
+    <string name="select_language">Select language</string>
+    <string name="english">english</string>
+    <string name="bangla">bangla</string>
+
+    <!-- TODO: HOME -->
+    <string name="assigned_task">Assigned Task</string>
+    <string name="completed_feedback">Completed Feedback</string>
+    <string name="pending_task">Pending Task</string>
+    <string name="issued_item">Those items that are approved</string>
+    <string name="requisition">Requisition</string>
+    <string name="pick_up">Pick up</string>
+    <string name="warranty">Warranty</string>
+    <string name="check">Check</string>
+    <string name="registration">Registration</string>
+    <string name="view">View</string>
+    <string name="logout">Logout</string>
+
+    <!-- TODO: TASK -->
+    <string name="search_by">ticket id or item name</string>
+    <string name="search_by_fg_id">search by id or item name</string>
+    <string name="search_by_ticket_id">search by ticket id</string>
+    <string name="serial_no_entry">Serial no. Entry</string>
+    <string name="serial_no_entry_details">By long-pressing that button\ndialog will be visible for\nentering the serial number</string>
+
+    <string name="dl_complain_detail">&lt;b>Ticket Id#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Product Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Problem#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Complain Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Status#&lt;/b> %s</string>
+    <string name="dl_complain_pending_detail">&lt;b>Ticket Id#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Product Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Problem#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Warranty Status#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Used Spare Parts#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Complain Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Purchase Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Remarks#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Status#&lt;/b> %s</string>
+    <string name="dl_pending_detail">&lt;b>Ticket Id#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Product Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Problem#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Purchase Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Status#&lt;/b> %s</string>
+    <string name="dl_assign_detail">&lt;b>Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Zone#&lt;/b> %s</string>
+    <string name="dl_customer_detail">&lt;b>Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Mobile No#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Address#&lt;/b> %s</string>
+    <!-- TODO: ASSIGNED TASK -->
+    <string name="page">Page %s</string>
+    <string name="customer_details">CUSTOMER DETAILS</string>
+    <string name="ticket_id">Ticket id</string>
+    <string name="contact_no">Contact no</string>
+    <string name="name">Name</string>
+    <string name="location">Location</string>
+
+    <string name="item_details">ITEM DETAILS</string>
+    <string name="barcode">Barcode</string>
+    <string name="brand_name">Brand name</string>
+    <string name="group_name">Group name</string>
+    <string name="fg_name">Product name</string>
+    <string name="fg_code">Product code</string>
+
+    <string name="sales_info">SALES INFO</string>
+    <string name="sales_date">Sales date</string>
+    <string name="select_date">Select date</string>
+    <string name="warranty_status">Warranty status</string>
+    <string name="problem">PROBLEM</string>
+    <string name="actual">Actual</string>
+    <string name="sub">Sub</string>
+    <string name="solved">SOLVED</string>
+    <string name="assist">ASSIST</string>
+    <string name="by">by</string>
+    <string name="complain">COMPLAIN</string>
+    <string name="status">Status</string>
+    <string name="complain_type">Complain type</string>
+    <string name="remark">Remark</string>
+    <string name="browser">Browser</string>
+    <string name="upload">Upload</string>
+    <string name="solved_by">*This ticket has been solved by</string>
+    <string name="have_any_assistant">, If you have any assistant, please add their name</string>
+    <string name="transaction">TRANSACTION</string>
+    <string name="amount">Amount</string>
+    <string name="id">Id</string>
+
+    <string name="product_name">Product name</string>
+    <string name="complain_date">Complain date</string>
+    <string name="mobile_no">Mobile no</string>
+    <string name="address">Address</string>
+    <string name="assign">ASSIGN</string>
+    <string name="zone">Zone</string>
+
+    <string name="spare_part">SPARE PARTS</string>
+    <string name="discount">Discount</string>
+    <string name="percent">%</string>
+    <string name="discount_reason">Reason</string>
+    <string name="other_cost">OTHER COST</string>
+
+    <string name="select_sub_problems">Select sub problems</string>
+    <string name="message">Message</string>
+    <string name="no_data_found_for_this_barcode">No data found for this Barcode, Manual Entry is enabled. Please select the Brand Name and proceed further</string>
+    <string name="select">--- Select ---</string>
+    <!-- TODO: WARRANTY -->
+    <string name="product_info">PRODUCT INFO</string>
+    <string name="date">DATE</string>
+    <string name="other">OTHER</string>
+    <string name="distributor_id">Distributor id</string>
+    <string name="sales">Sales</string>
+    <string name="production">Production</string>
+    <string name="grade">Grade</string>
+    <string name="color">Color</string>
+    <string name="specification">Specification</string>
+    <string name="loading">loading …</string>
+    <string name="product_detail">&lt;b>Barcode#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Brand Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Model Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Sales Code#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Color#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Grade#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Weight#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Specification#&lt;/b> %s</string>
+    <string name="date_detail">&lt;b>Production#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Sales#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Warranty#&lt;/b> %s</string>
+    <!-- CD -->
+    <string name="_null">@null</string>
+    <!-- Button -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="exit">Exit</string>
+    <string name="save">Save</string>
+    <string name="update">Update</string>
+    <!-- TODO: ERROR/WARNING/SUCCESS -->
+    <string name="network_error">network error, please try again</string>
+    <string name="server_error">server is busy, please try again</string>
+    <string name="mobile_no_error">must be 11 digit</string>
+    <string name="without_camera_permission_error">Without camera permission you can\'t scan QR code</string>
+    <string name="barcode_scan_item_error">Please select Brand name, Group name, Product name and Product code</string>
+    <string name="sales_info_and_problem_error">Please select Sales date, Warranty status, Actual problem</string>
+    <string name="transaction_error">Please enter the amount in the transaction section</string>
+    <string name="complain_status_type_error">please select Complaint status and Type</string>
+    <string name="image_capture_error">image capture failed</string>
+    <string name="search_field_not_empty">Search field can\'t be empty</string>
+
+    <string name="unauthorized_access">unauthorized access,  please check your id and password</string>
+    <string name="data_not_found">data not found, please try again</string>
+    <string name="no_data_available">no data available</string>
+    <string name="scan_barcode_first">scan barcode first</string>
+
+    <string name="warning_exit">Are you sure you want to exit?</string>
+    <string name="helper_text_itt">* You can scan text, but it might not be accurate. (Just press the camera icon and take a close-up image.)\n* You can manually type the serial number</string>
+    <string name="successfully_send_for_approval">This request has been successfully sending for approval</string>
+    <!-- pick up -->
+    <string name="pickup_service_info">Pickup Service Info</string>
+    <string name="pickup_submit">Submit</string>
+    <string name="put_ticket_id_into_searchbox">Enter the ticket ID into the search box</string>
+    <string name="model_name">Model name</string>
+    <string name="problem_name">Problem name</string>
+    <string name="serial_no">Serial no</string>
+    <string name="purchase_date">Purchase date</string>
+    <string name="details">Details</string>
+    <string name="note">Note</string>
+    <string name="depot_name">Depot name</string>
+    <string name="depot">DEPOT</string>
+    <string name="send_for_approval">Send For Approval</string>
+    <string name="select_depot_name">Select depot name</string>
+    <string name="apply">Apply</string>
+    <string name="pending_pickup">Pending pickup</string>
+
+    <string name="pku_pending_complain_detail">&lt;b>Barcode#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Ticket Id#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Product Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Model Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Problem#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Complain Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Purchase Date#&lt;/b> %s</string>
+    <string name="pku_pending_depot_detail">&lt;b>Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Apply Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Note#&lt;/b> %s</string>
+    <!-- TODO: download apk -->
+    <string name="downloading">Downloading …</string>
+    <string name="title_download"> is downloading</string>
+    <string name="storage_access_required">Storage access is required to downloading the file</string>
+    <string name="storage_permission_denied">Storage permission request was denied</string>
+    <string name="no_link_found">The update link is not found</string>
+    <string name="call">Call</string>
+    <string name="sales_code">Sales code</string>
+    <string name="weight">Weight</string>
+    <string name="email">Email</string>
+
+    <!-- array -->
+    <string-array name="language">
+        <item>bangla</item>
+        <item>english</item>
+    </string-array>
+</resources>

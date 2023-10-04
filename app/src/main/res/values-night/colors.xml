@@ -1,0 +1,12 @@
+<resources>
+    <color name="new_dark_color">#e44b39</color>
+    <color name="new_light_color">#2d2121</color>
+    <color name="pending_dark_color">#574004</color>
+    <color name="pending_light_color">#211f12</color>
+    <color name="solved_dark_color">#006918</color>
+    <color name="solved_light_color">#17241d</color>
+
+    <color name="text_color">#FFFFFFFF</color>
+    <color name="text_sub_color">#F4F6F6</color>
+    <color name="bg_color">#373737</color>
+</resources>

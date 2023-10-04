@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.5" />
+    <!-- top part -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/guideline"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <!-- spare parts -->
+        <TextView
+            android:id="@+id/tv_spare"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:fontFamily="@font/roboto"
+            android:text="@string/spare_part"
+            android:textColor="@color/sub_text_color"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="TextContrastCheck" />
+        <!-- spare parts value -->
+        <TextView
+            android:id="@+id/tv_spare_value"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            android:fontFamily="@font/rubik"
+            android:textColor="@color/text_color"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="TextContrastCheck"
+            tools:text="Total: 2/1500" />
+        <!-- discount -->
+        <TextView
+            android:id="@+id/tv_discount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginBottom="@dimen/_8dp"
+            android:fontFamily="@font/roboto"
+            android:text="@string/discount"
+            android:textColor="@color/sub_text_color"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:ignore="TextContrastCheck" />
+        <!-- discount % -->
+        <EditText
+            android:id="@+id/edt_discount"
+            android:layout_width="@dimen/_54dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_16dp"
+            android:autofillHints=""
+            android:fontFamily="@font/rubik"
+            android:hint="@string/percent"
+            android:inputType="number"
+            android:textAlignment="center"
+            android:textSize="@dimen/_12sp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:ignore="TextContrastCheck" />
+        <!-- discount reason-->
+        <EditText
+            android:id="@+id/edt_discount_reason"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            android:autofillHints=""
+            android:fontFamily="@font/rubik"
+            android:gravity="top|start"
+            android:hint="@string/discount_reason"
+            android:inputType="text"
+            android:paddingStart="@dimen/_8dp"
+            android:textSize="@dimen/_12sp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/edt_discount"
+            app:layout_constraintStart_toEndOf="@+id/tv_discount"
+            tools:ignore="RtlSymmetry,TextContrastCheck" />
+        <!-- parts name -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_parts"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_8dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_spare">
+
+            <AutoCompleteTextView
+                android:id="@+id/act_parts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto"
+                android:hint="@string/name"
+                android:inputType="text"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                tools:ignore="LabelFor,TextContrastCheck,SpeakableTextPresentCheck,DuplicateSpeakableTextCheck,DuplicateSpeakableTextCheck" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <!-- names -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_parts"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_4dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            android:layout_marginBottom="@dimen/_4dp"
+            app:layout_constraintBottom_toTopOf="@+id/tv_discount"
+            app:layout_constraintTop_toBottomOf="@+id/til_parts" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- bottom part -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/guideline">
+        <!-- other cost -->
+        <TextView
+            android:id="@+id/tv_other_cost"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_8dp"
+            android:fontFamily="@font/roboto"
+            android:text="@string/other_cost"
+            android:textColor="@color/sub_text_color"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="TextContrastCheck" />
+        <!-- other parts value -->
+        <TextView
+            android:id="@+id/tv_other_value"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/rubik"
+            android:textAlignment="textEnd"
+            android:textColor="@color/text_color"
+            app:layout_constraintBottom_toBottomOf="@+id/ib_ec"
+            app:layout_constraintEnd_toStartOf="@+id/ib_ec"
+            app:layout_constraintStart_toEndOf="@+id/tv_other_cost"
+            app:layout_constraintTop_toTopOf="@+id/ib_ec"
+            tools:ignore="TextContrastCheck"
+            tools:text="Total: 2/1500" />
+        <!-- hide menu -->
+        <ImageButton
+            android:id="@+id/ib_ec"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="@dimen/_4dp"
+            android:src="@drawable/ic_arrow_down_24"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_other_cost"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tv_other_cost"
+            tools:ignore="ContentDescription" />
+        <!-- other costs -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_other_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/_8dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_other_cost">
+            <!-- others name -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_others"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <AutoCompleteTextView
+                    android:id="@+id/act_others"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:hint="@string/name"
+                    android:inputType="text"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                    tools:ignore="LabelFor,TextContrastCheck,SpeakableTextPresentCheck" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!-- names -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_others"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_4dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:layout_marginBottom="@dimen/_8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/til_others" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

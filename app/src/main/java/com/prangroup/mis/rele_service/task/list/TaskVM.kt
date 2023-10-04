@@ -1,0 +1,325 @@
+package com.prangroup.mis.rele_service.task.list
+
+import android.app.Activity
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.google.gson.JsonObject
+import com.prangroup.mis.rele_service.R
+import com.prangroup.mis.rele_service.common.toast
+import com.prgmis.libservice.models.FeedbackData
+import com.prgmis.libservice.models.InitResponse
+import com.prgmis.libservice.models.ProblemResponse
+import com.prgmis.libservice.models.ScanDataResponse
+import com.prgmis.libservice.models.SparePartResponse
+import com.prgmis.libservice.models.SubProblemResponse
+import com.prgmis.libservice.utils.ApiState
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
+
+class TaskVM : ViewModel() {
+
+    private val initDataResponseSF: MutableStateFlow<ApiState<InitResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mInitDataResponseSF: StateFlow<ApiState<InitResponse>> = initDataResponseSF
+
+    private val scanDataResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mScanDataResponseSF: StateFlow<ApiState<ScanDataResponse>> = scanDataResponseSF
+
+    private val groupNameResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mGroupNameResponseSF: StateFlow<ApiState<ScanDataResponse>> = groupNameResponseSF
+
+    private val productNameResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mProductNameResponseSF: StateFlow<ApiState<ScanDataResponse>> = productNameResponseSF
+
+    private val productCodeResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mProductCodeResponseSF: StateFlow<ApiState<ScanDataResponse>> = productCodeResponseSF
+
+    private val problemResponseSF: MutableStateFlow<ApiState<ProblemResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mProblemResponseSF: StateFlow<ApiState<ProblemResponse>> = problemResponseSF
+
+    private val subProblemResponseSF: MutableStateFlow<ApiState<SubProblemResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mSubProblemResponseSF: StateFlow<ApiState<SubProblemResponse>> = subProblemResponseSF
+
+    private val sparePartsResponseSF: MutableStateFlow<ApiState<SparePartResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mSparePartsResponseSF: StateFlow<ApiState<SparePartResponse>> = sparePartsResponseSF
+
+    private val feedbackDataResponseSF: MutableStateFlow<ApiState<JsonObject>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mFeedbackDataResponseSF: StateFlow<ApiState<JsonObject>> = feedbackDataResponseSF
+
+    // --- normal value declaration and method start --- \\
+    val totalPage = 4
+    private val _pageCount = MutableLiveData<Int>()
+    val pageCount: LiveData<Int> = _pageCount
+
+    private val _isDataExist = MutableLiveData<Boolean>()
+    val isDataExist: LiveData<Boolean> = _isDataExist
+
+    private val _isInUpdateState = MutableLiveData<Boolean>()
+    val isInUpdateState: LiveData<Boolean> = _isInUpdateState
+    private val _feedBackId = MutableLiveData<String>()
+    val feedBackId: LiveData<String> = _feedBackId
+
+    private val _selectedIndexBrandName = MutableLiveData<Int>()
+    val selectedIndexBrandName: LiveData<Int> = _selectedIndexBrandName
+    private val _selectedIndexGroupName = MutableLiveData<Int>()
+    val selectedIndexGroupName: LiveData<Int> = _selectedIndexGroupName
+    private val _selectedIndexFGName = MutableLiveData<Int>()
+    val selectedIndexFGName: LiveData<Int> = _selectedIndexFGName
+    private val _selectedIndexFGCode = MutableLiveData<Int>()
+    val selectedIndexFGCode: LiveData<Int> = _selectedIndexFGCode
+
+    private val _selectedIndexWStatus = MutableLiveData<Int>()
+    val selectedIndexWStatus: LiveData<Int> = _selectedIndexWStatus
+    private var _selectedIndexProblem = MutableLiveData<Int>()
+    val selectedIndexProblem: LiveData<Int> = _selectedIndexProblem
+
+    private var _selectedIndexStatus = MutableLiveData<Int>()
+    val selectedIndexStatus: LiveData<Int> = _selectedIndexStatus
+    private var _selectedIndexCTypes = MutableLiveData<Int>()
+    val selectedIndexCTypes: LiveData<Int> = _selectedIndexCTypes
+    private var _zoneId = MutableLiveData<Int>()
+    //val zoneId: LiveData<Int> = _zoneId
+
+    init {
+        resetData()
+    }
+
+    fun isInUpdateState(value: Boolean) {
+        _isInUpdateState.value = value
+    }
+
+    fun isDataExist(value: Boolean) {
+        _isDataExist.value = value
+    }
+
+    fun setFeedbackId(value: String) {
+        _feedBackId.value = value
+    }
+
+    fun setPageCount(count: Int) {
+        _pageCount.value = count
+    }
+
+    fun setIndexBrandName(index: Int) {
+        _selectedIndexBrandName.value = index
+    }
+
+    fun setIndexGroupName(index: Int) {
+        _selectedIndexGroupName.value = index
+    }
+
+    fun setIndexFGName(index: Int) {
+        _selectedIndexFGName.value = index
+    }
+
+    fun setIndexFGCode(index: Int) {
+        _selectedIndexFGCode.value = index
+    }
+
+    fun setIndexWStatus(index: Int) {
+        _selectedIndexWStatus.value = index
+    }
+
+    fun setIndexProblem(index: Int) {
+        _selectedIndexProblem.value = index
+    }
+
+    fun setIndexStatus(index: Int) {
+        _selectedIndexStatus.value = index
+    }
+
+    fun setIndexCTypes(index: Int) {
+        _selectedIndexCTypes.value = index
+    }
+
+    /*fun setZoneId(id: Int) {
+        _zoneId.value = id
+    }*/
+
+    fun checkPageValidation(
+        activity: Activity,
+        //pageCount: Int,
+        salesDate: String? = null,
+        amount: String? = null,
+    ): Boolean {
+        when (_pageCount.value) {
+            1 -> {
+                if (_selectedIndexBrandName.value!! <= -1 || _selectedIndexGroupName.value!! <= -1 || _selectedIndexFGName.value!! <= -1 || _selectedIndexFGCode.value!! <= -1) {
+                    activity.getString(R.string.barcode_scan_item_error).toast(activity)
+                    return false
+                }
+            }
+
+            2 -> {
+                /**
+                 * If the warranty status is 'new', the user
+                 * cannot select a date but can proceed to
+                 * the next page */
+                //if (salesDate.isNullOrEmpty() || salesDate == activity.getString(R.string.select_date) || _selectedIndexWStatus.value!! <= -1 || _selectedIndexProblem.value!! <= -1) {
+                if (((salesDate.isNullOrEmpty() || salesDate == activity.getString(R.string.select_date)) && _selectedIndexWStatus.value!! != 0) || _selectedIndexWStatus.value!! <= -1 || _selectedIndexProblem.value!! <= -1) {
+                    activity.getString(R.string.sales_info_and_problem_error).toast(activity)
+                    return false
+                } else {
+                    /**
+                     * if warranty status is 'warranty not available' then
+                     * user must enter transaction amount*/
+                    if (_selectedIndexWStatus.value == 2 && amount.isNullOrEmpty()) {
+                        activity.getString(R.string.transaction_error).toast(activity)
+                        return false
+                    }
+                }
+            }
+
+            3 -> {
+                if (salesDate.isNullOrEmpty() || _selectedIndexStatus.value!! <= -1 || _selectedIndexCTypes.value!! <= -1) {
+                    activity.getString(R.string.complain_status_type_error).toast(activity)
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    private fun resetData() {
+        _pageCount.value = 1
+
+        _isDataExist.value = false
+
+        _feedBackId.value = "0"
+
+        _selectedIndexBrandName.value = -1
+        _selectedIndexGroupName.value = -1
+        _selectedIndexFGName.value = -1
+        _selectedIndexFGCode.value = -1
+
+        _selectedIndexWStatus.value = -1
+        _selectedIndexProblem.value = -1
+
+        _selectedIndexStatus.value = -1
+        _selectedIndexCTypes.value = -1
+        _zoneId.value = -1
+    }
+    // --- normal value declaration and method end --- \\
+
+    fun getInitData(
+        ticketId: String, zoneId: String
+
+    ) = viewModelScope.launch {
+        initDataResponseSF.value = ApiState.loading(null)
+        TaskRepo.initCall(ticketId, zoneId).catch { e ->
+            initDataResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            initDataResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun barcodeScanData(
+        barcode: String = "2112261830493491"
+    ) = viewModelScope.launch {
+        scanDataResponseSF.value = ApiState.loading(null)
+        TaskRepo.barcodeScanData(barcode).catch { e ->
+            scanDataResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            scanDataResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun groupNames(
+        brandId: String
+    ) = viewModelScope.launch {
+        groupNameResponseSF.value = ApiState.loading(null)
+        TaskRepo.groupNames(brandId).catch { e ->
+            groupNameResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            groupNameResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun productNames(
+        itemId: String
+    ) = viewModelScope.launch {
+        productNameResponseSF.value = ApiState.loading(null)
+        TaskRepo.productNames(itemId).catch { e ->
+            productNameResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            productNameResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun productCodes(
+        productId: String
+    ) = viewModelScope.launch {
+        productCodeResponseSF.value = ApiState.loading(null)
+        TaskRepo.productCodes(productId).catch { e ->
+            productCodeResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            productCodeResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun problems(
+        productId: String = "12"
+    ) = viewModelScope.launch {
+        problemResponseSF.value = ApiState.loading(null)
+        TaskRepo.problems(productId).catch { e ->
+            problemResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            problemResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun subProblems(
+        productId: String = "12"
+    ) = viewModelScope.launch {
+        subProblemResponseSF.value = ApiState.loading(null)
+        TaskRepo.subProblems(productId).catch { e ->
+            subProblemResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            subProblemResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun spareParts(
+        productId: String = "12"
+    ) = viewModelScope.launch {
+        sparePartsResponseSF.value = ApiState.loading(null)
+        TaskRepo.spareParts(productId).catch { e ->
+            sparePartsResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            sparePartsResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    // save feedback
+    fun saveFeedback(feedbackData: FeedbackData) = viewModelScope.launch {
+        feedbackDataResponseSF.value = ApiState.loading(null)
+        TaskRepo.sendFeedback(feedbackData).catch { e ->
+            feedbackDataResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            feedbackDataResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    fun updateFeedback(feedbackData: FeedbackData) = viewModelScope.launch {
+        feedbackDataResponseSF.value = ApiState.loading(null)
+        TaskRepo.updateFeedback(feedbackData).catch { e ->
+            feedbackDataResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            feedbackDataResponseSF.value = ApiState.success(it)
+        }
+    }
+
+
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module external.linked.project.id=":app" external.linked.project.path="$MODULE_DIR$/../../../app" external.root.project.path="$MODULE_DIR$/../../.." external.system.id="GRADLE" external.system.module.group="REL e-Service" external.system.module.version="unspecified" type="JAVA_MODULE" version="4">
+  <component name="FacetManager">
+    <facet type="android-gradle" name="Android-Gradle">
+      <configuration>
+        <option name="LAST_SUCCESSFUL_SYNC_AGP_VERSION" value="7.4.2" />
+        <option name="LAST_KNOWN_AGP_VERSION" value="7.4.2" />
+      </configuration>
+    </facet>
+    <facet type="android" name="Android">
+      <configuration>
+        <option name="SELECTED_BUILD_VARIANT" value="debug" />
+        <option name="ALLOW_USER_CONFIGURATION" value="false" />
+        <option name="MANIFEST_FILE_RELATIVE_PATH" value="/src/main/AndroidManifest.xml" />
+        <option name="RES_FOLDER_RELATIVE_PATH" value="/src/main/res" />
+        <option name="RES_FOLDERS_RELATIVE_PATH" value="" />
+        <option name="TEST_RES_FOLDERS_RELATIVE_PATH" value="" />
+        <option name="ASSETS_FOLDER_RELATIVE_PATH" value="/src/main/assets" />
+      </configuration>
+    </facet>
+    <facet type="kotlin-language" name="Kotlin">
+      <configuration version="4" platform="JVM 1.8" allPlatforms="JVM [1.8]" useProjectSettings="false">
+        <compilerSettings>
+          <option name="additionalArguments" value="-Xallow-no-source-files" />
+        </compilerSettings>
+        <compilerArguments>
+          <option name="destination" value="$MODULE_DIR$/../../../app/build/tmp/kotlin-classes/debug" />
+          <option name="classpath" value="$MODULE_DIR$/../../../app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/R.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/com.squareup.retrofit2/converter-gson/2.9.0/fc93484fc67ab52b1e0ccbdaa3922d8a6678e097/converter-gson-2.9.0.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/com.squareup.retrofit2/retrofit/2.9.0/d8fdfbd5da952141a665a403348b74538efc05ff/retrofit-2.9.0.jar;C:/Users/Administrator/.gradle/caches/transforms-3/a0a46b99e9191743504e4e554e021c1c/transformed/lifecycle-runtime-ktx-2.5.1-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/44ce0e12d47ff4f4697e1ff4b4c3d211/transformed/lifecycle-viewmodel-ktx-2.5.1-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.6.1/97fd74ccf54a863d221956ffcd21835e168e2aaa/kotlinx-coroutines-core-jvm-1.6.1.jar;C:/Users/Administrator/.gradle/caches/transforms-3/8bc2634058d2de97c30a1c4da2025388/transformed/material-1.7.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/f106009c436f722646f5e2acaa74bdc8/transformed/appcompat-1.5.1-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/1fb53976150ac11096913f6abf12ab8a/transformed/viewpager2-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/2b1c91aa82878da3cc0e5eeafe02087d/transformed/fragment-1.3.6-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/6e068e677593bcdf480e8bc83e2f58ef/transformed/activity-1.5.1-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/a91702f65c5e8a4a605b0fd95e113d22/transformed/lifecycle-viewmodel-savedstate-2.5.1-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-android/1.6.1/4e61fcdcc508cbaa37c4a284a50205d7c7767e37/kotlinx-coroutines-android-1.6.1.jar;C:/Users/Administrator/.gradle/caches/transforms-3/9fff929f5c1f359060586bcd30c01b6d/transformed/viewbinding-7.1.1-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/com.squareup.okhttp3/logging-interceptor/4.10.0/ae7524eec42d4ab0c3a7cb93da010cf9bcc5007c/logging-interceptor-4.10.0.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/com.squareup.okhttp3/okhttp/4.10.0/cd63657ac15770ed1420647154c9f44645533bef/okhttp-4.10.0.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/com.squareup.okio/okio-jvm/3.0.0/ab5a73fa2ccb4a36b0b5c69fe10b16d0255bcf8/okio-jvm-3.0.0.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk8/1.7.20/eac6656981d9d7156e838467d2d8d79093b1570/kotlin-stdlib-jdk8-1.7.20.jar;C:/Users/Administrator/.gradle/caches/transforms-3/b3a85999ca38526cf530c48ebbd937d8/transformed/core-ktx-1.8.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/350d43b1e6c8daaffa05a4a7865b0481/transformed/flexbox-3.0.0-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk7/1.7.20/2a729aa8763306368e665e2b747abd1dfd29b9d5/kotlin-stdlib-jdk7-1.7.20.jar;C:/Users/Administrator/.gradle/caches/transforms-3/2191e2fa6134619aef9aa3ad4902b404/transformed/savedstate-1.2.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/4a1e5448b8e0600315f7e86d977166be/transformed/dynamicanimation-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/c548fa3871a729dc7ff858093aaae2f6/transformed/legacy-support-core-utils-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/8ca44eaef893cdc546f1126e4c7c1f5b/transformed/loader-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/f75c2c29386362f1d363bf3beaa86615/transformed/lifecycle-viewmodel-2.5.1-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.7.20/726594ea9ba2beb2ee113647fefa9a10f9fabe52/kotlin-stdlib-1.7.20.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-common/1.7.20/e15351bdaf9fa06f009be5da7a202e4184f00ae3/kotlin-stdlib-common-1.7.20.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.8.5/f645ed69d595b24d4cf8b3fbb64cc505bede8829/gson-2.8.5.jar;C:/Users/Administrator/.gradle/caches/transforms-3/a302a5405b410e84f841bad880ea2af3/transformed/appcompat-resources-1.5.1-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/2dde68f6ec173c33225fcbfd49c24c20/transformed/drawerlayout-1.1.1-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/1786f182e3a60b2479198fb4c9942637/transformed/coordinatorlayout-1.1.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/77ccc38289d885f58d78b43756c4fcdb/transformed/recyclerview-1.1.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/f72e4504760efacc252303f980ee6954/transformed/transition-1.2.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/c47f01f03b40bd995257ee1720e8b4ee/transformed/vectordrawable-animated-1.1.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/4585af7c6f08dd450e0719b9ac16342e/transformed/vectordrawable-1.1.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/de4c6eb4a7e33afd9f40a109577df1d8/transformed/viewpager-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/110428569a7db6896ba3fcb291182960/transformed/customview-1.1.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/783a0a6a20985bead001192e9ae56674/transformed/core-1.8.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/b7aa7f7bd489844f6f7e587ec8bbad27/transformed/cursoradapter-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/cc93c49f9df4a1b92ec7978eb7ba08d6/transformed/cardview-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/6407b08fa0e189fbca4adb905be67117/transformed/lifecycle-runtime-2.5.1-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/520d17ba8c79050aa68955eda44e3b58/transformed/versionedparcelable-1.1.1-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/androidx.collection/collection/1.1.0/1f27220b47669781457de0d600849a5de0e89909/collection-1.1.0.jar;C:/Users/Administrator/.gradle/caches/transforms-3/240c4ab8ea16529d0b1d5a69bfa89c5f/transformed/lifecycle-livedata-2.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/ae9eeb1359ebc931b68aa6081ba4e0d9/transformed/core-runtime-2.1.0-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/androidx.arch.core/core-common/2.1.0/b3152fc64428c9354344bd89848ecddc09b6f07e/core-common-2.1.0.jar;C:/Users/Administrator/.gradle/caches/transforms-3/93d01ac2ae237541872f2e2b2ebfb856/transformed/lifecycle-livedata-core-2.5.1-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/androidx.lifecycle/lifecycle-common/2.5.1/1fdb7349701e9cf2f0a69fc10642b6fef6bb3e12/lifecycle-common-2.5.1.jar;C:/Users/Administrator/.gradle/caches/transforms-3/2305246383597ea8077b381be7684c29/transformed/interpolator-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/17094f0b905cc30692ee846fe8c70196/transformed/documentfile-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/025cbe71a87e91827bd3fc54d51d3d02/transformed/localbroadcastmanager-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/6bdfabe4d62e6dd047934e1141106e8f/transformed/print-1.0.0-api.jar;C:/Users/Administrator/.gradle/caches/modules-2/files-2.1/androidx.annotation/annotation/1.3.0/21f49f5f9b85fc49de712539f79123119740595/annotation-1.3.0.jar;C:/Users/Administrator/.gradle/caches/transforms-3/7b60c61b8bbb9008fd965f365faeecf9/transformed/annotation-experimental-1.1.0-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/60ff84e1586f95a1a239de76510c3043/transformed/constraintlayout-2.1.4-api.jar;C:/Users/Administrator/.gradle/caches/transforms-3/931a94117c716202094c25632e3fd199/transformed/lottie-5.2.0-api.jar;C:/Users/Administrator/AppData/Local/Android/Sdk/platforms/android-32/android.jar;C:/Users/Administrator/AppData/Local/Android/Sdk/build-tools/30.0.3/core-lambda-stubs.jar" />
+          <option name="noStdlib" value="true" />
+          <option name="noReflect" value="true" />
+          <option name="moduleName" value="app_debug" />
+          <option name="jvmTarget" value="1.8" />
+          <option name="languageVersion" value="1.7" />
+          <option name="apiVersion" value="1.7" />
+          <option name="pluginClasspaths">
+            <array />
+          </option>
+          <option name="pluginOptions">
+            <array />
+          </option>
+        </compilerArguments>
+      </configuration>
+    </facet>
+  </component>
+  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_11">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$/../../../app">
+      <excludeFolder url="file://$MODULE_DIR$/../../../app/.gradle" />
+      <excludeFolder url="file://$MODULE_DIR$/../../../app/build" />
+    </content>
+    <orderEntry type="jdk" jdkName="Android API 33, extension level 3 Platform" jdkType="Android SDK" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

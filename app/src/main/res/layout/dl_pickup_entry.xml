@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <!-- main container -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cl_main_container"
+        android:layout_width="@dimen/dl_message2_hw"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_48dp"
+        app:cardCornerRadius="@dimen/_16dp"
+        app:cardElevation="@dimen/_8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="@dimen/_16dp">
+            <TextView
+                android:id="@+id/tv_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_32dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:fontFamily="@font/roboto"
+                android:text="@string/message"
+                android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+            <!-- <TextView
+                 android:id="@+id/tv_value_message"
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:layout_marginStart="@dimen/_16dp"
+                 android:layout_marginTop="@dimen/_8dp"
+                 android:layout_marginEnd="@dimen/_16dp"
+                 android:layout_marginBottom="@dimen/_32dp"
+                 android:fontFamily="@font/roboto"
+                 android:textColor="@color/black"
+                 app:layout_constraintTop_toBottomOf="@+id/tv_message"
+                 tools:text="Ticket ID: 123456789" />-->
+            <ImageButton
+                android:id="@+id/ib_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4dp"
+                android:layout_marginEnd="@dimen/_4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/_null"
+                android:padding="@dimen/_8dp"
+                android:src="@drawable/ic_close_16"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/text_color" />
+            <!-- remarks -->
+            <EditText
+                android:id="@+id/edt_note"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                android:autofillHints=""
+                android:background="@drawable/bg_rectangle"
+                android:gravity="top|start"
+                android:hint="@string/note"
+                android:inputType="textMultiLine"
+                android:lines="3"
+                android:maxLines="3"
+                android:padding="@dimen/box_padding"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_message"
+                tools:ignore="TextContrastCheck" />
+            <!-- depot name -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_depot"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16dp"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/edt_note">
+
+                <AutoCompleteTextView
+                    android:id="@+id/act_depot"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:hint="@string/depot_name"
+                    android:inputType="none"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                    tools:ignore="LabelFor,TextContrastCheck,SpeakableTextPresentCheck,DuplicateSpeakableTextCheck,DuplicateSpeakableTextCheck" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!-- button save -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_save"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16dp"
+                android:text="@string/send_for_approval"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/til_depot" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!-- top container -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="@dimen/dl_message_hw"
+        android:layout_height="@dimen/dl_message_hw"
+        app:cardBackgroundColor="@color/purple_700"
+        app:cardCornerRadius="40dp"
+        app:cardElevation="@dimen/_8dp"
+        app:layout_constraintBottom_toTopOf="@+id/cl_main_container"
+        app:layout_constraintEnd_toEndOf="@+id/cl_main_container"
+        app:layout_constraintStart_toStartOf="@+id/cl_main_container"
+        app:layout_constraintTop_toTopOf="@+id/cl_main_container"
+        app:strokeWidth="@dimen/_4dp">
+
+        <ImageView
+            android:layout_width="@dimen/_24dp"
+            android:layout_height="@dimen/_24dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/_null"
+            android:src="@drawable/ic_save_24"
+            app:tint="@color/white"
+            tools:ignore="ImageContrastCheck" />
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

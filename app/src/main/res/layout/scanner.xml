@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scanner"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <!-- barcode -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_bar_code"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16dp"
+        android:layout_marginTop="@dimen/_8dp"
+        android:layout_marginEnd="@dimen/_8dp"
+        app:boxBackgroundColor="?android:attr/colorBackground"
+        app:endIconDrawable="@drawable/ic_qr_code_24"
+        app:endIconMode="custom"
+        app:layout_constraintEnd_toStartOf="@+id/ib_search"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto"
+            android:hint="@string/barcode"
+            android:inputType="none"
+            android:maxLines="1"
+            android:textIsSelectable="true"
+            tools:ignore="TextContrastCheck" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <!-- search icon -->
+    <ImageButton
+        android:id="@+id/ib_search"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_16dp"
+        android:background="@drawable/ic_bg"
+        android:contentDescription="@string/_null"
+        android:src="@drawable/search_24"
+        app:layout_constraintBottom_toBottomOf="@+id/til_bar_code"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/til_bar_code"
+        app:layout_constraintTop_toTopOf="@+id/til_bar_code"
+        app:tint="@android:color/holo_blue_dark" />
+
+    <ProgressBar
+        android:id="@+id/pb"
+        android:layout_width="@dimen/_32dp"
+        android:layout_height="@dimen/_32dp"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@+id/ib_search"
+        app:layout_constraintEnd_toEndOf="@+id/ib_search"
+        app:layout_constraintStart_toStartOf="@+id/ib_search"
+        app:layout_constraintTop_toTopOf="@+id/ib_search" />
+</androidx.constraintlayout.widget.ConstraintLayout>

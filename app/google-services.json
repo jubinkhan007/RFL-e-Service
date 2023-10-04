@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "564037938018",
+    "project_id": "e-service-e052d",
+    "storage_bucket": "e-service-e052d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:564037938018:android:4e4256e7db71943dfe1a3b",
+        "android_client_info": {
+          "package_name": "com.prangroup.mis.rele_service"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "564037938018-nrtko7ejgckrrvfi5tkt3ta7q61p7b67.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDR6Y5c7pdfsnQ70opRH9Fkd9P9KiVd1fQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "564037938018-nrtko7ejgckrrvfi5tkt3ta7q61p7b67.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".pickup.view.PickupActivity">
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <!-- search view  container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_search_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <!-- search view -->
+        <androidx.appcompat.widget.SearchView
+            android:id="@+id/sv_all"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/_8dp"
+            android:background="@drawable/bg_search"
+            android:inputType="number"
+            app:iconifiedByDefault="false"
+            app:layout_constraintEnd_toStartOf="@+id/ib_search"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:queryBackground="@android:color/transparent"
+            app:queryHint="@string/search_by_ticket_id"
+            app:searchIcon="@null" />
+        <ImageButton
+            android:id="@+id/ib_search"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_4dp"
+            android:layout_marginEnd="@dimen/_4dp"
+            android:background="@drawable/ic_bg"
+            android:contentDescription="@string/_null"
+            android:src="@drawable/search_24"
+            app:layout_constraintBottom_toBottomOf="@+id/sv_all"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/sv_all"
+            app:layout_constraintTop_toTopOf="@+id/sv_all"
+            app:tint="@android:color/holo_blue_dark" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- rv -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_all"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_8dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cl_search_container"
+        tools:listitem="@layout/item_ticket" />
+    <!-- error container  -->
+    <include
+        android:id="@+id/error"
+        layout="@layout/error"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

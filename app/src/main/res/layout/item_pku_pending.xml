@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_main"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_2dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/divider"
+        android:layout_width="@dimen/_4dp"
+        android:layout_height="0dp"
+        android:elevation="@dimen/_2dp"
+        app:cardBackgroundColor="@android:color/holo_red_light"
+        app:cardCornerRadius="@dimen/_16dp"
+        app:layout_constraintBottom_toTopOf="@+id/hView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_ticket_id" />
+
+    <TextView
+        android:id="@+id/tv_ticket_id"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_4dp"
+        android:fontFamily="monospace"
+        android:textColor="@color/text_color"
+        app:layout_constraintEnd_toStartOf="@+id/tv_mode"
+        app:layout_constraintStart_toEndOf="@id/divider"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="479432" />
+
+    <TextView
+        android:id="@+id/tv_mode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_4dp"
+        android:layout_marginEnd="@dimen/_4dp"
+        android:background="@drawable/bg_rectangle_success_light"
+        android:fontFamily="@font/roboto"
+        android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+        android:textColor="@color/black"
+        android:textSize="@dimen/_10sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/tv_ticket_id"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Depot Receive" />
+
+    <TextView
+        android:id="@+id/tv_item_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_4dp"
+        android:fontFamily="@font/roboto"
+        android:textColor="@color/text_sub_color"
+        app:layout_constraintEnd_toStartOf="@+id/tv_mode"
+        app:layout_constraintStart_toStartOf="@+id/tv_ticket_id"
+        app:layout_constraintTop_toBottomOf="@+id/tv_ticket_id"
+        tools:text="Vision Washing Machine" />
+
+    <TextView
+        android:id="@+id/tv_customer_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_4dp"
+        android:fontFamily="@font/rubik"
+        android:textAppearance="@style/TextAppearance.AppCompat.Small"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@+id/ib_view"
+        app:layout_constraintStart_toStartOf="@id/tv_ticket_id"
+        app:layout_constraintTop_toBottomOf="@+id/tv_item_name"
+        tools:text="Md. XYZ Mondal [01675000000]" />
+
+    <!-- view -->
+    <ImageButton
+        android:id="@+id/ib_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8dp"
+        android:layout_marginEnd="@dimen/_8dp"
+        android:background="@drawable/ic_bg"
+        android:contentDescription="@string/_null"
+        android:padding="@dimen/_8dp"
+        android:src="@drawable/ic_preview_24"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_mode"
+        app:tint="@android:color/holo_blue_dark" />
+
+    <View
+        android:id="@+id/hView"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_1dp"
+        android:background="#EAECEE"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="@+id/tv_customer_name"
+        app:layout_constraintStart_toStartOf="@+id/tv_customer_name"
+        app:layout_constraintTop_toBottomOf="@+id/tv_customer_name" />
+</androidx.constraintlayout.widget.ConstraintLayout>
