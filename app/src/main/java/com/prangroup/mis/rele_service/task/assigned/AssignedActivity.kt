@@ -24,7 +24,7 @@ import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
 import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
-import com.prangroup.mis.rele_service.common.TaskDetailDialog
+import com.prangroup.mis.rele_service.common.DialogTaskDetail
 import com.prangroup.mis.rele_service.common.Utils.Companion.compareDate
 import com.prangroup.mis.rele_service.common.Utils.Companion.copyText
 import com.prangroup.mis.rele_service.common.Utils.Companion.customerCall
@@ -41,7 +41,7 @@ import java.util.Date
 import java.util.Locale
 
 class AssignedActivity : AppCompatActivity(), AssignedItemClick,
-    TaskDetailDialog.DetailDialogListener {
+    DialogTaskDetail.DetailDialogListener {
     private val loadingDialog by lazy { LoadingDialog(this) }
     private val binding by lazy { ActivityAssignedBinding.inflate(layoutInflater) }
     private val assignedVM by lazy { ViewModelProvider(this)[AssignedVM::class.java] }
@@ -237,7 +237,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
      * FROM ADAPTER */
     override fun onView(position: Int, assigned: Assigned) {
         //val detailDialog = TaskDialog(assigned, dialog, this, this)
-        val detailDialog = TaskDetailDialog(assigned, dialog, this, this)
+        val detailDialog = DialogTaskDetail(assigned, dialog, this, this)
         if (!isSendFeedBack && statusId == 2) {// assigned task
             detailDialog.setupColor(0)
             detailDialog.setupBody(0)

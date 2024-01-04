@@ -16,7 +16,7 @@ import com.prangroup.mis.rele_service.common.Constant.SP_IS_FROM_MENU_TO_PICKUP
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_RL_PICKUP_ACT
 import com.prangroup.mis.rele_service.common.EntryDialogListener
 import com.prangroup.mis.rele_service.common.LoadingDialog
-import com.prangroup.mis.rele_service.common.PickupDetailDialog
+import com.prangroup.mis.rele_service.common.DialogPickupDetail
 import com.prangroup.mis.rele_service.common.PickupEntryDialog
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
 
 
 class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClick,
-    EntryDialogListener, PickupDetailDialog.DetailDialogListener {
+    EntryDialogListener, DialogPickupDetail.DetailDialogListener {
     private val binding by lazy { ActivityPickupBinding.inflate(layoutInflater) }
     private val loadingDialog by lazy { LoadingDialog(this) }
     private val sp by lazy { SP(this) }
@@ -257,7 +257,7 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
     /**
      * FROM PICKUP ADAPTER*/
     override fun onView(position: Int, pickup: Pickup2) {
-        val detailDialog = PickupDetailDialog(pickup, this, this)
+        val detailDialog = DialogPickupDetail(pickup, this, this)
         detailDialog.setupColor(2)
         detailDialog.setupBody()
         detailDialog.show()

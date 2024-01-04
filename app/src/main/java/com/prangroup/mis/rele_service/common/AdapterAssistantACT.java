@@ -18,10 +18,10 @@ import com.prgmis.libservice.models.Assistant;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AssistantACTAdapter extends ArrayAdapter<Assistant> {
+public class AdapterAssistantACT extends ArrayAdapter<Assistant> {
     private final List<Assistant> lists;
 
-    public AssistantACTAdapter(@NonNull Context context, @NonNull List<Assistant> data) {
+    public AdapterAssistantACT(@NonNull Context context, @NonNull List<Assistant> data) {
         super(context, 0, data);
         lists = new ArrayList<>(data);
     }

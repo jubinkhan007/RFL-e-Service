@@ -11,6 +11,7 @@
     <string name="select_language">ভাষা নির্বাচন করুন</string>
     <string name="english">ইংরেজি</string>
     <string name="bangla">বাংলা</string>
+    <string name="select_from_below">নিচ থেকে নির্বাচন করুন</string>
 
     <!-- TODO: HOME-->
     <string name="assigned_task">নির্ধারিত কাজ</string>
@@ -20,6 +21,8 @@
     <string name="requisition">রিকুইজিশন</string>
     <string name="pick_up">পিক আপ</string>
     <string name="warranty">ওয়ারেন্টি</string>
+    <string name="bill_info">বিল তথ্য</string>
+    <string name="enter_total_bill_amount">মোট বিল পরিমাণ লিখুন</string>
     <string name="check">চেক</string>
     <string name="registration">রেজিস্ট্রেশন</string>
     <string name="view">দেখুন</string>
@@ -161,4 +164,9 @@
     <string name="sales_code">Sales code</string>
     <string name="weight">Weight</string>
     <string name="email">Email</string>
+
+    <!-- selection -->
+    <string name="rel_tha">REL THA</string>
+    <string name="rel_rec">REL REC</string>
+    <string name="rmil">RMIL</string>
 </resources>

@@ -31,7 +31,8 @@ interface ServiceV1 {
     ): UserResponse
 
     // TODO: DASHBOARD
-    @GET("Feedback/GetDepotAndDashboardCount")
+    //@GET("Feedback/GetDepotAndDashboardCount")
+    @GET("Feedback/GetDepotAndDashboardCountAsyncrous")
     suspend fun counter(
         @Query("userId") userId: String
     ): DepotResponse

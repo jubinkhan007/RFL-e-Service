@@ -8,7 +8,7 @@ import androidx.appcompat.app.AlertDialog
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.databinding.DlImageToTextDetectionBinding
 
-class ImageToTextDetectionDialog(
+class DialogImageToTextDetection(
     val activity: Activity,
     ittDL: ImageToTextDialogListener
 ) {

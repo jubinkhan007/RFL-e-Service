@@ -46,7 +46,7 @@ import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanIntentResult
 import com.journeyapps.barcodescanner.ScanOptions
 import com.prangroup.mis.rele_service.R
-import com.prangroup.mis.rele_service.common.AssistantACTAdapter
+import com.prangroup.mis.rele_service.common.AdapterAssistantACT
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_CONTACT_NO
 import com.prangroup.mis.rele_service.common.Constant.IT_LOCATION
@@ -60,12 +60,12 @@ import com.prangroup.mis.rele_service.common.DialogCommonListener
 import com.prangroup.mis.rele_service.common.DialogMultipleSelection
 import com.prangroup.mis.rele_service.common.DialogMultipleSelectionListener
 import com.prangroup.mis.rele_service.common.FgCodeDialogItemListener
-import com.prangroup.mis.rele_service.common.ImageToTextDetectionDialog
+import com.prangroup.mis.rele_service.common.DialogImageToTextDetection
 import com.prangroup.mis.rele_service.common.LoadingDialog
-import com.prangroup.mis.rele_service.common.OtherACTAdapter
+import com.prangroup.mis.rele_service.common.AdapterOtherACT
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.SearchDialog
-import com.prangroup.mis.rele_service.common.SpareACTAdapter
+import com.prangroup.mis.rele_service.common.AdapterSpareACT
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.datePickerDialog
 import com.prangroup.mis.rele_service.common.Utils.Companion.hideKeyboard
@@ -111,7 +111,7 @@ import smartdevelop.ir.eram.showcaseviewlib.config.DismissType
 class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter.TechItemClick,
     DialogCommonListener, DialogMultipleSelectionListener, SubProblemAdapter.ItemClick,
     SpareOtherItemClick, OtherItemClick, FgCodeDialogItemListener,
-    ImageToTextDetectionDialog.ImageToTextDialogListener {
+    DialogImageToTextDetection.ImageToTextDialogListener {
 
     private val binding by lazy { ActivityAssignedTaskBinding.inflate(layoutInflater) }
     private val loadingDialog by lazy { LoadingDialog(this) }
@@ -174,7 +174,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     }
     private val toBottom: Animation by lazy { AnimationUtils.loadAnimation(this, R.anim.bottom_to) }
 
-    private var detailDialog: ImageToTextDetectionDialog? = null
+    private var detailDialog: DialogImageToTextDetection? = null
     private lateinit var imageCaptureLauncher: ActivityResultLauncher<Intent>
     private lateinit var cameraPermissionLauncher: ActivityResultLauncher<String>
 
@@ -198,7 +198,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             page1.tilBarCode.setEndIconOnClickListener { scanOptions() }
             page1.tilBarCode.setEndIconOnLongClickListener {
                 //openCamera()
-                showSerialEntryDialog()
+                //showSerialEntryDialog()
                 false
             }
             page2.tvValueSalesDate.setOnClickListener(this@TaskActivity)
@@ -537,10 +537,10 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                     binding.page2.edtAmount.setText(it.data!!.tranAmount)
                                     if (!TextUtils.isEmpty(it.data!!.tranId))
                                         binding.page2.edtId.setText(it.data!!.tranId)
-                                } else {
+                                } /*else {
                                     // showcase: let user know the entry part
                                     if (sp.getIntData(SP_SERIAL_NO_SHOWCASE_COUNT) < 3) showShowcaseForSerialId()
-                                }
+                                }*/
                             }
                         } catch (e: Exception) {
                             customSnackBar(
@@ -978,10 +978,11 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                 }
                                 spareParts.addAll(it.data!!.spareParts)
                                 // set into adapter
-                                val spareACTAdapter = SpareACTAdapter(
-                                    this@TaskActivity, spareParts
-                                )
-                                binding.page4.actParts.setAdapter(spareACTAdapter)
+                                val adapterSpareACT =
+                                    AdapterSpareACT(
+                                        this@TaskActivity, spareParts
+                                    )
+                                binding.page4.actParts.setAdapter(adapterSpareACT)
                                 //}
                             } else {
                                 customSnackBar(
@@ -1177,8 +1178,12 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                 assistants.clear()
             }
             assistants.addAll(assistantResponse.assistants)
-            val assistantACTAdapter = AssistantACTAdapter(this, assistants)
-            binding.page3.actSolvedBy.setAdapter(assistantACTAdapter)
+            val adapterAssistantACT =
+                AdapterAssistantACT(
+                    this,
+                    assistants
+                )
+            binding.page3.actSolvedBy.setAdapter(adapterAssistantACT)
             // check if its updated id exist
             if (isUpdateEnable) {
                 if (assistantResponse.selected.isNotEmpty()) {
@@ -1202,8 +1207,12 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             }
             otherParts.addAll(uOtherPartResponse.otherParts)
             // set into adapter
-            val otherACTAdapter = OtherACTAdapter(this@TaskActivity, otherParts)
-            binding.page4.actOthers.setAdapter(otherACTAdapter)
+            val adapterOtherACT =
+                AdapterOtherACT(
+                    this@TaskActivity,
+                    otherParts
+                )
+            binding.page4.actOthers.setAdapter(adapterOtherACT)
             // check if its updated id exist
             if (isUpdateEnable) {
                 if (uOtherPartResponse.selected.isNotEmpty()) {
@@ -1222,8 +1231,12 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             }
             spareParts.addAll(uSparePartResponse.spareParts)
             // set into adapter
-            val spareACTAdapter = SpareACTAdapter(this@TaskActivity, spareParts)
-            binding.page4.actParts.setAdapter(spareACTAdapter)
+            val adapterSpareACT =
+                AdapterSpareACT(
+                    this@TaskActivity,
+                    spareParts
+                )
+            binding.page4.actParts.setAdapter(adapterSpareACT)
             // check if its updated id exist
             if (isUpdateEnable) {
                 if (uSparePartResponse.selected.isNotEmpty()) {
@@ -1931,7 +1944,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     /**
      * SERIAL DIALOG*/
     private fun showSerialEntryDialog() {
-        detailDialog = ImageToTextDetectionDialog(this, this)
+        detailDialog = DialogImageToTextDetection(this, this)
         if (detailDialog != null) detailDialog!!.show()
         hideKeyboard(this)
     }

@@ -4,9 +4,11 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ArrayAdapter
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant.SP_REMEMBER_ME
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
@@ -34,8 +36,10 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(binding.root)
         ssData(saved = false)
         observerData()
+        setupSelectionBox()
         // click listener
         binding.btnLogin.setOnClickListener(this)
+        binding.ibSelection.setOnClickListener(this)
     }
 
     override fun onClick(p0: View?) {
@@ -50,6 +54,9 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
                     )
                 }
                 //loginVM.login("516671", "Prg@12345")
+            }
+            R.id.ib_selection -> {
+                dialogSelection()
             }
         }
     }
@@ -173,6 +180,30 @@ class LoginActivity : AppCompatActivity(), View.OnClickListener {
             binding.pb.visibility = View.GONE
             binding.btnLogin.visibility = View.VISIBLE
         }
+    }
+
+    private fun setupSelectionBox() {
+        val list = resources.getStringArray(R.array.selection)
+        val arrayAdapter = ArrayAdapter(this, R.layout.item_sp_option, list)
+        binding.actSelection.setAdapter(arrayAdapter)
+    }
+
+    private fun dialogSelection() {
+        var checkedItem = -1
+        MaterialAlertDialogBuilder(this)
+            .setTitle(resources.getString(R.string.select_from_below))
+            .setNeutralButton(resources.getString(R.string.cancel)) { dialog, which ->
+                // Respond to neutral button press
+            }
+            .setPositiveButton(resources.getString(R.string.ok)) { dialog, which ->
+                // Respond to positive button press
+            }
+            // Single-choice items (initialized with checked item)
+            .setSingleChoiceItems(R.array.selection, checkedItem) { dialog, which ->
+                // Respond to item chosen
+                checkedItem = which
+            }
+            .show()
     }
 
 }

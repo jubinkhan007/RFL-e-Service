@@ -3,18 +3,20 @@ package com.prangroup.mis.rele_service.common
 import android.app.Activity
 import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
+import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import com.prangroup.mis.rele_service.R
-import com.prangroup.mis.rele_service.databinding.DlPickupPendingBinding
-import com.prgmis.libservice.models.Pickup
+import com.prangroup.mis.rele_service.databinding.DlTaskDetail2Binding
+import com.prgmis.libservice.models.Pickup2
 
-class PickupPendingDetailDialog(
-    val pickup: Pickup,
+class DialogPickupDetail(
+    private val pickup: Pickup2,
     val activity: Activity,
+    ddl: DetailDialogListener
 ) {
-    private var binding: DlPickupPendingBinding =
-        DlPickupPendingBinding.inflate(LayoutInflater.from(activity))
+    private var binding: DlTaskDetail2Binding =
+        DlTaskDetail2Binding.inflate(LayoutInflater.from(activity))
     private val builder by lazy { AlertDialog.Builder(activity) }
     private var alertDialog: AlertDialog
 
@@ -27,18 +29,15 @@ class PickupPendingDetailDialog(
             // added style with animation
             //alertDialog.window!!.attributes.windowAnimations = R.style.AlertDialogTheme
         }
+        // hide view
+        binding.tvAssign.visibility = View.GONE
+        binding.tvAssignDetail.visibility = View.GONE
         // on click
         binding.ibBack.setOnClickListener { alertDialog.dismiss() }
     }
 
-    fun setupColor(mode: String) {
-        val code = if (mode.lowercase() == "f") // first approve
-            1
-        else if (mode.lowercase() == "n" || mode.lowercase() == "r") // first apply
-            0
-        else
-            2
-
+    fun setupColor(code: Int) {
+        // 0 = new, 1 = solved, 2 = pending
         when (code) {
             0 -> {
                 binding.mcvHead.setCardBackgroundColor(
@@ -88,49 +87,25 @@ class PickupPendingDetailDialog(
     }
 
     fun setupBody() {
-        val purchaseDate = if (pickup.purchaseDate == null)
-            "T"
-        else
-            pickup.purchaseDate
-        // complain
-        binding.tvComplain.text = activity.getString(R.string.complain)
+        // sales info
+        binding.tvComplain.text = activity.getString(R.string.sales_info)
         try {
             binding.tvComplainDetails.text = activity.getString(
-                R.string.pku_pending_complain_detail,
-                pickup.serialNo,
+                R.string.dl_pending_detail,
                 pickup.ticketId,
                 pickup.productName,
-                pickup.prModelName,
                 pickup.problemName,
-                pickup.entryDate.split("T")[0],
-                purchaseDate.split("T")[0],
+                pickup.purchaseDate.split(" ")[0],
+                ""
             ).fromHtml()
         } catch (e: Exception) {
             binding.tvComplainDetails.text = activity.getString(
-                R.string.pku_pending_complain_detail,
-                pickup.serialNo,
+                R.string.dl_pending_detail,
                 pickup.ticketId,
                 pickup.productName,
-                pickup.prModelName,
                 pickup.problemName,
-                pickup.entryDate,
-                pickup.purchaseDate
-            ).fromHtml()
-        }
-        // depot info
-        try {
-            binding.tvDepotDetail.text = activity.getString(
-                R.string.pku_pending_depot_detail,
-                pickup.depotName,
-                pickup.psApplyDate.split("T")[0],
-                pickup.pSNote
-            ).fromHtml()
-        } catch (e: Exception) {
-            binding.tvDepotDetail.text = activity.getString(
-                R.string.pku_pending_depot_detail,
-                pickup.depotName,
-                pickup.psApplyDate,
-                pickup.pSNote
+                pickup.purchaseDate,
+                ""
             ).fromHtml()
         }
         // customer info
@@ -138,7 +113,7 @@ class PickupPendingDetailDialog(
             R.string.dl_customer_detail,
             pickup.customerName,
             pickup.contactNo,
-            pickup.location
+            pickup.address
         ).fromHtml()
 
     }
@@ -146,5 +121,14 @@ class PickupPendingDetailDialog(
     fun show() {
         alertDialog.show()
     }
+
+    /*fun dismiss() {
+        dialog.dismiss()
+    }*/
+
+    interface DetailDialogListener {
+        fun clickOnCloseButton()
+    }
+
 
 }

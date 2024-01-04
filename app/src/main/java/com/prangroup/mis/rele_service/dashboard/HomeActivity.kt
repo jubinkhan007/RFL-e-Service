@@ -21,6 +21,7 @@ import com.prangroup.mis.rele_service.common.Constant.SP_IS_FROM_MENU_TO_PICKUP
 import com.prangroup.mis.rele_service.common.Constant.SP_UPDATE_LINK
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
+import com.prangroup.mis.rele_service.common.DialogBillInfo
 import com.prangroup.mis.rele_service.common.DownloadController
 import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
@@ -62,6 +63,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
         binding.mcvCompletedContainer.setOnClickListener(this)
         binding.mcvIssueContainer.setOnClickListener(this)
         binding.mcvWarrantyContainer.setOnClickListener(this)
+        binding.mcvBillInfoContainer.setOnClickListener(this)
         binding.swipe.setOnRefreshListener {
             loadInit()
         }
@@ -78,8 +80,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
             R.id.mcv_assigned_container -> {
                 startActivity(
                     Intent(this, AssignedActivity::class.java).putExtra(
-                        IT_IS_SEND_FEEDBACK,
-                        false
+                        IT_IS_SEND_FEEDBACK, false
                     ).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
                 )
             }
@@ -87,8 +88,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
             R.id.mcv_pending_container -> {
                 startActivity(
                     Intent(this, AssignedActivity::class.java).putExtra(
-                        IT_IS_SEND_FEEDBACK,
-                        true
+                        IT_IS_SEND_FEEDBACK, true
                     ).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
                 )
             }
@@ -96,8 +96,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
             R.id.mcv_completed_container -> {
                 startActivity(
                     Intent(this, AssignedActivity::class.java).putExtra(
-                        IT_IS_SEND_FEEDBACK,
-                        true
+                        IT_IS_SEND_FEEDBACK, true
                     ).putExtra(IT_IS_SOLVED_UNSOLVED, SOLVED)
                 )
             }
@@ -110,6 +109,11 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
 
             R.id.mcv_warranty_container -> {
                 startActivity(Intent(this, WarrantyHolderActivity::class.java))
+            }
+
+            R.id.mcv_bill_info_container -> {
+                val dialog = DialogBillInfo()
+                dialog.show(supportFragmentManager, dialog.tag)
             }
         }
     }
@@ -124,8 +128,9 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
                         try {
                             if (it.data != null) {
                                 sp.saveStringValue(SP_DEPOT_RESPONSE, oTsDepot(it.data!!))
-                                if (it.data?.link != null)
-                                    sp.saveStringValue(SP_UPDATE_LINK, it.data!!.link!!)
+                                if (it.data?.link != null) sp.saveStringValue(
+                                    SP_UPDATE_LINK, it.data!!.link!!
+                                )
                                 setupCountData(
                                     it.data!!.unSolveCount,
                                     it.data!!.pendingCount,
@@ -181,8 +186,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
                 R.id.pickup -> {
                     startActivity(
                         Intent(this, PickupActivity::class.java).putExtra(
-                            SP_IS_FROM_MENU_TO_PICKUP,
-                            true
+                            SP_IS_FROM_MENU_TO_PICKUP, true
                         )
                     )
                 }
@@ -222,12 +226,15 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
         binding.tvStaffName.text = user.userName
     }
 
-    private fun setupCountData(unsolvedCount: Int, pendingCount: Int, solvedCount: Int, pickupPendingCount: Int) {
+    private fun setupCountData(
+        unsolvedCount: Int, pendingCount: Int, solvedCount: Int, pickupPendingCount: Int
+    ) {
         binding.tvCompletedCount.text = if (solvedCount <= 999) solvedCount.toString() else "999+"
         binding.tvAssignedCount.text =
             if (unsolvedCount <= 999) unsolvedCount.toString() else "999+"
         binding.tvPendingCount.text = if (pendingCount <= 999) pendingCount.toString() else "999+"
-        binding.tvPickupCount.text =  if (pickupPendingCount <= 999) pickupPendingCount.toString() else "999+"
+        binding.tvPickupCount.text =
+            if (pickupPendingCount <= 999) pickupPendingCount.toString() else "999+"
     }
 
     /**

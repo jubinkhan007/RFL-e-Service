@@ -11,7 +11,7 @@ import com.prangroup.mis.rele_service.databinding.DlTaskDetail2Binding
 import com.prgmis.libservice.models.Assigned
 
 
-class TaskDetailDialog(
+class DialogTaskDetail(
     private val assigned: Assigned,
     private val dialog: Dialog,
     val activity: Activity,

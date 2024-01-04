@@ -13,15 +13,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.prangroup.mis.rele_service.R;
-import com.prgmis.libservice.models.OtherPart;
+import com.prgmis.libservice.models.SparePart;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class OtherACTAdapter extends ArrayAdapter<OtherPart> {
-    private final List<OtherPart> techList;
+public class AdapterSpareACT extends ArrayAdapter<SparePart> {
+    private final List<SparePart> techList;
 
-    public OtherACTAdapter(@NonNull Context context, @NonNull List<OtherPart> techs) {
+    public AdapterSpareACT(@NonNull Context context, @NonNull List<SparePart> techs) {
         super(context, 0, techs);
         techList = new ArrayList<>(techs);
     }
@@ -42,7 +42,7 @@ public class OtherACTAdapter extends ArrayAdapter<OtherPart> {
             );
         }
         TextView tvName = convertView.findViewById(R.id.tv_sp_option);
-        OtherPart tech = getItem(position);
+        SparePart tech = getItem(position);
         if (tech != null) {
             tvName.setText(tech.getName() + "[" + tech.getId() + "]");
         }
@@ -53,14 +53,14 @@ public class OtherACTAdapter extends ArrayAdapter<OtherPart> {
         @Override
         protected FilterResults performFiltering(CharSequence constraint) {
             FilterResults results = new FilterResults();
-            List<OtherPart> suggestions = new ArrayList<>();
+            List<SparePart> suggestions = new ArrayList<>();
 
             if (constraint == null || constraint.length() == 0) {
                 suggestions.addAll(techList);
             } else {
                 String filterPattern = constraint.toString().toLowerCase().trim();
 
-                for (OtherPart item : techList) {
+                for (SparePart item : techList) {
                     if (item.getName().toLowerCase().contains(filterPattern)) {
                         suggestions.add(item);
                     }
@@ -82,7 +82,7 @@ public class OtherACTAdapter extends ArrayAdapter<OtherPart> {
 
         @Override
         public CharSequence convertResultToString(Object resultValue) {
-            return (((OtherPart) resultValue).getName()) + "[" + (((OtherPart) resultValue).getName()) + "]";
+            return (((SparePart) resultValue).getName()) + "[" + (((SparePart) resultValue).getName()) + "]";
 
         }
     };

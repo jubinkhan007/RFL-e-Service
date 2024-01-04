@@ -18,6 +18,19 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+    <!-- selection -->
+    <ImageButton
+        android:id="@+id/ib_selection"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/_null"
+        android:padding="@dimen/_8dp"
+        android:src="@drawable/ic_settings_24"
+        app:layout_constraintEnd_toEndOf="@+id/iv_login"
+        app:layout_constraintTop_toTopOf="@+id/iv_login"
+        app:tint="@color/text_color" />
     <!-- username -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/til_username"
@@ -64,6 +77,30 @@
             android:inputType="textPassword"
             tools:ignore="TextContrastCheck" />
     </com.google.android.material.textfield.TextInputLayout>
+    <!-- selection -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_selection"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16dp"
+        android:layout_marginTop="@dimen/_4dp"
+        android:layout_marginEnd="@dimen/_16dp"
+        android:hint="@string/select_from_below"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/til_password"
+        app:startIconDrawable="@drawable/ic_settings_24">
+
+        <AutoCompleteTextView
+            android:id="@+id/act_selection"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:inputType="none"
+            tools:ignore="LabelFor"
+            tools:text="Happy" />
+    </com.google.android.material.textfield.TextInputLayout>
     <!-- remember me -->
     <CheckBox
         android:id="@+id/cb_remember_me"
@@ -76,7 +113,7 @@
         android:paddingEnd="@dimen/_8dp"
         android:text="@string/remember_me"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/til_password" />
+        app:layout_constraintTop_toBottomOf="@+id/til_selection" />
     <!-- button -->
     <Button
         android:id="@+id/btn_login"

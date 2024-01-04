@@ -12,7 +12,7 @@ import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.LoadingDialog
-import com.prangroup.mis.rele_service.common.PickupPendingDetailDialog
+import com.prangroup.mis.rele_service.common.DialogPickupPendingDetail
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
@@ -156,7 +156,7 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
 
     /** FROM ADAPTER*/
     override fun onView(position: Int, pickup: Pickup) {
-        val detailDialog = PickupPendingDetailDialog(pickup, this)
+        val detailDialog = DialogPickupPendingDetail(pickup, this)
         try {
             detailDialog.setupColor(pickup.pSMode.split(",")[1])
         } catch (e: Exception) {

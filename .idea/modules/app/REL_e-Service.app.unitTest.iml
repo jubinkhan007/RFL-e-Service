@@ -27,7 +27,6 @@
             <stringArg name="classpath">
               <args>
                 <arg>$MODULE_DIR$/../../../app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/R.jar</arg>
-                <arg>$MODULE_DIR$/../../../app/build/intermediates/compile_app_classes_jar/debug/classes.jar</arg>
                 <arg>$USER_HOME$/.gradle/caches/transforms-3/0e3f2d9aab6bf07d9f64f38d49bebf7e/transformed/navigation-common-2.6.0-api.jar</arg>
                 <arg>$USER_HOME$/.gradle/caches/transforms-3/f7d29ed4153fff1dd828055f28040bb6/transformed/navigation-common-ktx-2.6.0-api.jar</arg>
                 <arg>$USER_HOME$/.gradle/caches/transforms-3/ccbe7e4282eedbe223e32ca9c6c23ed5/transformed/navigation-runtime-2.6.0-api.jar</arg>
