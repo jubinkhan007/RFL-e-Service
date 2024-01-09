@@ -32,9 +32,9 @@ class ServiceV1 {
             Data("Paswd", "123456")
         )
         val common = Common("123456", VERSION_NO, USER_LOGIN, "Y", param)
-        val response =
+        /*val response =
             api2.login(common)
-        assertNotNull(response)
+        assertNotNull(response)*/
     }
 
     @Test
@@ -59,4 +59,11 @@ class ServiceV1 {
         assertNotNull(response)
     }
 
+    // TODO: BILL INFO
+    @Test
+    fun billInfoTest() = runBlocking {
+        val response =
+            api.billInfo("2072524", "7")
+        assertNotNull(response)
+    }
 }

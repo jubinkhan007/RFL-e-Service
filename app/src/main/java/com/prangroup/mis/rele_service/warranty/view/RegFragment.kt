@@ -40,7 +40,7 @@ class RegFragment : Fragment() {
     private val loadingDialog by lazy { LoadingDialog(requireActivity()) }
     private val warrantyVM: WarrantyVM by activityViewModels()
     private val sp by lazy { SP(requireActivity()) }
-    private val user by lazy { sTo(sp.getStringData(Constant.SP_USER_INFO)) }
+    private val userResponse by lazy { sTo(sp.getStringData(Constant.SP_USER_INFO)) }
 
     private val barcodeLauncher: ActivityResultLauncher<ScanOptions> = registerForActivityResult(
         ScanContract()
@@ -116,7 +116,7 @@ class RegFragment : Fragment() {
                 }
         }
         binding.btnSave.setOnClickListener {
-            if (formValidation()) {
+            if (formValidation() && userResponse.users != null) {
                 warrantyVM.activateWarranty(setupActivateData())
             }
         }
@@ -401,8 +401,8 @@ class RegFragment : Fragment() {
     private fun setupActivateData(): HashMap<String, String> {
         return hashMapOf(
             "Barcode" to binding.tilBarcode.editText!!.text.toString(),
-            "TechStaffID" to user.userId,
-            "TechName" to user.userName,
+            "TechStaffID" to userResponse.users!!.userId,
+            "TechName" to userResponse.users!!.userName,
             "DistId" to binding.tilBarcode.editText!!.text.toString(),
             "SalesDate" to binding.tilSalesDate.editText!!.text.toString(),
             "CustomerName" to binding.tilName.editText!!.text.toString(),

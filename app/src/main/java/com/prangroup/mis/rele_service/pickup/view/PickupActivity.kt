@@ -3,6 +3,7 @@ package com.prangroup.mis.rele_service.pickup.view
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.TextUtils
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -11,9 +12,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.prangroup.mis.rele_service.R
+import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.SP_DEPOT_RESPONSE
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_FROM_MENU_TO_PICKUP
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_RL_PICKUP_ACT
+import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.EntryDialogListener
 import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.DialogPickupDetail
@@ -21,6 +24,7 @@ import com.prangroup.mis.rele_service.common.PickupEntryDialog
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.hideKeyboard
+import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
 import com.prangroup.mis.rele_service.common.Utils.Companion.sToDepot
 import com.prangroup.mis.rele_service.databinding.ActivityPickupBinding
 import com.prangroup.mis.rele_service.pickup.PickupAdapter
@@ -36,7 +40,8 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
     private val binding by lazy { ActivityPickupBinding.inflate(layoutInflater) }
     private val loadingDialog by lazy { LoadingDialog(this) }
     private val sp by lazy { SP(this) }
-    private val depotResponse by lazy { sToDepot(sp.getStringData(SP_DEPOT_RESPONSE)) }
+    //private val depotResponse by lazy { sToDepot(sp.getStringData(SP_DEPOT_RESPONSE)) }
+    private val depotResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)).depotName }
     private val pickupVM by lazy { ViewModelProvider(this)[PickupVM::class.java] }
 
     private val pickups: MutableList<Pickup2> = mutableListOf()
@@ -55,7 +60,6 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
             ibSearch.setOnClickListener(this@PickupActivity)
             toolbar.ibBack.setOnClickListener(this@PickupActivity)
         }
-
     }
 
     private fun init() {
@@ -266,7 +270,7 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
 
     override fun onPickup(position: Int, pickup: Pickup2) {
         val pickupEntryDialog = PickupEntryDialog(
-            this@PickupActivity, this@PickupActivity, depotResponse.depots, pickup.feedbackId
+            this@PickupActivity, this@PickupActivity, depotResponse, pickup.feedbackId
         )
         pickupEntryDialog.showDialog()
         //Log.i("TAG", "onPickup: ${pickup.feedbackId} ${pickup.ticketId}")

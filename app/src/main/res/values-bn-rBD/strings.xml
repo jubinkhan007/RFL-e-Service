@@ -12,6 +12,8 @@
     <string name="english">ইংরেজি</string>
     <string name="bangla">বাংলা</string>
     <string name="select_from_below">নিচ থেকে নির্বাচন করুন</string>
+    <string name="click_this_button">এই বাটনটি চাপুন</string>
+    <string name="before_login_please_select">এই বাটনটি চাপুন এবং একটি প্রতিষ্ঠান নির্বাচন করুন।(এটি একবারই নির্বাচন করতে হবে এবং এটি সংরক্ষিত থাকবে)</string>
 
     <!-- TODO: HOME-->
     <string name="assigned_task">নির্ধারিত কাজ</string>
@@ -114,6 +116,7 @@
     <string name="cancel">বাতিল</string>
     <string name="exit">প্রস্থান</string>
     <string name="save">সেভ</string>
+    <string name="add_bill">%s ৳ বিল যোগ করুন</string>
     <string name="update">আপডেট/হালনাগাদ</string>
     <!-- TODO: ERROR/WARNING/SUCCESS -->
     <string name="network_error">নেটওয়ার্ক ত্রুটি, দয়া করে আবার চেষ্টা করুন</string>

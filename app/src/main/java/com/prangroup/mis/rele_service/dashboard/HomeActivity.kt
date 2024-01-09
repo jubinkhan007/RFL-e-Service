@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.prangroup.mis.rele_service.R
+import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SEND_FEEDBACK
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SOLVED_UNSOLVED
 import com.prangroup.mis.rele_service.common.Constant.PERMISSION_REQUEST_STORAGE
@@ -23,9 +24,9 @@ import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
 import com.prangroup.mis.rele_service.common.DialogBillInfo
 import com.prangroup.mis.rele_service.common.DownloadController
-import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
+import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.oTsDepot
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
 import com.prangroup.mis.rele_service.common.checkSelfPermissionCompat
@@ -44,18 +45,27 @@ import kotlinx.coroutines.launch
 class HomeActivity : AppCompatActivity(), View.OnClickListener {
     private val binding by lazy { ActivityHomeBinding.inflate(layoutInflater) }
     private val sp by lazy { SP(this) }
-    private val user by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
+    private val userResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
 
     private val dashVM by lazy { ViewModelProvider(this)[DashVM::class.java] }
-    private val loadingDialog by lazy { LoadingDialog(this) }
+    private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
+
+    //private val loadingDialog by lazy { LoadingDialog(this) }
     private val downloadController by lazy { DownloadController(this, sp) }
+    private val dialogBillInfo by lazy {
+        DialogBillInfo({
+            if (checkedItem > -1) dashVM.billInfo(it, getOrgCode(checkedItem))
+        }, { it1, it2 ->
+
+        })
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setupDemoData()
         observeData()
-        loadInit()
+        //loadInit()
         // click listener
         binding.ivMenu.setOnClickListener(this)
         binding.mcvAssignedContainer.setOnClickListener(this)
@@ -65,7 +75,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
         binding.mcvWarrantyContainer.setOnClickListener(this)
         binding.mcvBillInfoContainer.setOnClickListener(this)
         binding.swipe.setOnRefreshListener {
-            loadInit()
+            //loadInit()
         }
     }
 
@@ -112,8 +122,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
             }
 
             R.id.mcv_bill_info_container -> {
-                val dialog = DialogBillInfo()
-                dialog.show(supportFragmentManager, dialog.tag)
+                dialogBillInfo.show(supportFragmentManager, dialogBillInfo.tag)
             }
         }
     }
@@ -145,7 +154,6 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
                                 R.color.error_color,
                                 0
                             )
-                            //Log.i("TAG", "observeData: $e")
                         }
                     }
 
@@ -172,10 +180,57 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
                 }
             }
         }
+
+        lifecycleScope.launch {
+            dashVM.mBillInfoResponseSF.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        dialogBillInfo.shPB(false)
+                        try {
+                            if (it.data != null) {
+                                if (it.data!!.billInfo != null) {
+                                    dialogBillInfo.setData(
+                                        isEmpty = false, billInfoResponse = it.data!!
+                                    )
+                                } else {
+                                    dialogBillInfo.setData(
+                                        isEmpty = true,
+                                        message = getString(R.string.no_data_available)
+                                    )
+                                }
+                            } else {
+                                dialogBillInfo.setData(
+                                    isEmpty = true, message = getString(R.string.no_data_available)
+                                )
+                            }
+                        } catch (e: Exception) {
+                            dialogBillInfo.setData(
+                                isEmpty = true, message = getString(R.string.network_error)
+                            )
+                        }
+                    }
+
+                    Status.LOADING -> {
+                        dialogBillInfo.shPB(true)
+                    }
+
+                    Status.ERROR -> {
+                        dialogBillInfo.shPB(false)
+                        dialogBillInfo.setData(
+                            isEmpty = true, message = getString(R.string.network_error)
+                        )
+                    }
+
+                    Status.EMPTY -> {
+
+                    }
+                }
+            }
+        }
     }
 
-    private fun loadInit() {
-        dashVM.counter(user.userId)
+    private fun counter() {
+        if (userResponse.users != null) dashVM.counter(userResponse.users!!.userId)
     }
 
     private fun showPopupMenu(view: View) {
@@ -222,8 +277,10 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
 
     @SuppressLint("SetTextI18n")
     private fun setupDemoData() {
-        binding.tvStaffId.text = user.userId
-        binding.tvStaffName.text = user.userName
+        if (userResponse.users != null) {
+            binding.tvStaffId.text = userResponse.users!!.userId
+            binding.tvStaffName.text = userResponse.users!!.userName
+        }
     }
 
     private fun setupCountData(

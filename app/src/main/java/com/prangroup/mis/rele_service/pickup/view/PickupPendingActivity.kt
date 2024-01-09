@@ -40,7 +40,8 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
         setContentView(binding.root)
         init()
         observeData()
-        pickupVM.pickupPending(user.userId)
+        if (user.users != null)
+            pickupVM.pickupPending(user.users!!.userId)
         // click event
         binding.apply {
             toolbar.ibBack.setOnClickListener { finish() }
@@ -58,7 +59,8 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
     override fun onResume() {
         super.onResume()
         if (sp.getBooleanData(Constant.SP_IS_RL_PICKUP_ACT)) {
-            pickupVM.pickupPending(user.userId)
+            if (user.users != null)
+                pickupVM.pickupPending(user.users!!.userId)
             sp.saveBooleanValue(Constant.SP_IS_RL_PICKUP_ACT, false)
         }
     }

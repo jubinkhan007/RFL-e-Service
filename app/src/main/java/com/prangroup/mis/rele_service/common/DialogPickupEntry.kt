@@ -13,7 +13,7 @@ import com.prgmis.libservice.models.DepotName
 class PickupEntryDialog(
     private var activity: Activity,
     entryDialogListener: EntryDialogListener,
-    private val depots: MutableList<DepotName>,
+    private val depots: List<DepotName>,
     private val feedbackId: String = ""
 ) {
 

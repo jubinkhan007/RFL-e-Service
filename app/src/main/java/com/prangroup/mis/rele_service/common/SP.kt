@@ -63,9 +63,9 @@ class SP constructor(activity: Activity) {
 
     fun getIntData(key: String): Int {
         if (sp.contains(key)) {
-            return sp.getInt(key, 0)
+            return sp.getInt(key, -1)
         }
-        return 0
+        return -1
     }
 
     fun cleanSP() {

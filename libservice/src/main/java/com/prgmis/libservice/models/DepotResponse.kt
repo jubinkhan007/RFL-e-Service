@@ -16,9 +16,10 @@ data class DepotResponse(
     val link: String?
 )
 
+/*
 data class DepotName(
     @SerializedName("Id")
     val id: Int,
     @SerializedName("Name")
     val name: String
-)
+)*/

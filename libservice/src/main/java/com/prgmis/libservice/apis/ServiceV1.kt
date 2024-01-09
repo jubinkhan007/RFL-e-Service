@@ -2,7 +2,7 @@ package com.prgmis.libservice.apis
 
 import com.google.gson.JsonObject
 import com.prgmis.libservice.models.AssignedResponse
-import com.prgmis.libservice.models.Common
+import com.prgmis.libservice.models.BillInfoResponse
 import com.prgmis.libservice.models.DepotResponse
 import com.prgmis.libservice.models.FeedbackData
 import com.prgmis.libservice.models.InitResponse
@@ -25,9 +25,14 @@ import retrofit2.http.Query
 interface ServiceV1 {
 
     // TODO: USER AUTH
-    @POST("Login")
+    /*@POST("Login")
     suspend fun login(
         @Body queries: Common
+    ): UserResponse2*/
+
+    @POST("Auth/Login")
+    suspend fun login(
+        @Body map: Map<String, String>
     ): UserResponse
 
     // TODO: DASHBOARD
@@ -136,5 +141,12 @@ interface ServiceV1 {
     // activate warranty
     @POST("Warranty/ActivateWarranty")
     suspend fun activateWarranty(@Body hashMap: HashMap<String, String>): JsonObject
+
+    /**
+     * TODO: BILL INFO */
+    @GET("BillSms/GetDataForSendSmsToCustomer")
+    suspend fun billInfo(
+        @Query("ticketId") ticketId: String, @Query("groupId") orgCode: String
+    ): BillInfoResponse
 
 }

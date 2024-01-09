@@ -47,6 +47,8 @@ import com.journeyapps.barcodescanner.ScanIntentResult
 import com.journeyapps.barcodescanner.ScanOptions
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.AdapterAssistantACT
+import com.prangroup.mis.rele_service.common.AdapterOtherACT
+import com.prangroup.mis.rele_service.common.AdapterSpareACT
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_CONTACT_NO
 import com.prangroup.mis.rele_service.common.Constant.IT_LOCATION
@@ -57,15 +59,13 @@ import com.prangroup.mis.rele_service.common.Constant.SP_SERIAL_NO_SHOWCASE_COUN
 import com.prangroup.mis.rele_service.common.DialogCommon
 import com.prangroup.mis.rele_service.common.DialogCommon2
 import com.prangroup.mis.rele_service.common.DialogCommonListener
+import com.prangroup.mis.rele_service.common.DialogImageToTextDetection
 import com.prangroup.mis.rele_service.common.DialogMultipleSelection
 import com.prangroup.mis.rele_service.common.DialogMultipleSelectionListener
 import com.prangroup.mis.rele_service.common.FgCodeDialogItemListener
-import com.prangroup.mis.rele_service.common.DialogImageToTextDetection
 import com.prangroup.mis.rele_service.common.LoadingDialog
-import com.prangroup.mis.rele_service.common.AdapterOtherACT
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.SearchDialog
-import com.prangroup.mis.rele_service.common.AdapterSpareACT
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.datePickerDialog
 import com.prangroup.mis.rele_service.common.Utils.Companion.hideKeyboard
@@ -118,7 +118,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     private val taskVM by lazy { ViewModelProvider(this)[TaskVM::class.java] }
 
     private val sp by lazy { SP(this) }
-    private val user by lazy { sTo(sp.getStringData(Constant.SP_USER_INFO)) }
+    private val userResponse by lazy { sTo(sp.getStringData(Constant.SP_USER_INFO)) }
 
     private var ticketId: String? = null
     private var customerName: String? = null
@@ -383,8 +383,10 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             }
             // save
             fabSave.setOnClickListener {
-                if (taskVM.isInUpdateState.value!!) taskVM.updateFeedback(setupFeedbackData())
-                else taskVM.saveFeedback(setupFeedbackData())
+                if (userResponse.users != null) {
+                    if (taskVM.isInUpdateState.value!!) taskVM.updateFeedback(setupFeedbackData())
+                    else taskVM.saveFeedback(setupFeedbackData())
+                }
                 //val gson = Gson()
                 //Log.i("TAG", "onCreate: ${gson.toJson(setupFeedbackData())}")
             }
@@ -407,9 +409,12 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             try {
                 //taskVM.setZoneId(bundle.getInt(IT_ZONE_ID))
                 //Log.i("TAG", "okhttp: ${bundle.getInt(IT_ZONE_ID).toString()}")
-                loadCommonData(
-                    bundle.getString(IT_TICKET_ID).toString(), user.userData[0].zoneId.toString()
-                )
+                if (userResponse.users != null) {
+                    loadCommonData(
+                        bundle.getString(IT_TICKET_ID).toString(),
+                        userResponse.users!!.zoneId.toString()
+                    )
+                }
             } catch (e: Exception) {
                 Toast.makeText(
                     this@TaskActivity,
@@ -1480,10 +1485,12 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
 
     private fun setMainAssistantName() {
         val color = ContextCompat.getColor(this, R.color.text_color)
-        val text = SpannableStringBuilder().append(getString(R.string.solved_by))
-            .color(color) { append(" " + user.userName + " ") }
-            .append(getString(R.string.have_any_assistant))
-        binding.page3.tvSolvedByMain.text = text
+        if (userResponse.users != null) {
+            val text = SpannableStringBuilder().append(getString(R.string.solved_by))
+                .color(color) { append(" " + userResponse.users!!.userName + " ") }
+                .append(getString(R.string.have_any_assistant))
+            binding.page3.tvSolvedByMain.text = text
+        }
     }
 
     /**
@@ -1816,7 +1823,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             checkedSubProblems,
             taskStatus[taskVM.selectedIndexStatus.value!!].id.toInt(),
             cTypes[taskVM.selectedIndexCTypes.value!!].id.toInt(),
-            user.userId,
+            userResponse.users!!.userId,
             selectedAssistants.map { it.id },
             selectedSpareParts,
             selectedOtherParts,

@@ -15,6 +15,7 @@ object Constant {
     const val SP_UPDATE_APK_DIR = "sp_update_dir"
 
     const val SP_SERIAL_NO_SHOWCASE_COUNT = "sp_update_dir"
+    const val SP_ORG_SELECTION_SHOWCASE_COUNT = "sp_org_selection"
 
     const val SP_IS_RL_ASSIGNED_ACT = "sp_is_reload_assigned_activity"
     const val SP_IS_RL_PICKUP_ACT = "sp_is_reload_pickup_activity"

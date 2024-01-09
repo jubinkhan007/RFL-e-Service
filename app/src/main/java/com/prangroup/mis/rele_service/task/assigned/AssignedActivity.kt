@@ -46,7 +46,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     private val binding by lazy { ActivityAssignedBinding.inflate(layoutInflater) }
     private val assignedVM by lazy { ViewModelProvider(this)[AssignedVM::class.java] }
     private val sp by lazy { SP(this) }
-    private val user by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
+    private val userResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
 
     private var isSendFeedBack: Boolean = false
     private var statusId: Int = UNSOLVED
@@ -126,10 +126,12 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     }
 
     private fun loadData() {
-        if (statusId == 2)
-            assignedVM.assign(user.userId, isSendFeedBack, statusId)
-        else
-            assignedVM.assign(user.userId, isSendFeedBack, statusId, true)
+        if (userResponse.users != null) {
+            if (statusId == 2)
+                assignedVM.assign(userResponse.users!!.userId, isSendFeedBack, statusId)
+            else
+                assignedVM.assign(userResponse.users!!.userId, isSendFeedBack, statusId, true)
+        }
     }
 
     private fun setupRV() {

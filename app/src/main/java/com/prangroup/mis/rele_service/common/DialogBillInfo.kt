@@ -3,22 +3,27 @@ package com.prangroup.mis.rele_service.common
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.text.Editable
 import android.text.TextUtils
+import android.text.TextWatcher
+import android.transition.AutoTransition
+import android.transition.TransitionManager
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.DialogFragment
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.databinding.DlBillInfoBinding
-import com.prgmis.libservice.models.ItemInfo
+import com.prgmis.libservice.models.BillInfoResponse
 
-class DialogBillInfo : DialogFragment() {
+class DialogBillInfo(
+    val onSearch: (ticketId: String) -> Unit,
+    val onSave: (amount: String, note: String) -> Unit,
+) : DialogFragment() {
     private var binding: DlBillInfoBinding? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        //setStyle(STYLE_NO_FRAME, R.style.FullScreenDialog)
-    }
 
     override fun onStart() {
         super.onStart()
@@ -26,8 +31,7 @@ class DialogBillInfo : DialogFragment() {
         // Set the dialog to fullscreen
         dialog?.window?.apply {
             setLayout(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
             )
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         }
@@ -46,6 +50,8 @@ class DialogBillInfo : DialogFragment() {
     }
 
     private fun init() {
+        // reset view
+        //setData(isError = true, isEmpty = true)
         binding!!.apply {
             toolbar.tvTitle.text = getString(R.string.bill_info)
             error.tvEmpty.text = getString(R.string.put_ticket_id_into_searchbox)
@@ -53,40 +59,100 @@ class DialogBillInfo : DialogFragment() {
             toolbar.ibBack.setOnClickListener { dismiss() }
             ibSearch.setOnClickListener {
                 if (!TextUtils.isEmpty(svAll.text.toString())) {
-                    setData(isEmpty = false)
+                    onSearch(svAll.text.toString())
+                    svAll.setText("")
                 }
             }
+            tvProductInfo.setOnClickListener {
+                exProductInfo(
+                    clProductInfoContainer, clProductInfoContainer, tvProductInfo
+                )
+            }
+            btnSave.setOnClickListener {
+                if (!TextUtils.isEmpty(tilBill.editText!!.text.toString())) {
+                    tilBill.isErrorEnabled = false
+                } else
+                    tilBill.error = getString(R.string.required)
+            }
+            // text change listener
+            tilDiscount.editText!!.addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(s: Editable?) {
+                    if (!TextUtils.isEmpty(tilBill.editText!!.text.toString())) {
+                        try {
+                            val totalAmount = tilBill.editText!!.text.toString()
+                                .toInt() - ((tilDiscount.editText!!.text.toString()
+                                .toDouble() / 100) * tilBill.editText!!.text.toString().toDouble())
+                            if (totalAmount > 0)
+                                btnSave.text = getString(R.string.add_bill, totalAmount.toString())
+                            else
+                                btnSave.text =
+                                    getString(R.string.add_bill, tilBill.editText!!.text.toString())
+                            Log.i("TAG", "afterTextChanged: $totalAmount")
+                        } catch (e: Exception) {
+                            Log.i("TAG", "afterTextChanged: $e")
+                            btnSave.text =
+                                getString(R.string.add_bill, tilBill.editText!!.text.toString())
+                        }
+
+                    }
+                }
+
+                override fun beforeTextChanged(
+                    s: CharSequence?, start: Int, count: Int, after: Int
+                ) {
+                }
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                }
+            })
+            tilBill.editText!!.addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(s: Editable?) {
+                    tilDiscount.editText!!.setText("")
+                    tilBill.isErrorEnabled = false
+                    btnSave.text = getString(R.string.add_bill, tilBill.editText!!.text.toString())
+                }
+
+                override fun beforeTextChanged(
+                    s: CharSequence?, start: Int, count: Int, after: Int
+                ) {
+                }
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                }
+            })
         }
     }
 
-    private fun setData(
+    fun setData(
         isError: Boolean = false,
         isEmpty: Boolean,
         message: String = getString(R.string.put_ticket_id_into_searchbox),
-        itemInfo: ItemInfo? = null
+        billInfoResponse: BillInfoResponse? = null
     ) {
         binding!!.apply {
             if (!isError) {
                 clDataContainer.visibility = View.VISIBLE
                 error.clEmptyView.visibility = View.INVISIBLE
-
                 if (isEmpty) {
                     clDataContainer.visibility = View.INVISIBLE
                     error.clEmptyView.visibility = View.VISIBLE
                     error.tvEmpty.text = getString(R.string.no_data_available)
                 } else {
-                    //if (itemInfo != null) {
-                    tilBarcode.editText!!.setText("123456789")
-                    tilBrandName.editText!!.setText("Vision")
-                    tilModelName.editText!!.setText("Fan 123456")
-                    tilName.editText!!.setText("Md. Akash Ahmed")
-                    tilMobileNo.editText!!.setText("01674123654")
-                    //}
+                    if (billInfoResponse != null) {
+                        if (billInfoResponse.billInfo != null) {
+                            tilTicketId.editText!!.setText(billInfoResponse.billInfo!!.ticketId)
+                            tilProductName.editText!!.setText(billInfoResponse.billInfo!!.productName)
+                            tilProblemName.editText!!.setText(billInfoResponse.billInfo!!.problemName.trim())
+                            tilName.editText!!.setText(billInfoResponse.billInfo!!.customerName)
+                            tilMobileNo.editText!!.setText(billInfoResponse.billInfo!!.customerContactNo)
+
+                        }
+                    }
                 }
             } else {
-                tilBarcode.editText!!.setText("")
-                tilBrandName.editText!!.setText("")
-                tilModelName.editText!!.setText("")
+                tilTicketId.editText!!.setText("")
+                tilProductName.editText!!.setText("")
+                tilProblemName.editText!!.setText("")
                 tilName.editText!!.setText("")
                 tilMobileNo.editText!!.setText("")
                 tilBill.editText!!.setText("")
@@ -99,7 +165,7 @@ class DialogBillInfo : DialogFragment() {
         }
     }
 
-    private fun shPB(isShowed: Boolean) {
+    fun shPB(isShowed: Boolean) {
         binding!!.apply {
             clDataContainer.visibility = View.GONE
             error.clEmptyView.visibility = View.VISIBLE
@@ -112,6 +178,22 @@ class DialogBillInfo : DialogFragment() {
                 ibSearch.visibility = View.VISIBLE
                 error.tvEmpty.text = getString(R.string.put_ticket_id_into_searchbox)
             }
+        }
+    }
+
+    private fun exProductInfo(
+        clMain: ConstraintLayout, llSubMain: ConstraintLayout, tvArrow: TextView
+    ) {
+        // if already expanded
+        if (llSubMain.visibility == View.VISIBLE) {
+            llSubMain.visibility = View.GONE
+            tvArrow.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.ic_arrow_down_24, 0)
+        } else {
+            TransitionManager.beginDelayedTransition(clMain, AutoTransition())
+            llSubMain.visibility = View.VISIBLE
+            tvArrow.setCompoundDrawablesWithIntrinsicBounds(
+                0, 0, R.drawable.ic_arrow_up_24, 0
+            )
         }
     }
 

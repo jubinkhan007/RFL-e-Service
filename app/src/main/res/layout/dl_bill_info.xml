@@ -85,6 +85,7 @@
                 android:textAppearance="@style/TextAppearance.AppCompat.Small"
                 android:textColor="@color/text_color"
                 android:textStyle="bold"
+                app:drawableEndCompat="@drawable/ic_arrow_down_24"
                 app:drawableTint="@color/text_color"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -93,18 +94,18 @@
                 android:id="@+id/cl_product_info_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="visible"
+                android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@+id/tv_product_info">
-                <!-- barcode -->
+                <!-- ticket id -->
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/til_barcode"
+                    android:id="@+id/til_ticket_id"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_16dp"
                     android:layout_marginTop="@dimen/_8dp"
                     android:layout_marginEnd="@dimen/_16dp"
                     android:enabled="false"
-                    android:hint="@string/barcode"
+                    android:hint="@string/ticket_id"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
@@ -126,7 +127,7 @@
                     android:orientation="horizontal"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/til_barcode">
+                    app:layout_constraintTop_toBottomOf="@+id/til_ticket_id">
                     <!-- brand name -->
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -141,12 +142,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/rubik"
-                            android:text="@string/brand_name"
+                            android:text="@string/product_name"
                             android:textColor="@android:color/darker_gray"
                             android:textSize="@dimen/_10sp" />
 
                         <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/til_brand_name"
+                            android:id="@+id/til_product_name"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:enabled="false">
@@ -172,12 +173,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/rubik"
-                            android:text="@string/model_name"
+                            android:text="@string/problem_name"
                             android:textColor="@android:color/darker_gray"
                             android:textSize="@dimen/_10sp" />
 
                         <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/til_model_name"
+                            android:id="@+id/til_problem_name"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:enabled="false"
@@ -263,13 +264,13 @@
             <!-- bill -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_bill"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16dp"
                 android:layout_marginTop="@dimen/_8dp"
-                android:layout_marginEnd="@dimen/_16dp"
+                android:layout_marginEnd="@dimen/_2dp"
                 app:boxBackgroundColor="@color/new_light_color"
-                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/til_discount"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/ll_nm">
 
@@ -281,7 +282,27 @@
                     android:textSize="@dimen/_12sp"
                     tools:ignore="TextContrastCheck,VisualLintTextFieldSize" />
             </com.google.android.material.textfield.TextInputLayout>
-            <!-- email -->
+            <!-- discount -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_discount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_2dp"
+                android:layout_marginTop="@dimen/_8dp"
+                android:layout_marginEnd="@dimen/_16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/til_bill"
+                app:layout_constraintTop_toBottomOf="@+id/ll_nm">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/discount"
+                    android:inputType="numberDecimal"
+                    android:textSize="@dimen/_12sp"
+                    tools:ignore="TextContrastCheck,VisualLintTextFieldSize" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <!-- note -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/til_note"
                 android:layout_width="match_parent"
@@ -298,7 +319,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/note"
-                    android:inputType="textEmailAddress"
+                    android:inputType="text"
                     android:textSize="@dimen/_12sp"
                     tools:ignore="TextContrastCheck,VisualLintTextFieldSize" />
             </com.google.android.material.textfield.TextInputLayout>

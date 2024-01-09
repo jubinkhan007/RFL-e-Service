@@ -22,7 +22,7 @@ import com.google.android.material.textfield.TextInputLayout
 import com.google.gson.Gson
 import com.prangroup.mis.rele_service.R
 import com.prgmis.libservice.models.DepotResponse
-import com.prgmis.libservice.models.User
+import com.prgmis.libservice.models.UserResponse
 import java.text.DecimalFormat
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -61,14 +61,14 @@ class Utils {
             )
         }
 
-        fun oTs(user: User): String {
+        fun oTs(user: UserResponse): String {
             val gson = Gson()
             return gson.toJson(user)
         }
 
-        fun sTo(string: String): User {
+        fun sTo(string: String): UserResponse {
             val gson = Gson()
-            return gson.fromJson(string, User::class.java)
+            return gson.fromJson(string, UserResponse::class.java)
         }
 
         fun oTsDepot(depotResponse: DepotResponse): String {
@@ -143,7 +143,12 @@ class Utils {
             }
         }
 
-        fun datePickerDialog(activity: Activity, tv: TextView? = null, edtText: EditText? = null, pastDate: Long = 0) {
+        fun datePickerDialog(
+            activity: Activity,
+            tv: TextView? = null,
+            edtText: EditText? = null,
+            pastDate: Long = 0
+        ) {
             val calendar = Calendar.getInstance()
             val mYear = calendar[Calendar.YEAR]
             val mMonth = calendar[Calendar.MONTH]
@@ -200,7 +205,7 @@ class Utils {
             }
         }
 
-         fun customerCall(activity: Activity, phoneNumber: String) {
+        fun customerCall(activity: Activity, phoneNumber: String) {
             try {
                 val dialIntent = Intent(Intent.ACTION_DIAL).apply {
                     data = Uri.parse("tel:$phoneNumber")
@@ -211,12 +216,16 @@ class Utils {
             }
         }
 
-         fun copyText(context: Context, text: String) {
-             val clipboard =
-                 context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-             val clip = ClipData.newPlainText("Copied", text)
-             clipboard.setPrimaryClip(clip)
-         }
+        fun copyText(context: Context, text: String) {
+            val clipboard =
+                context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            val clip = ClipData.newPlainText("Copied", text)
+            clipboard.setPrimaryClip(clip)
+        }
+
+        fun getOrgCode(checkedItem: Int): String {
+            return if (checkedItem == 0) "8" else if (checkedItem == 1) "7" else "0"
+        }
 
     }
 

@@ -11,6 +11,8 @@
     <string name="english">english</string>
     <string name="bangla">bangla</string>
     <string name="select_from_below">Select from below</string>
+    <string name="click_this_button">Click this button</string>
+    <string name="before_login_please_select">Click this button to select an organization.\n(This is a one-time selection, and it will be saved)</string>
 
     <!-- TODO: HOME -->
     <string name="assigned_task">Assigned Task</string>
@@ -113,6 +115,7 @@
     <string name="cancel">Cancel</string>
     <string name="exit">Exit</string>
     <string name="save">Save</string>
+    <string name="add_bill">Add Bill %s ৳</string>
     <string name="update">Update</string>
     <!-- TODO: ERROR/WARNING/SUCCESS -->
     <string name="network_error">network error, please try again</string>
@@ -175,6 +178,9 @@
     <string name="rel_rec">REL REC</string>
     <string name="rmil">RMIL</string>
 
+    <!--
+        THA=8, RAC=7, RMIL=0
+    -->
     <string-array name="selection">
         <item>@string/rel_tha</item>
         <item>@string/rel_rec</item>
