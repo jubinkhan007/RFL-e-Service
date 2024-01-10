@@ -28,6 +28,7 @@
     <string name="check">চেক</string>
     <string name="registration">রেজিস্ট্রেশন</string>
     <string name="view">দেখুন</string>
+    <string name="tap_for_count">গণনা দেখতে ট্যাপ করুন</string>
     <string name="logout">প্রস্থান</string>
 
     <!-- TODO: TASK -->

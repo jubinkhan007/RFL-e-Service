@@ -5,6 +5,8 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
@@ -17,7 +19,6 @@ import com.prangroup.mis.rele_service.common.Constant.IT_IS_SEND_FEEDBACK
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SOLVED_UNSOLVED
 import com.prangroup.mis.rele_service.common.Constant.PERMISSION_REQUEST_STORAGE
 import com.prangroup.mis.rele_service.common.Constant.SOLVED
-import com.prangroup.mis.rele_service.common.Constant.SP_DEPOT_RESPONSE
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_FROM_MENU_TO_PICKUP
 import com.prangroup.mis.rele_service.common.Constant.SP_UPDATE_LINK
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
@@ -25,14 +26,15 @@ import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
 import com.prangroup.mis.rele_service.common.DialogBillInfo
 import com.prangroup.mis.rele_service.common.DownloadController
 import com.prangroup.mis.rele_service.common.SP
+import com.prangroup.mis.rele_service.common.TapFlag
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
-import com.prangroup.mis.rele_service.common.Utils.Companion.oTsDepot
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
 import com.prangroup.mis.rele_service.common.checkSelfPermissionCompat
 import com.prangroup.mis.rele_service.common.requestPermissionsCompat
 import com.prangroup.mis.rele_service.common.shouldShowRequestPermissionRationaleCompat
 import com.prangroup.mis.rele_service.common.showSnackBar
+import com.prangroup.mis.rele_service.common.toast
 import com.prangroup.mis.rele_service.databinding.ActivityHomeBinding
 import com.prangroup.mis.rele_service.login.LoginActivity
 import com.prangroup.mis.rele_service.pickup.view.PickupActivity
@@ -42,7 +44,7 @@ import com.prangroup.mis.rele_service.warranty.WarrantyHolderActivity
 import com.prgmis.libservice.utils.Status
 import kotlinx.coroutines.launch
 
-class HomeActivity : AppCompatActivity(), View.OnClickListener {
+class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClickListener {
     private val binding by lazy { ActivityHomeBinding.inflate(layoutInflater) }
     private val sp by lazy { SP(this) }
     private val userResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
@@ -51,12 +53,25 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
     private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
 
     //private val loadingDialog by lazy { LoadingDialog(this) }
+    private var longPressFlag = ""
     private val downloadController by lazy { DownloadController(this, sp) }
     private val dialogBillInfo by lazy {
         DialogBillInfo({
             if (checkedItem > -1) dashVM.billInfo(it, getOrgCode(checkedItem))
-        }, { it1, it2 ->
-
+        }, { ticketId, amount, discount, netAmount, name, mobileNo, note ->
+            dashVM.saveBillInfo(
+                hashMapOf(
+                    "TicketId" to ticketId,
+                    "BillNote" to note,
+                    "BillAmount" to amount,
+                    "Discount" to discount,
+                    "UserId" to userResponse.users!!.userId,
+                    "CustomerName" to name,
+                    "ContactNo" to mobileNo,
+                    "Amount" to netAmount,
+                    "GroupId" to getOrgCode(checkedItem)
+                )
+            )
         })
     }
 
@@ -77,6 +92,11 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
         binding.swipe.setOnRefreshListener {
             //loadInit()
         }
+        // long press
+        binding.mcvAssignedContainer.setOnLongClickListener(this)
+        binding.mcvPendingContainer.setOnLongClickListener(this)
+        binding.mcvCompletedContainer.setOnLongClickListener(this)
+        binding.mcvIssueContainer.setOnLongClickListener(this)
     }
 
     override fun onClick(p0: View?) {
@@ -127,27 +147,54 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
         }
     }
 
+    override fun onLongClick(v: View?): Boolean {
+        when (v?.id) {
+            R.id.mcv_assigned_container -> {
+                longPressFlag = TapFlag.Unsolved.name
+                counter(longPressFlag)
+                //showPbCounter(TapFlag.Unsolved.name)
+            }
+
+            R.id.mcv_pending_container -> {
+                longPressFlag = TapFlag.Pending.name
+                counter(longPressFlag)
+            }
+
+            R.id.mcv_completed_container -> {
+                longPressFlag = TapFlag.Solved.name
+                counter(longPressFlag)
+            }
+
+            R.id.mcv_issue_container -> {
+                longPressFlag = TapFlag.PendingPickup.name
+                counter(longPressFlag)
+            }
+        }
+        return true
+    }
+
     private fun observeData() {
         lifecycleScope.launch {
             dashVM.mDepotResponseSF.collect {
                 when (it.status) {
                     Status.SUCCESS -> {
-                        //loadingDialog.dismiss()
-                        binding.swipe.isRefreshing = false
                         try {
                             if (it.data != null) {
-                                sp.saveStringValue(SP_DEPOT_RESPONSE, oTsDepot(it.data!!))
-                                if (it.data?.link != null) sp.saveStringValue(
+                                //sp.saveStringValue(SP_DEPOT_RESPONSE, oTsDepot(it.data!!))
+                                /*if (it.data?.link != null) sp.saveStringValue(
                                     SP_UPDATE_LINK, it.data!!.link!!
-                                )
+                                )*/
+                                hidePbCounter()
                                 setupCountData(
                                     it.data!!.unSolveCount,
                                     it.data!!.pendingCount,
                                     it.data!!.solveCount,
                                     it.data!!.pickupPendingCount,
+                                    longPressFlag
                                 )
                             }
                         } catch (e: Exception) {
+                            hidePbCounter(true)
                             customSnackBar(
                                 this@HomeActivity,
                                 getString(R.string.network_error),
@@ -158,20 +205,17 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
                     }
 
                     Status.LOADING -> {
-                        //loadingDialog.show()
-                        binding.swipe.isRefreshing = true
+                        showPbCounter(longPressFlag)
                     }
 
                     Status.ERROR -> {
-                        //loadingDialog.dismiss()
-                        binding.swipe.isRefreshing = false
+                        hidePbCounter(true)
                         customSnackBar(
                             this@HomeActivity,
                             getString(R.string.network_error),
                             R.color.error_color,
                             0
                         )
-                        //Log.i("TAG", "observeData: ${it.message}")
                     }
 
                     Status.EMPTY -> {
@@ -227,10 +271,48 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
                 }
             }
         }
+
+        lifecycleScope.launch {
+            dashVM.mSaveBillInfoResponseSF.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        dialogBillInfo.shPBSave(false)
+                        try {
+                            if (it.data != null) {
+                                if (it.data!!.status) {
+                                    dialogBillInfo.close()
+                                    it.data!!.message.toast(this@HomeActivity)
+                                }
+                            }
+                        } catch (e: Exception) {
+                            getString(R.string.network_error).toast(this@HomeActivity)
+                        }
+                    }
+
+                    Status.LOADING -> {
+                        dialogBillInfo.shPBSave(true)
+                    }
+
+                    Status.ERROR -> {
+                        dialogBillInfo.shPBSave(false)
+                        getString(R.string.network_error).toast(this@HomeActivity)
+
+                    }
+
+                    Status.EMPTY -> {
+
+                    }
+                }
+            }
+        }
     }
 
-    private fun counter() {
-        if (userResponse.users != null) dashVM.counter(userResponse.users!!.userId)
+    private fun counter(type: String) {
+        if (userResponse.users != null) dashVM.counter(
+            userResponse.users!!.userId,
+            type,
+            getOrgCode(checkedItem)
+        )
     }
 
     private fun showPopupMenu(view: View) {
@@ -284,14 +366,130 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
     }
 
     private fun setupCountData(
-        unsolvedCount: Int, pendingCount: Int, solvedCount: Int, pickupPendingCount: Int
+        unsolvedCount: Int,
+        pendingCount: Int,
+        solvedCount: Int,
+        pickupPendingCount: Int,
+        type: String
     ) {
-        binding.tvCompletedCount.text = if (solvedCount <= 999) solvedCount.toString() else "999+"
+        /*binding.tvCompletedCount.text = if (solvedCount <= 999) solvedCount.toString() else "999+"
         binding.tvAssignedCount.text =
             if (unsolvedCount <= 999) unsolvedCount.toString() else "999+"
         binding.tvPendingCount.text = if (pendingCount <= 999) pendingCount.toString() else "999+"
         binding.tvPickupCount.text =
-            if (pickupPendingCount <= 999) pickupPendingCount.toString() else "999+"
+            if (pickupPendingCount <= 999) pickupPendingCount.toString() else "999+"*/
+        when (type) {
+            TapFlag.Unsolved.name -> {
+                //if (unsolvedCount != 0 && pendingCount == 0 && solvedCount == 0 && pickupPendingCount == 0) {
+                    binding.tvAssignedCount.text =
+                        if (unsolvedCount <= 999) unsolvedCount.toString() else "999+"
+                //} else {
+                    binding.tvCompletedCount.text = "..."
+                    binding.tvPendingCount.text = "..."
+                    binding.tvPickupCount.text = "..."
+                //}
+            }
+
+            TapFlag.Pending.name -> {
+                //if (unsolvedCount == 0 && pendingCount != 0 && solvedCount == 0 && pickupPendingCount == 0) {
+                    binding.tvPendingCount.text =
+                        if (pendingCount <= 999) pendingCount.toString() else "999+"
+                //} else {
+                    binding.tvCompletedCount.text = "..."
+                    binding.tvAssignedCount.text = "..."
+                    binding.tvPickupCount.text = "..."
+                //}
+            }
+
+            TapFlag.Solved.name -> {
+                //if (unsolvedCount == 0 && pendingCount == 0 && solvedCount != 0 && pickupPendingCount == 0) {
+                    binding.tvCompletedCount.text =
+                        if (solvedCount <= 999) solvedCount.toString() else "999+"
+                //} else {
+                    binding.tvPendingCount.text = "..."
+                    binding.tvAssignedCount.text = "..."
+                    binding.tvPickupCount.text = "..."
+                //}
+            }
+
+            TapFlag.PendingPickup.name -> {
+                //if (unsolvedCount == 0 && pendingCount == 0 && solvedCount == 0 && pickupPendingCount != 0) {
+                    binding.tvPickupCount.text =
+                        if (pickupPendingCount <= 999) pickupPendingCount.toString() else "999+"
+                //} else {
+                    binding.tvPendingCount.text = "..."
+                    binding.tvAssignedCount.text = "..."
+                    binding.tvCompletedCount.text = "..."
+                //}
+            }
+        }
+        // every 5s data will reset
+        Handler(Looper.getMainLooper()).postDelayed({
+            hidePbCounter(true)
+        }, 5000)
+    }
+
+    private fun showPbCounter(type: String) {
+        if (TapFlag.Unsolved.name == type) {
+            binding.pbAssignCount.visibility = View.VISIBLE
+            binding.pbPendingCount.visibility = View.INVISIBLE
+            binding.pbCompletedCount.visibility = View.INVISIBLE
+            binding.pbPickupCount.visibility = View.INVISIBLE
+
+            binding.tvAssignedCount.visibility = View.INVISIBLE
+            binding.tvPendingCount.visibility = View.VISIBLE
+            binding.tvCompletedCount.visibility = View.VISIBLE
+            binding.tvPickupCount.visibility = View.VISIBLE
+        } else if (TapFlag.Pending.name == type) {
+            binding.pbAssignCount.visibility = View.INVISIBLE
+            binding.pbPendingCount.visibility = View.VISIBLE
+            binding.pbCompletedCount.visibility = View.INVISIBLE
+            binding.pbPickupCount.visibility = View.INVISIBLE
+
+            binding.tvAssignedCount.visibility = View.VISIBLE
+            binding.tvPendingCount.visibility = View.INVISIBLE
+            binding.tvCompletedCount.visibility = View.VISIBLE
+            binding.tvPickupCount.visibility = View.VISIBLE
+        } else if (TapFlag.Solved.name == type) {
+            binding.pbAssignCount.visibility = View.INVISIBLE
+            binding.pbPendingCount.visibility = View.INVISIBLE
+            binding.pbCompletedCount.visibility = View.VISIBLE
+            binding.pbPickupCount.visibility = View.INVISIBLE
+
+            binding.tvAssignedCount.visibility = View.VISIBLE
+            binding.tvPendingCount.visibility = View.VISIBLE
+            binding.tvCompletedCount.visibility = View.INVISIBLE
+            binding.tvPickupCount.visibility = View.VISIBLE
+        } else {
+            binding.pbAssignCount.visibility = View.INVISIBLE
+            binding.pbPendingCount.visibility = View.INVISIBLE
+            binding.pbCompletedCount.visibility = View.INVISIBLE
+            binding.pbPickupCount.visibility = View.VISIBLE
+
+            binding.tvAssignedCount.visibility = View.VISIBLE
+            binding.tvPendingCount.visibility = View.VISIBLE
+            binding.tvCompletedCount.visibility = View.VISIBLE
+            binding.tvPickupCount.visibility = View.INVISIBLE
+        }
+    }
+
+    private fun hidePbCounter(hasError: Boolean = false) {
+        binding.pbAssignCount.visibility = View.INVISIBLE
+        binding.pbPendingCount.visibility = View.INVISIBLE
+        binding.pbCompletedCount.visibility = View.INVISIBLE
+        binding.pbPickupCount.visibility = View.INVISIBLE
+
+        binding.tvAssignedCount.visibility = View.VISIBLE
+        binding.tvPendingCount.visibility = View.VISIBLE
+        binding.tvCompletedCount.visibility = View.VISIBLE
+        binding.tvPickupCount.visibility = View.VISIBLE
+
+        if (hasError) {
+            binding.tvAssignedCount.text = "..."
+            binding.tvPendingCount.text = "..."
+            binding.tvCompletedCount.text = "..."
+            binding.tvPickupCount.text = "..."
+        }
     }
 
     /**
@@ -340,5 +538,6 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener {
             )
         }
     }
+
 
 }

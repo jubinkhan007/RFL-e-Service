@@ -12,6 +12,7 @@ import com.prgmis.libservice.models.PickupResponse
 import com.prgmis.libservice.models.ProblemResponse
 import com.prgmis.libservice.models.ScanDataResponse
 import com.prgmis.libservice.models.SparePartResponse
+import com.prgmis.libservice.models.Status2
 import com.prgmis.libservice.models.SubProblemResponse
 import com.prgmis.libservice.models.UserResponse
 import com.prgmis.libservice.models.WarrantyItemResponse
@@ -39,7 +40,9 @@ interface ServiceV1 {
     //@GET("Feedback/GetDepotAndDashboardCount")
     @GET("Feedback/GetDepotAndDashboardCountAsyncrous")
     suspend fun counter(
-        @Query("userId") userId: String
+        @Query("userId") userId: String,
+        @Query("type") type: String,
+        @Query("groupId") orgCode: String,
     ): DepotResponse
 
     // TODO: ASSIGNED NEW & PENDING
@@ -148,5 +151,10 @@ interface ServiceV1 {
     suspend fun billInfo(
         @Query("ticketId") ticketId: String, @Query("groupId") orgCode: String
     ): BillInfoResponse
+
+    @PUT("BillSms/AddBillAmountAndSendSms")
+    suspend fun saveBillInfo(
+        @Body hashMap: HashMap<String, String>
+    ): Status2
 
 }

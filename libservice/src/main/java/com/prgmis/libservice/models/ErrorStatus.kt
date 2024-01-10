@@ -9,3 +9,10 @@ data class ErrorStatus(
     @SerializedName("Status")
     val status: Boolean
 )
+
+data class Status2(
+    @SerializedName("MESSAGES")
+    val message: String,
+    @SerializedName("SUCCESS")
+    val status: Boolean
+)

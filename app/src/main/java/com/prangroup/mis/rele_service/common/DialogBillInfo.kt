@@ -8,7 +8,6 @@ import android.text.TextUtils
 import android.text.TextWatcher
 import android.transition.AutoTransition
 import android.transition.TransitionManager
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -21,7 +20,15 @@ import com.prgmis.libservice.models.BillInfoResponse
 
 class DialogBillInfo(
     val onSearch: (ticketId: String) -> Unit,
-    val onSave: (amount: String, note: String) -> Unit,
+    val onSave: (
+        ticketId: String,
+        amount: String,
+        discount: String,
+        netAmount: String,
+        name: String,
+        mobileNo: String,
+        note: String,
+    ) -> Unit,
 ) : DialogFragment() {
     private var binding: DlBillInfoBinding? = null
 
@@ -71,6 +78,21 @@ class DialogBillInfo(
             btnSave.setOnClickListener {
                 if (!TextUtils.isEmpty(tilBill.editText!!.text.toString())) {
                     tilBill.isErrorEnabled = false
+                    // calculate net amount
+                    val netAmount = try {
+                        btnSave.text.split("৳")[1]
+                    } catch (e: Exception) {
+                        "0.0"
+                    }
+                    onSave(
+                        tilTicketId.editText!!.text.toString(),
+                        tilBill.editText!!.text.toString(), // amount
+                        tilDiscount.editText!!.text.toString(),
+                        netAmount, // net amount
+                        tilName.editText!!.text.toString(), // customer name
+                        tilMobileNo.editText!!.text.toString(), // customer mobile no
+                        tilNote.editText!!.text.toString(),
+                    )
                 } else
                     tilBill.error = getString(R.string.required)
             }
@@ -87,9 +109,7 @@ class DialogBillInfo(
                             else
                                 btnSave.text =
                                     getString(R.string.add_bill, tilBill.editText!!.text.toString())
-                            Log.i("TAG", "afterTextChanged: $totalAmount")
                         } catch (e: Exception) {
-                            Log.i("TAG", "afterTextChanged: $e")
                             btnSave.text =
                                 getString(R.string.add_bill, tilBill.editText!!.text.toString())
                         }
@@ -123,6 +143,7 @@ class DialogBillInfo(
         }
     }
 
+
     fun setData(
         isError: Boolean = false,
         isEmpty: Boolean,
@@ -142,7 +163,8 @@ class DialogBillInfo(
                         if (billInfoResponse.billInfo != null) {
                             tilTicketId.editText!!.setText(billInfoResponse.billInfo!!.ticketId)
                             tilProductName.editText!!.setText(billInfoResponse.billInfo!!.productName)
-                            tilProblemName.editText!!.setText(billInfoResponse.billInfo!!.problemName.trim())
+                            if (billInfoResponse.billInfo!!.problemName != null)
+                                tilProblemName.editText!!.setText(billInfoResponse.billInfo!!.problemName!!.trim())
                             tilName.editText!!.setText(billInfoResponse.billInfo!!.customerName)
                             tilMobileNo.editText!!.setText(billInfoResponse.billInfo!!.customerContactNo)
 
@@ -165,6 +187,10 @@ class DialogBillInfo(
         }
     }
 
+    fun close() {
+        dismiss()
+    }
+
     fun shPB(isShowed: Boolean) {
         binding!!.apply {
             clDataContainer.visibility = View.GONE
@@ -180,6 +206,19 @@ class DialogBillInfo(
             }
         }
     }
+
+    fun shPBSave(isShowed: Boolean) {
+        binding!!.apply {
+            if (isShowed) {
+                pbSave.visibility = View.VISIBLE
+                btnSave.visibility = View.INVISIBLE
+            } else {
+                pbSave.visibility = View.INVISIBLE
+                btnSave.visibility = View.VISIBLE
+            }
+        }
+    }
+
 
     private fun exProductInfo(
         clMain: ConstraintLayout, llSubMain: ConstraintLayout, tvArrow: TextView
@@ -201,4 +240,6 @@ class DialogBillInfo(
         super.onDestroyView()
         binding = null
     }
+
+
 }

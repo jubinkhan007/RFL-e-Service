@@ -27,6 +27,7 @@
     <string name="check">Check</string>
     <string name="registration">Registration</string>
     <string name="view">View</string>
+    <string name="tap_for_count">Long tap for count</string>
     <string name="logout">Logout</string>
 
     <!-- TODO: TASK -->
@@ -115,7 +116,7 @@
     <string name="cancel">Cancel</string>
     <string name="exit">Exit</string>
     <string name="save">Save</string>
-    <string name="add_bill">Add Bill %s ৳</string>
+    <string name="add_bill">Add Bill ৳%s</string>
     <string name="update">Update</string>
     <!-- TODO: ERROR/WARNING/SUCCESS -->
     <string name="network_error">network error, please try again</string>

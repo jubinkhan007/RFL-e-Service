@@ -3,8 +3,8 @@ package com.prgmis.libservice.models
 import com.google.gson.annotations.SerializedName
 
 data class DepotResponse(
-    @SerializedName("depot_name")
-    val depots: MutableList<DepotName>,
+    /*@SerializedName("depot_name")
+    val depots: MutableList<DepotName>,*/
     @SerializedName("unsolve_count")
     val unSolveCount: Int,
     @SerializedName("pendingunsolve_count")

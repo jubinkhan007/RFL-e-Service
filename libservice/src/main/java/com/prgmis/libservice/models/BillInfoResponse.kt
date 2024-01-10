@@ -18,7 +18,7 @@ data class BillInfo(
     @SerializedName("CustomerName")
     val customerName: String,
     @SerializedName("ProblemName")
-    val problemName: String,
+    val problemName: String?,
     @SerializedName("ProductName")
     val productName: String,
     @SerializedName("TicketId")

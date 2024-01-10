@@ -41,7 +41,6 @@
         android:id="@+id/iv_menu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_8dp"
         android:layout_marginTop="@dimen/_16dp"
         android:layout_marginEnd="@dimen/_16dp"
         android:background="?attr/selectableItemBackgroundBorderless"
@@ -49,7 +48,7 @@
         android:src="@drawable/ic_more_vert_24"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="ContentDescription" />
+        tools:ignore="ContentDescription,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
     <!-- main container -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipe"
@@ -87,12 +86,23 @@
                         android:layout_marginStart="@dimen/_8dp"
                         android:layout_marginTop="@dimen/_8dp"
                         android:fontFamily="monospace"
+                        android:text="..."
                         android:textColor="@color/white"
                         android:textSize="48sp"
                         app:layout_constraintEnd_toStartOf="@+id/iv_task"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:text="40" />
+                        tools:ignore="HardcodedText" />
+
+                    <ProgressBar
+                        android:id="@+id/pb_assign_count"
+                        android:layout_width="@dimen/pb_count_hw"
+                        android:layout_height="@dimen/pb_count_hw"
+                        android:layout_marginStart="@dimen/_8dp"
+                        android:layout_marginBottom="@dimen/_8dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/tv_assigned_count"
+                        app:layout_constraintStart_toStartOf="@id/tv_assigned" />
 
                     <ImageView
                         android:id="@+id/iv_task"
@@ -123,13 +133,16 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_16dp"
                         android:background="#80373737"
-                        android:fontFamily="@font/roboto"
+                        android:drawablePadding="@dimen/_8dp"
+                        android:fontFamily="monospace"
                         android:paddingStart="@dimen/_8dp"
                         android:paddingEnd="@dimen/_8dp"
                         android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/view"
+                        android:text="@string/tap_for_count"
                         android:textColor="@color/white"
+                        android:textSize="@dimen/_12sp"
                         app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                        app:drawableStartCompat="@drawable/ic_ads_click_24"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -162,11 +175,12 @@
                         android:layout_marginStart="@dimen/_8dp"
                         android:layout_marginTop="@dimen/_8dp"
                         android:fontFamily="monospace"
+                        android:text="..."
                         android:textColor="@color/white"
                         android:textSize="48sp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:text="100" />
+                        tools:ignore="HardcodedText,TextContrastCheck" />
 
                     <ImageView
                         android:id="@+id/iv_pending"
@@ -179,6 +193,16 @@
                         app:layout_constraintTop_toTopOf="parent"
                         tools:ignore="ContentDescription,ImageContrastCheck" />
 
+                    <ProgressBar
+                        android:id="@+id/pb_pending_count"
+                        android:layout_width="@dimen/pb_count_hw"
+                        android:layout_height="@dimen/pb_count_hw"
+                        android:layout_marginStart="@dimen/_8dp"
+                        android:layout_marginBottom="@dimen/_8dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/tv_pending_count"
+                        app:layout_constraintStart_toStartOf="@id/tv_pending" />
+
                     <TextView
                         android:id="@+id/tv_pending"
                         android:layout_width="wrap_content"
@@ -189,7 +213,8 @@
                         android:textColor="@color/white"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_pending_count" />
+                        app:layout_constraintTop_toBottomOf="@+id/tv_pending_count"
+                        tools:ignore="TextContrastCheck" />
 
                     <TextView
                         android:id="@+id/tv_view2"
@@ -197,17 +222,21 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_16dp"
                         android:background="#80373737"
-                        android:fontFamily="@font/roboto"
+                        android:drawablePadding="@dimen/_8dp"
+                        android:fontFamily="monospace"
                         android:paddingStart="@dimen/_8dp"
                         android:paddingEnd="@dimen/_8dp"
                         android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/view"
+                        android:text="@string/tap_for_count"
                         android:textColor="@color/white"
+                        android:textSize="@dimen/_12sp"
                         app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                        app:drawableStartCompat="@drawable/ic_ads_click_24"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_pending" />
+                        app:layout_constraintTop_toBottomOf="@+id/tv_pending"
+                        tools:ignore="TextContrastCheck" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -231,6 +260,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
+                    <ProgressBar
+                        android:id="@+id/pb_completed_count"
+                        android:layout_width="@dimen/pb_count_hw"
+                        android:layout_height="@dimen/pb_count_hw"
+                        android:layout_marginStart="@dimen/_8dp"
+                        android:layout_marginBottom="@dimen/_8dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/tv_completed_count"
+                        app:layout_constraintStart_toStartOf="@id/tv_completed" />
+
                     <TextView
                         android:id="@+id/tv_completed_count"
                         android:layout_width="wrap_content"
@@ -238,11 +277,12 @@
                         android:layout_marginStart="@dimen/_8dp"
                         android:layout_marginTop="@dimen/_8dp"
                         android:fontFamily="monospace"
+                        android:text="..."
                         android:textColor="@color/white"
                         android:textSize="48sp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:text="100" />
+                        tools:ignore="HardcodedText" />
 
                     <ImageView
                         android:id="@+id/iv_completed"
@@ -274,13 +314,16 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_16dp"
                         android:background="#80373737"
-                        android:fontFamily="@font/roboto"
+                        android:drawablePadding="@dimen/_8dp"
+                        android:fontFamily="monospace"
                         android:paddingStart="@dimen/_8dp"
                         android:paddingEnd="@dimen/_8dp"
                         android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/view"
+                        android:text="@string/tap_for_count"
                         android:textColor="@color/white"
+                        android:textSize="@dimen/_12sp"
                         app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                        app:drawableStartCompat="@drawable/ic_ads_click_24"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -308,6 +351,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
+                    <ProgressBar
+                        android:id="@+id/pb_pickup_count"
+                        android:layout_width="@dimen/pb_count_hw"
+                        android:layout_height="@dimen/pb_count_hw"
+                        android:layout_marginStart="@dimen/_8dp"
+                        android:layout_marginBottom="@dimen/_8dp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/tv_pickup_count"
+                        app:layout_constraintStart_toStartOf="@id/tv_pickup" />
+
                     <TextView
                         android:id="@+id/tv_pickup_count"
                         android:layout_width="wrap_content"
@@ -315,11 +368,12 @@
                         android:layout_marginStart="@dimen/_8dp"
                         android:layout_marginTop="@dimen/_8dp"
                         android:fontFamily="monospace"
+                        android:text="..."
                         android:textColor="@color/white"
                         android:textSize="48sp"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:text="100" />
+                        tools:ignore="HardcodedText,TextContrastCheck" />
 
                     <ImageView
                         android:id="@+id/iv_pickup"
@@ -342,7 +396,8 @@
                         android:textColor="@color/white"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_pickup_count" />
+                        app:layout_constraintTop_toBottomOf="@+id/tv_pickup_count"
+                        tools:ignore="TextContrastCheck" />
 
                     <TextView
                         android:id="@+id/tv_view4"
@@ -350,13 +405,16 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_16dp"
                         android:background="#80373737"
-                        android:fontFamily="@font/roboto"
+                        android:drawablePadding="@dimen/_8dp"
+                        android:fontFamily="monospace"
                         android:paddingStart="@dimen/_8dp"
                         android:paddingEnd="@dimen/_8dp"
                         android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/view"
+                        android:text="@string/tap_for_count"
                         android:textColor="@color/white"
+                        android:textSize="@dimen/_12sp"
                         app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                        app:drawableStartCompat="@drawable/ic_ads_click_24"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
