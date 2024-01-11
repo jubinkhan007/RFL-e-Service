@@ -22,9 +22,9 @@ import com.prangroup.mis.rele_service.common.Constant.IT_ZONE_ID
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_RL_ASSIGNED_ACT
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
+import com.prangroup.mis.rele_service.common.DialogTaskDetail
 import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
-import com.prangroup.mis.rele_service.common.DialogTaskDetail
 import com.prangroup.mis.rele_service.common.Utils.Companion.compareDate
 import com.prangroup.mis.rele_service.common.Utils.Companion.copyText
 import com.prangroup.mis.rele_service.common.Utils.Companion.customerCall
@@ -125,6 +125,28 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
             binding.toolbar.tvTitle.text = getString(R.string.completed_feedback)
     }
 
+    private fun setupCountRow(count: Int) {
+        // Set toolbar
+        if (isSendFeedBack && statusId == 2)
+            binding.tvTotalRow.text = getString(
+                R.string.total_row_found,
+                count.toString(),
+                getString(R.string.pending_task)
+            )
+        else if (!isSendFeedBack && statusId == 2)
+            binding.tvTotalRow.text = getString(
+                R.string.total_row_found,
+                count.toString(),
+                getString(R.string.assigned_task)
+            )
+        else
+            binding.tvTotalRow.text = getString(
+                R.string.total_row_found,
+                count.toString(),
+                getString(R.string.completed_feedback)
+            )
+    }
+
     private fun loadData() {
         if (userResponse.users != null) {
             if (statusId == 2)
@@ -158,6 +180,8 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                                 }
                                 assignedList.addAll(it.data!!.list)
                                 assignedAdapter.notifyDataSetChanged()
+                                // show row count
+                                setupCountRow(assignedList.size)
                                 //Log.i("TAG", "observerData: ${assignedAdapter.itemCount}")
                             } else {
                                 showErrorContainer(

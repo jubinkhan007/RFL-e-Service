@@ -36,6 +36,7 @@
     <string name="search_by_ticket_id">search by ticket id</string>
     <string name="serial_no_entry">Serial no. Entry</string>
     <string name="serial_no_entry_details">By long-pressing that button\ndialog will be visible for\nentering the serial number</string>
+    <string name="total_row_found">total of %s %s were found in the search results.</string>
 
     <string name="dl_complain_detail">&lt;b>Ticket Id#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Product Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Problem#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Complain Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Status#&lt;/b> %s</string>
     <string name="dl_complain_pending_detail">&lt;b>Ticket Id#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Product Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Problem#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Warranty Status#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Used Spare Parts#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Complain Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Purchase Date#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Remarks#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Status#&lt;/b> %s</string>

@@ -8,6 +8,7 @@ import android.text.TextUtils
 import android.text.TextWatcher
 import android.transition.AutoTransition
 import android.transition.TransitionManager
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -78,16 +79,23 @@ class DialogBillInfo(
             btnSave.setOnClickListener {
                 if (!TextUtils.isEmpty(tilBill.editText!!.text.toString())) {
                     tilBill.isErrorEnabled = false
-                    // calculate net amount
+                    // calculate net amount & discount
                     val netAmount = try {
                         btnSave.text.split("৳")[1]
                     } catch (e: Exception) {
-                        "0.0"
+                        "0"
+                    }
+                    val discount = try {
+                        if (!TextUtils.isEmpty(tilDiscount.editText!!.text.toString()))
+                            tilDiscount.editText!!.text.toString()
+                        else "0"
+                    } catch (e: Exception) {
+                        "0"
                     }
                     onSave(
                         tilTicketId.editText!!.text.toString(),
                         tilBill.editText!!.text.toString(), // amount
-                        tilDiscount.editText!!.text.toString(),
+                        discount,
                         netAmount, // net amount
                         tilName.editText!!.text.toString(), // customer name
                         tilMobileNo.editText!!.text.toString(), // customer mobile no
@@ -101,14 +109,24 @@ class DialogBillInfo(
                 override fun afterTextChanged(s: Editable?) {
                     if (!TextUtils.isEmpty(tilBill.editText!!.text.toString())) {
                         try {
-                            val totalAmount = tilBill.editText!!.text.toString()
-                                .toInt() - ((tilDiscount.editText!!.text.toString()
-                                .toDouble() / 100) * tilBill.editText!!.text.toString().toDouble())
-                            if (totalAmount > 0)
-                                btnSave.text = getString(R.string.add_bill, totalAmount.toString())
-                            else
-                                btnSave.text =
-                                    getString(R.string.add_bill, tilBill.editText!!.text.toString())
+                            if (tilBill.editText!!.text.toString()
+                                    .toInt() >= tilDiscount.editText!!.text.toString().toInt()
+                            ) {
+                                binding!!.btnSave.visibility = View.VISIBLE
+                                val totalAmount = tilBill.editText!!.text.toString()
+                                    .toInt() - tilDiscount.editText!!.text.toString().toInt()
+                                if (totalAmount >= 0)
+                                    btnSave.text =
+                                        getString(R.string.add_bill, totalAmount.toString())
+                                else
+                                    btnSave.text =
+                                        getString(
+                                            R.string.add_bill,
+                                            tilBill.editText!!.text.toString()
+                                        )
+                            } else {
+                                binding!!.btnSave.visibility = View.INVISIBLE
+                            }
                         } catch (e: Exception) {
                             btnSave.text =
                                 getString(R.string.add_bill, tilBill.editText!!.text.toString())
@@ -127,9 +145,15 @@ class DialogBillInfo(
             })
             tilBill.editText!!.addTextChangedListener(object : TextWatcher {
                 override fun afterTextChanged(s: Editable?) {
-                    tilDiscount.editText!!.setText("")
-                    tilBill.isErrorEnabled = false
-                    btnSave.text = getString(R.string.add_bill, tilBill.editText!!.text.toString())
+                    try {
+                        tilDiscount.editText!!.setText("")
+                        tilBill.isErrorEnabled = false
+                        btnSave.text =
+                            getString(R.string.add_bill, tilBill.editText!!.text.toString())
+                    } catch (e: Exception) {
+                        btnSave.text =
+                            getString(R.string.add_bill, tilBill.editText!!.text.toString())
+                    }
                 }
 
                 override fun beforeTextChanged(
@@ -142,7 +166,6 @@ class DialogBillInfo(
             })
         }
     }
-
 
     fun setData(
         isError: Boolean = false,

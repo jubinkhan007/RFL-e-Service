@@ -40,14 +40,27 @@
             app:queryBackground="@android:color/transparent"
             app:queryHint="@string/search_by" />
 
+        <TextView
+            android:id="@+id/tv_total_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8dp"
+            android:layout_marginEnd="@dimen/_8dp"
+            android:fontFamily="@font/roboto"
+            android:textStyle="italic"
+            app:layout_constraintEnd_toEndOf="@+id/sv_all"
+            app:layout_constraintStart_toStartOf="@+id/sv_all"
+            app:layout_constraintTop_toBottomOf="@+id/sv_all"
+            tools:text="total 500 Assign Task found from search result" />
+
         <!-- rv -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_all"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="@dimen/_4dp"
+            android:layout_marginTop="@dimen/_8dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/sv_all"
+            app:layout_constraintTop_toBottomOf="@+id/tv_total_row"
             tools:listitem="@layout/item_ticket" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 

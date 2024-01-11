@@ -37,6 +37,7 @@
     <string name="search_by_ticket_id">টিকিট আইডি দিয়ে অনুসন্ধান করুন</string>
     <string name="serial_no_entry">ক্রমিক নং. এন্ট্রি</string>
     <string name="serial_no_entry_details">বোতামটি দীর্ঘক্ষণ চেপে,\nসিরিয়াল নম্বর প্রবেশের জন্য\nডায়ালগ দৃশ্যমান হবে</string>
+    <string name="total_row_found">মোট %sটি %s অনুসন্ধান ফলাফলে পাওয়া গিয়েছে।</string>
 
     <string name="dl_complain_detail">&lt;b>টিকিট আইডি#&lt;/b> %s&lt;br>&lt;/br>&lt;b>পণ্যের নাম#&lt;/b> %s&lt;br>&lt;/br>&lt;b>সমস্যা#&lt;/b> %s&lt;br>&lt;/br>&lt;b>অভিযোগের তারিখ#&lt;/b> %s&lt;br>&lt;/br>&lt;b>স্ট্যাটাস#&lt;/b> %s</string>
     <string name="dl_complain_pending_detail">&lt;b>টিকিট আইডি#&lt;/b> %s&lt;br>&lt;/br>&lt;b>পণ্যের নাম#&lt;/b> %s&lt;br>&lt;/br>&lt;b>সমস্যা#&lt;/b> %s&lt;br>&lt;b>ওয়ারেন্টি অবস্থা#&lt;/b> %s&lt;br>&lt;/br>&lt;b>খুচরা যন্ত্রাংশ#&lt;/b> %s&lt;br>&lt;/br>&lt;b>অভিযোগের তারিখ#&lt;/b> %s&lt;br>&lt;/br>&lt;b>ক্রয়ের তারিখ#&lt;/b> %s&lt;br>&lt;/br>&lt;b>মন্তব্য#&lt;/b> %s&lt;br>&lt;/br>&lt;b>স্ট্যাটাস#&lt;/b> %s</string>

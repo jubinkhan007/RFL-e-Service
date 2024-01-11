@@ -5,8 +5,6 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
@@ -99,6 +97,11 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
         binding.mcvIssueContainer.setOnLongClickListener(this)
     }
 
+    override fun onResume() {
+        super.onResume()
+        hidePbCounter(true)
+    }
+
     override fun onClick(p0: View?) {
         // new feedback = isFeedback = false
         // submitted feedback = isFeedback = true
@@ -174,6 +177,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
     }
 
     private fun observeData() {
+        // get count
         lifecycleScope.launch {
             dashVM.mDepotResponseSF.collect {
                 when (it.status) {
@@ -224,7 +228,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                 }
             }
         }
-
+        // search bill
         lifecycleScope.launch {
             dashVM.mBillInfoResponseSF.collect {
                 when (it.status) {
@@ -271,7 +275,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                 }
             }
         }
-
+        // save bill
         lifecycleScope.launch {
             dashVM.mSaveBillInfoResponseSF.collect {
                 when (it.status) {
@@ -281,6 +285,8 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                             if (it.data != null) {
                                 if (it.data!!.status) {
                                     dialogBillInfo.close()
+                                    it.data!!.message.toast(this@HomeActivity)
+                                } else {
                                     it.data!!.message.toast(this@HomeActivity)
                                 }
                             }
@@ -309,9 +315,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
 
     private fun counter(type: String) {
         if (userResponse.users != null) dashVM.counter(
-            userResponse.users!!.userId,
-            type,
-            getOrgCode(checkedItem)
+            userResponse.users!!.userId, type, getOrgCode(checkedItem)
         )
     }
 
@@ -371,8 +375,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
         solvedCount: Int,
         pickupPendingCount: Int,
         type: String
-    ) {
-        /*binding.tvCompletedCount.text = if (solvedCount <= 999) solvedCount.toString() else "999+"
+    ) {/*binding.tvCompletedCount.text = if (solvedCount <= 999) solvedCount.toString() else "999+"
         binding.tvAssignedCount.text =
             if (unsolvedCount <= 999) unsolvedCount.toString() else "999+"
         binding.tvPendingCount.text = if (pendingCount <= 999) pendingCount.toString() else "999+"
@@ -381,52 +384,52 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
         when (type) {
             TapFlag.Unsolved.name -> {
                 //if (unsolvedCount != 0 && pendingCount == 0 && solvedCount == 0 && pickupPendingCount == 0) {
-                    binding.tvAssignedCount.text =
-                        if (unsolvedCount <= 999) unsolvedCount.toString() else "999+"
+                binding.tvAssignedCount.text =
+                    if (unsolvedCount <= 999) unsolvedCount.toString() else "999+"
                 //} else {
-                    binding.tvCompletedCount.text = "..."
-                    binding.tvPendingCount.text = "..."
-                    binding.tvPickupCount.text = "..."
+                binding.tvCompletedCount.text = "..."
+                binding.tvPendingCount.text = "..."
+                binding.tvPickupCount.text = "..."
                 //}
             }
 
             TapFlag.Pending.name -> {
                 //if (unsolvedCount == 0 && pendingCount != 0 && solvedCount == 0 && pickupPendingCount == 0) {
-                    binding.tvPendingCount.text =
-                        if (pendingCount <= 999) pendingCount.toString() else "999+"
+                binding.tvPendingCount.text =
+                    if (pendingCount <= 999) pendingCount.toString() else "999+"
                 //} else {
-                    binding.tvCompletedCount.text = "..."
-                    binding.tvAssignedCount.text = "..."
-                    binding.tvPickupCount.text = "..."
+                binding.tvCompletedCount.text = "..."
+                binding.tvAssignedCount.text = "..."
+                binding.tvPickupCount.text = "..."
                 //}
             }
 
             TapFlag.Solved.name -> {
                 //if (unsolvedCount == 0 && pendingCount == 0 && solvedCount != 0 && pickupPendingCount == 0) {
-                    binding.tvCompletedCount.text =
-                        if (solvedCount <= 999) solvedCount.toString() else "999+"
+                binding.tvCompletedCount.text =
+                    if (solvedCount <= 999) solvedCount.toString() else "999+"
                 //} else {
-                    binding.tvPendingCount.text = "..."
-                    binding.tvAssignedCount.text = "..."
-                    binding.tvPickupCount.text = "..."
+                binding.tvPendingCount.text = "..."
+                binding.tvAssignedCount.text = "..."
+                binding.tvPickupCount.text = "..."
                 //}
             }
 
             TapFlag.PendingPickup.name -> {
                 //if (unsolvedCount == 0 && pendingCount == 0 && solvedCount == 0 && pickupPendingCount != 0) {
-                    binding.tvPickupCount.text =
-                        if (pickupPendingCount <= 999) pickupPendingCount.toString() else "999+"
+                binding.tvPickupCount.text =
+                    if (pickupPendingCount <= 999) pickupPendingCount.toString() else "999+"
                 //} else {
-                    binding.tvPendingCount.text = "..."
-                    binding.tvAssignedCount.text = "..."
-                    binding.tvCompletedCount.text = "..."
+                binding.tvPendingCount.text = "..."
+                binding.tvAssignedCount.text = "..."
+                binding.tvCompletedCount.text = "..."
                 //}
             }
         }
         // every 5s data will reset
-        Handler(Looper.getMainLooper()).postDelayed({
+        /*Handler(Looper.getMainLooper()).postDelayed({
             hidePbCounter(true)
-        }, 5000)
+        }, 5000)*/
     }
 
     private fun showPbCounter(type: String) {
