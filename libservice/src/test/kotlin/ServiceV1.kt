@@ -17,6 +17,14 @@ class ServiceV1 {
     private val api2 = ServiceClient2.api
     private val api3 = ServiceClient3.api
 
+
+    @Test
+    fun checkAppVersionTest() = runBlocking {
+        val response =
+            api.checkAppVersion("1.0.0")
+        assertNotNull(response)
+    }
+
     @Test
     fun pkuPendingTest() = runBlocking {
         val response =
@@ -40,7 +48,7 @@ class ServiceV1 {
     @Test
     fun counterTest() = runBlocking {
         val response =
-            api.counter("309972")
+            api.counter("309972", "Pending", "8")
         assertNotNull(response)
     }
 

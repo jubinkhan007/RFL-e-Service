@@ -21,5 +21,4 @@ object AssignedRepo {
             )
         ) else emit(ServiceClient.api.assignedSolved(staffId, isSendFeedback, statusId))
     }.flowOn(Dispatchers.IO)
-
 }

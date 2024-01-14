@@ -6,10 +6,10 @@
         android:title="@string/pick_up"
         app:showAsAction="never" />
 
-    <item
+    <!--<item
         android:id="@+id/update"
         android:title="@string/update"
-        app:showAsAction="never" />
+        app:showAsAction="never" />-->
 
     <group android:id="@+id/group_1">
         <item

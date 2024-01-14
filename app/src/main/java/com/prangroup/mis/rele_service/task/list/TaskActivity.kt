@@ -394,8 +394,8 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         }
         //  serial id: entry or scan image through camera
         // showcase: let user know the entry part
-        setupCameraPermissionLauncher()
-        setupImageCaptureLauncher()
+        //setupCameraPermissionLauncher()
+        //setupImageCaptureLauncher()
         //showShowcaseForSerialId()
     }
 

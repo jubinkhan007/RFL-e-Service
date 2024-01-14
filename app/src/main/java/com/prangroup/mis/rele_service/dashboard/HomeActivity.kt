@@ -1,38 +1,27 @@
 package com.prangroup.mis.rele_service.dashboard
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.snackbar.Snackbar
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SEND_FEEDBACK
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SOLVED_UNSOLVED
-import com.prangroup.mis.rele_service.common.Constant.PERMISSION_REQUEST_STORAGE
 import com.prangroup.mis.rele_service.common.Constant.SOLVED
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_FROM_MENU_TO_PICKUP
-import com.prangroup.mis.rele_service.common.Constant.SP_UPDATE_LINK
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
 import com.prangroup.mis.rele_service.common.DialogBillInfo
-import com.prangroup.mis.rele_service.common.DownloadController
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.TapFlag
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
-import com.prangroup.mis.rele_service.common.checkSelfPermissionCompat
-import com.prangroup.mis.rele_service.common.requestPermissionsCompat
-import com.prangroup.mis.rele_service.common.shouldShowRequestPermissionRationaleCompat
-import com.prangroup.mis.rele_service.common.showSnackBar
-import com.prangroup.mis.rele_service.common.toast
 import com.prangroup.mis.rele_service.databinding.ActivityHomeBinding
 import com.prangroup.mis.rele_service.login.LoginActivity
 import com.prangroup.mis.rele_service.pickup.view.PickupActivity
@@ -52,33 +41,13 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
 
     //private val loadingDialog by lazy { LoadingDialog(this) }
     private var longPressFlag = ""
-    private val downloadController by lazy { DownloadController(this, sp) }
-    private val dialogBillInfo by lazy {
-        DialogBillInfo({
-            if (checkedItem > -1) dashVM.billInfo(it, getOrgCode(checkedItem))
-        }, { ticketId, amount, discount, netAmount, name, mobileNo, note ->
-            dashVM.saveBillInfo(
-                hashMapOf(
-                    "TicketId" to ticketId,
-                    "BillNote" to note,
-                    "BillAmount" to amount,
-                    "Discount" to discount,
-                    "UserId" to userResponse.users!!.userId,
-                    "CustomerName" to name,
-                    "ContactNo" to mobileNo,
-                    "Amount" to netAmount,
-                    "GroupId" to getOrgCode(checkedItem)
-                )
-            )
-        })
-    }
+    //private val downloadController by lazy { DownloadController(this, sp) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setupDemoData()
         observeData()
-        //loadInit()
         // click listener
         binding.ivMenu.setOnClickListener(this)
         binding.mcvAssignedContainer.setOnClickListener(this)
@@ -87,9 +56,6 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
         binding.mcvIssueContainer.setOnClickListener(this)
         binding.mcvWarrantyContainer.setOnClickListener(this)
         binding.mcvBillInfoContainer.setOnClickListener(this)
-        binding.swipe.setOnRefreshListener {
-            //loadInit()
-        }
         // long press
         binding.mcvAssignedContainer.setOnLongClickListener(this)
         binding.mcvPendingContainer.setOnLongClickListener(this)
@@ -145,6 +111,8 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
             }
 
             R.id.mcv_bill_info_container -> {
+                val dialogBillInfo =
+                    DialogBillInfo(this, userResponse.users!!.userId, getOrgCode(checkedItem))
                 dialogBillInfo.show(supportFragmentManager, dialogBillInfo.tag)
             }
         }
@@ -228,89 +196,6 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                 }
             }
         }
-        // search bill
-        lifecycleScope.launch {
-            dashVM.mBillInfoResponseSF.collect {
-                when (it.status) {
-                    Status.SUCCESS -> {
-                        dialogBillInfo.shPB(false)
-                        try {
-                            if (it.data != null) {
-                                if (it.data!!.billInfo != null) {
-                                    dialogBillInfo.setData(
-                                        isEmpty = false, billInfoResponse = it.data!!
-                                    )
-                                } else {
-                                    dialogBillInfo.setData(
-                                        isEmpty = true,
-                                        message = getString(R.string.no_data_available)
-                                    )
-                                }
-                            } else {
-                                dialogBillInfo.setData(
-                                    isEmpty = true, message = getString(R.string.no_data_available)
-                                )
-                            }
-                        } catch (e: Exception) {
-                            dialogBillInfo.setData(
-                                isEmpty = true, message = getString(R.string.network_error)
-                            )
-                        }
-                    }
-
-                    Status.LOADING -> {
-                        dialogBillInfo.shPB(true)
-                    }
-
-                    Status.ERROR -> {
-                        dialogBillInfo.shPB(false)
-                        dialogBillInfo.setData(
-                            isEmpty = true, message = getString(R.string.network_error)
-                        )
-                    }
-
-                    Status.EMPTY -> {
-
-                    }
-                }
-            }
-        }
-        // save bill
-        lifecycleScope.launch {
-            dashVM.mSaveBillInfoResponseSF.collect {
-                when (it.status) {
-                    Status.SUCCESS -> {
-                        dialogBillInfo.shPBSave(false)
-                        try {
-                            if (it.data != null) {
-                                if (it.data!!.status) {
-                                    dialogBillInfo.close()
-                                    it.data!!.message.toast(this@HomeActivity)
-                                } else {
-                                    it.data!!.message.toast(this@HomeActivity)
-                                }
-                            }
-                        } catch (e: Exception) {
-                            getString(R.string.network_error).toast(this@HomeActivity)
-                        }
-                    }
-
-                    Status.LOADING -> {
-                        dialogBillInfo.shPBSave(true)
-                    }
-
-                    Status.ERROR -> {
-                        dialogBillInfo.shPBSave(false)
-                        getString(R.string.network_error).toast(this@HomeActivity)
-
-                    }
-
-                    Status.EMPTY -> {
-
-                    }
-                }
-            }
-        }
     }
 
     private fun counter(type: String) {
@@ -332,7 +217,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                     )
                 }
 
-                R.id.update -> {
+                /*R.id.update -> {
                     //sp.saveStringValue(SP_UPDATE_LINK, "http://alpha.prangroup.com:56135/AlphaPOSv2/Home/GetFiles/apost3_apk")
                     if (sp.getStringData(SP_UPDATE_LINK) != "") {
                         checkStoragePermission()
@@ -344,7 +229,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                             Snackbar.LENGTH_SHORT
                         )
                     }
-                }
+                }*/
 
                 R.id.logout -> {
                     startActivity(
@@ -497,50 +382,50 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
 
     /**
      * APP UPDATE*/
-    override fun onRequestPermissionsResult(
-        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == PERMISSION_REQUEST_STORAGE) {
-            // Request for permission.
-            if (grantResults.size == 1 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+    /*    override fun onRequestPermissionsResult(
+            requestCode: Int, permissions: Array<out String>, grantResults: IntArray
+        ) {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+            if (requestCode == PERMISSION_REQUEST_STORAGE) {
+                // Request for permission.
+                if (grantResults.size == 1 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    // start downloading
+                    downloadController.enqueueDownload()
+                } else {
+                    // Permission request was denied.
+                    binding.clMainContainer.showSnackBar(
+                        R.string.storage_permission_denied, Snackbar.LENGTH_SHORT
+                    )
+                }
+            }
+        }
+
+        private fun checkStoragePermission() {
+            // Check if the storage permission has been granted
+            if (checkSelfPermissionCompat(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
                 // start downloading
                 downloadController.enqueueDownload()
             } else {
-                // Permission request was denied.
-                binding.clMainContainer.showSnackBar(
-                    R.string.storage_permission_denied, Snackbar.LENGTH_SHORT
-                )
+                // Permission is missing and must be requested.
+                requestStoragePermission()
             }
         }
-    }
 
-    private fun checkStoragePermission() {
-        // Check if the storage permission has been granted
-        if (checkSelfPermissionCompat(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-            // start downloading
-            downloadController.enqueueDownload()
-        } else {
-            // Permission is missing and must be requested.
-            requestStoragePermission()
-        }
-    }
-
-    private fun requestStoragePermission() {
-        if (shouldShowRequestPermissionRationaleCompat(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-            binding.clMainContainer.showSnackBar(
-                R.string.storage_access_required, Snackbar.LENGTH_INDEFINITE, R.string.ok
-            ) {
+        private fun requestStoragePermission() {
+            if (shouldShowRequestPermissionRationaleCompat(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                binding.clMainContainer.showSnackBar(
+                    R.string.storage_access_required, Snackbar.LENGTH_INDEFINITE, R.string.ok
+                ) {
+                    requestPermissionsCompat(
+                        arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), PERMISSION_REQUEST_STORAGE
+                    )
+                }
+            } else {
                 requestPermissionsCompat(
                     arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), PERMISSION_REQUEST_STORAGE
                 )
             }
-        } else {
-            requestPermissionsCompat(
-                arrayOf(Manifest.permission.WRITE_EXTERNAL_STORAGE), PERMISSION_REQUEST_STORAGE
-            )
-        }
-    }
+        }*/
 
 
 }

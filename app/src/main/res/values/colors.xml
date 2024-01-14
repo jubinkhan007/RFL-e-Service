@@ -25,5 +25,6 @@
 
     <color name="text_color">#FF000000</color>
     <color name="text_sub_color">#373737</color>
+    <color name="shimmer_color">#C2C2C2</color>
     <color name="bg_color">#F4F6F6</color>
 </resources>

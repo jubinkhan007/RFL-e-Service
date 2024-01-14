@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">REL e-Service</string>
+    <string name="app_name">RFL e-Service</string>
 
     <!-- TODO: LOGIN -->
     <string name="username">Username</string>
@@ -13,6 +13,12 @@
     <string name="select_from_below">Select from below</string>
     <string name="click_this_button">Click this button</string>
     <string name="before_login_please_select">Click this button to select an organization.\n(This is a one-time selection, and it will be saved)</string>
+
+    <!-- version check -->
+    <string name="update_app">Update App</string>
+    <string name="maintain_app">App Maintenance</string>
+    <string name="new_version_available">The new version of this app is available, please update your app</string>
+    <string name="maintain_state">The app is in a maintained state, please try again later</string>
 
     <!-- TODO: HOME -->
     <string name="assigned_task">Assigned Task</string>

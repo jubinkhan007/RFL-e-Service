@@ -69,7 +69,7 @@
         android:textAppearance="@style/TextAppearance.AppCompat.Small"
         android:textColor="@color/text_sub_color"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@+id/ib_call"
+        app:layout_constraintEnd_toStartOf="@+id/ib_bill_info"
         app:layout_constraintStart_toStartOf="@+id/tv_ticket_id"
         app:layout_constraintTop_toBottomOf="@+id/tv_item_name"
         tools:text="Complain Date# 2023-7-7" />
@@ -81,7 +81,7 @@
         android:fontFamily="@font/rubik"
         android:textAppearance="@style/TextAppearance.AppCompat.Small"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@+id/ib_call"
+        app:layout_constraintEnd_toStartOf="@+id/ib_bill_info"
         app:layout_constraintStart_toStartOf="@id/tv_ticket_id"
         app:layout_constraintTop_toBottomOf="@+id/tv_complain_date"
         tools:text="Md. XYZ Mondal [01675000000]" />
@@ -105,8 +105,8 @@
         android:id="@+id/ib_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_8dp"
-        android:layout_marginEnd="@dimen/_8dp"
+        android:layout_marginStart="@dimen/_4dp"
+        android:layout_marginEnd="@dimen/_4dp"
         android:background="@drawable/ic_bg"
         android:contentDescription="@string/_null"
         android:padding="@dimen/_8dp"
@@ -120,14 +120,29 @@
         android:id="@+id/ib_call"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_8dp"
-        android:layout_marginEnd="@dimen/_8dp"
+        android:layout_marginStart="@dimen/_4dp"
+        android:layout_marginEnd="@dimen/_4dp"
         android:background="@drawable/ic_bg"
         android:contentDescription="@string/_null"
         android:padding="@dimen/_8dp"
         android:src="@drawable/ic_call_16"
         app:layout_constraintBottom_toBottomOf="@+id/ib_feedback"
         app:layout_constraintEnd_toStartOf="@+id/ib_view"
+        app:tint="@android:color/holo_blue_dark" />
+
+    <!-- bill info -->
+    <ImageButton
+        android:id="@+id/ib_bill_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_4dp"
+        android:layout_marginEnd="@dimen/_4dp"
+        android:background="@drawable/ic_bg"
+        android:contentDescription="@string/_null"
+        android:padding="@dimen/_8dp"
+        android:src="@drawable/ic_attach_money_16"
+        app:layout_constraintBottom_toBottomOf="@+id/ib_feedback"
+        app:layout_constraintEnd_toStartOf="@+id/ib_call"
         app:tint="@android:color/holo_blue_dark" />
 
     <View

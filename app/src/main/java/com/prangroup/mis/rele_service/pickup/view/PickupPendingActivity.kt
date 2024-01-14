@@ -29,7 +29,7 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
     private val binding by lazy { ActivityPickupPendingBinding.inflate(layoutInflater) }
     private val pickupVM by lazy { ViewModelProvider(this)[PickupVM::class.java] }
 
-    private val loadingDialog by lazy { LoadingDialog(this) }
+    //private val loadingDialog by lazy { LoadingDialog(this) }
     private val sp by lazy { SP(this) }
     private val user by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
     private val pickups: MutableList<Pickup> = mutableListOf()
@@ -84,7 +84,8 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
             pickupVM.mPickupPendingResponseSF.collect {
                 when (it.status) {
                     Status.SUCCESS -> {
-                        loadingDialog.dismiss()
+                        //loadingDialog.dismiss()
+                        shShimmer(false)
                         try {
                             if (it.data != null) {
                                 showData(
@@ -109,11 +110,13 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
                     }
 
                     Status.LOADING -> {
-                        loadingDialog.show()
+                        //loadingDialog.show()
+                        shShimmer(true)
                     }
 
                     Status.ERROR -> {
-                        loadingDialog.dismiss()
+                        //loadingDialog.dismiss()
+                        shShimmer(false)
                         Utils.customSnackBar(
                             this@PickupPendingActivity,
                             getString(R.string.network_error),
@@ -154,6 +157,16 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
             else binding.error.tvEmpty.text = message
         }
         pickupAdapter.notifyDataSetChanged()
+    }
+
+    private fun shShimmer(isShowed: Boolean) {
+        if (isShowed) {
+            binding.shimmer.shimmer.visibility = View.VISIBLE
+            binding.shimmer.shimmer.startShimmer()
+        } else {
+            binding.shimmer.shimmer.stopShimmer()
+            binding.shimmer.shimmer.visibility = View.GONE
+        }
     }
 
     /** FROM ADAPTER*/

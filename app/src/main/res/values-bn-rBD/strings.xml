@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">REL e-Service</string>
+    <string name="app_name">RFL e-Service</string>
 
     <!-- TODO: LOGIN -->
     <string name="username">ব্যবহারকারীর নাম</string>
@@ -14,6 +14,12 @@
     <string name="select_from_below">নিচ থেকে নির্বাচন করুন</string>
     <string name="click_this_button">এই বাটনটি চাপুন</string>
     <string name="before_login_please_select">এই বাটনটি চাপুন এবং একটি প্রতিষ্ঠান নির্বাচন করুন।(এটি একবারই নির্বাচন করতে হবে এবং এটি সংরক্ষিত থাকবে)</string>
+
+    <!-- version check -->
+    <string name="update_app">অ্যাপ আপডেট করুন</string>
+    <string name="maintain_app">অ্যাপ রক্ষণাবেক্ষণ</string>
+    <string name="new_version_available">এই অ্যাপটির নতুন সংস্করণ উপলব্ধ, অনুগ্রহ করে আপনার অ্যাপ আপডেট করুন</string>
+    <string name="maintain_state">অ্যাপটি রক্ষণাবেক্ষণের অবস্থায় আছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন</string>
 
     <!-- TODO: HOME-->
     <string name="assigned_task">নির্ধারিত কাজ</string>

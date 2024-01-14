@@ -59,12 +59,14 @@ class AssignedAdapter(
                 binding.divider.setBackgroundColor(Color.parseColor("#2ECC71"))
                 //binding.clMain.setBackgroundColor(Color.parseColor("#EAFAF1"))
                 binding.ibFeedback.visibility = View.GONE
+                binding.ibBillInfo.visibility = View.GONE
             }
             // click event
             binding.tvTicketId.setOnClickListener { assignedItemClick.onTicketId(item.ticketID) }
             binding.ibView.setOnClickListener { assignedItemClick.onView(position, item) }
             binding.ibFeedback.setOnClickListener { assignedItemClick.onFeedback(position, item) }
             binding.ibCall.setOnClickListener { assignedItemClick.onCall(position, item) }
+            binding.ibBillInfo.setOnClickListener { assignedItemClick.onBill(position, item) }
         }
     }
 
@@ -85,4 +87,5 @@ interface AssignedItemClick {
     fun onView(position: Int, assigned: Assigned)
     fun onFeedback(position: Int, assigned: Assigned)
     fun onCall(position: Int, assigned: Assigned)
+    fun onBill(position: Int, assigned: Assigned)
 }

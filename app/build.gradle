@@ -11,8 +11,8 @@ android {
         applicationId "com.prangroup.mis.rele_service"
         minSdk 21
         targetSdk 33
-        versionCode 1
-        versionName "1.0"
+        versionCode 3
+        versionName "3.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -74,4 +74,6 @@ dependencies {
     // showcase
     // https://github.com/mreram/ShowCaseView
     implementation 'com.github.mreram:showcaseview:1.4.1'
+    // shimmer animation
+    implementation 'com.facebook.shimmer:shimmer:0.5.0'
 }

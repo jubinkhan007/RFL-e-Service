@@ -4,6 +4,7 @@ import com.google.gson.JsonObject
 import com.prgmis.libservice.models.AssignedResponse
 import com.prgmis.libservice.models.BillInfoResponse
 import com.prgmis.libservice.models.DepotResponse
+import com.prgmis.libservice.models.ErrorStatus
 import com.prgmis.libservice.models.FeedbackData
 import com.prgmis.libservice.models.InitResponse
 import com.prgmis.libservice.models.OtherPartResponse
@@ -24,6 +25,11 @@ import retrofit2.http.PUT
 import retrofit2.http.Query
 
 interface ServiceV1 {
+    // TODO: APP VERSION CHECK
+    @GET("Feedback/AppVersionCheck")
+    suspend fun checkAppVersion(
+        @Query("clientVersion") version: String,
+    ): ErrorStatus
 
     // TODO: USER AUTH
     /*@POST("Login")

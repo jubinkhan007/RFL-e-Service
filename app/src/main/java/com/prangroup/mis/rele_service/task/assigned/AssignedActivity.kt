@@ -4,7 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.prangroup.mis.rele_service.R
+import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_CONTACT_NO
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SEND_FEEDBACK
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SOLVED_UNSOLVED
@@ -22,12 +23,13 @@ import com.prangroup.mis.rele_service.common.Constant.IT_ZONE_ID
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_RL_ASSIGNED_ACT
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
+import com.prangroup.mis.rele_service.common.DialogBillInfo
 import com.prangroup.mis.rele_service.common.DialogTaskDetail
 import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
-import com.prangroup.mis.rele_service.common.Utils.Companion.compareDate
 import com.prangroup.mis.rele_service.common.Utils.Companion.copyText
 import com.prangroup.mis.rele_service.common.Utils.Companion.customerCall
+import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
 import com.prangroup.mis.rele_service.common.Utils.Companion.showErrorContainer
 import com.prangroup.mis.rele_service.common.toast
@@ -36,14 +38,11 @@ import com.prangroup.mis.rele_service.task.list.TaskActivity
 import com.prgmis.libservice.models.Assigned
 import com.prgmis.libservice.utils.Status
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     DialogTaskDetail.DetailDialogListener {
-    private val loadingDialog by lazy { LoadingDialog(this) }
     private val binding by lazy { ActivityAssignedBinding.inflate(layoutInflater) }
+    private val loadingDialog by lazy { LoadingDialog(this) }
     private val assignedVM by lazy { ViewModelProvider(this)[AssignedVM::class.java] }
     private val sp by lazy { SP(this) }
     private val userResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
@@ -59,6 +58,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
             android.R.style.Theme_DeviceDefault_Light_NoActionBar_Fullscreen
         )
     }
+    private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,7 +86,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         /*val sdf = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault())
         val parser = SimpleDateFormat("yyyy-MM-dd")
         val formatter = SimpleDateFormat("MM/dd/yyyy")*/
-        val output = SimpleDateFormat(
+        /*val output = SimpleDateFormat(
             "MM/dd/yyyy",
             Locale.getDefault()
         ).format(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse("2023-07-16"))
@@ -98,7 +98,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                     output
                 )
             }"
-        )
+        )*/
     }
 
     private fun init() {
@@ -167,7 +167,8 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
             assignedVM.mAssignedResponseSF.collect {
                 when (it.status) {
                     Status.SUCCESS -> {
-                        loadingDialog.dismiss()
+                        //loadingDialog.dismiss()
+                        shShimmer(false)
                         if (it.data != null) {
                             if (it.data!!.list.isNotEmpty()) {
                                 showErrorContainer(
@@ -204,11 +205,13 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                     }
 
                     Status.LOADING -> {
-                        loadingDialog.show()
+                        //loadingDialog.show()
+                        shShimmer(true)
                     }
 
                     Status.ERROR -> {
-                        loadingDialog.dismiss()
+                        //loadingDialog.dismiss()
+                        shShimmer(false)
                         showErrorContainer(
                             isError = true,
                             cl = binding.error.clEmptyView,
@@ -220,7 +223,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                     }
 
                     Status.EMPTY -> {
-                        loadingDialog.dismiss()
+                        //loadingDialog.dismiss()
                     }
                 }
             }
@@ -243,9 +246,19 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         }
     }
 
+    private fun shShimmer(isShowed: Boolean) {
+        if (isShowed) {
+            binding.shimmer.shimmer.visibility = View.VISIBLE
+            binding.shimmer.shimmer.startShimmer()
+        } else {
+            binding.shimmer.shimmer.stopShimmer()
+            binding.shimmer.shimmer.visibility = View.GONE
+        }
+    }
+
     override fun onPause() {
         super.onPause()
-        loadingDialog.dismiss()
+        //loadingDialog.dismiss()
     }
 
     /**
@@ -278,7 +291,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     }
 
     override fun onFeedback(position: Int, assigned: Assigned) {
-        loadingDialog.show()
+        //loadingDialog.show()
         startActivity(
             Intent(this, TaskActivity::class.java)
                 .putExtra(IT_TICKET_ID, assigned.ticketID)
@@ -291,6 +304,18 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
 
     override fun onCall(position: Int, assigned: Assigned) {
         customerCall(this@AssignedActivity, assigned.customerContactNo)
+    }
+
+    override fun onBill(position: Int, assigned: Assigned) {
+        val dialogBillInfo =
+            DialogBillInfo(
+                this,
+                userResponse.users!!.userId,
+                getOrgCode(checkedItem),
+                ticketId = assigned.ticketID
+            )
+        dialogBillInfo.show(supportFragmentManager, dialogBillInfo.tag)
+
     }
 
     override fun onTicketId(ticketId: String) {

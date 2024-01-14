@@ -1,5 +1,6 @@
 package com.prangroup.mis.rele_service.common
 
+import android.app.Activity
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
@@ -8,31 +9,29 @@ import android.text.TextUtils
 import android.text.TextWatcher
 import android.transition.AutoTransition
 import android.transition.TransitionManager
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.DialogFragment
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import com.prangroup.mis.rele_service.R
+import com.prangroup.mis.rele_service.dashboard.DashVM
 import com.prangroup.mis.rele_service.databinding.DlBillInfoBinding
 import com.prgmis.libservice.models.BillInfoResponse
+import com.prgmis.libservice.utils.Status
+import kotlinx.coroutines.launch
 
 class DialogBillInfo(
-    val onSearch: (ticketId: String) -> Unit,
-    val onSave: (
-        ticketId: String,
-        amount: String,
-        discount: String,
-        netAmount: String,
-        name: String,
-        mobileNo: String,
-        note: String,
-    ) -> Unit,
+    val activity: Activity,
+    val userId: String,
+    private val orgCode: String,
+    val ticketId: String? = null
 ) : DialogFragment() {
     private var binding: DlBillInfoBinding? = null
-
+    private val dashVM by lazy { ViewModelProvider(this)[DashVM::class.java] }
     override fun onStart() {
         super.onStart()
         // Set the dialog to fullscreen
@@ -55,6 +54,7 @@ class DialogBillInfo(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init()
+        observeData()
     }
 
     private fun init() {
@@ -63,11 +63,13 @@ class DialogBillInfo(
         binding!!.apply {
             toolbar.tvTitle.text = getString(R.string.bill_info)
             error.tvEmpty.text = getString(R.string.put_ticket_id_into_searchbox)
+            // check if its from assign or pending task
+            fromAssignView()
             // click event
             toolbar.ibBack.setOnClickListener { dismiss() }
             ibSearch.setOnClickListener {
                 if (!TextUtils.isEmpty(svAll.text.toString())) {
-                    onSearch(svAll.text.toString())
+                    dashVM.billInfo(svAll.text.toString(), orgCode)
                     svAll.setText("")
                 }
             }
@@ -86,23 +88,25 @@ class DialogBillInfo(
                         "0"
                     }
                     val discount = try {
-                        if (!TextUtils.isEmpty(tilDiscount.editText!!.text.toString()))
-                            tilDiscount.editText!!.text.toString()
+                        if (!TextUtils.isEmpty(tilDiscount.editText!!.text.toString())) tilDiscount.editText!!.text.toString()
                         else "0"
                     } catch (e: Exception) {
                         "0"
                     }
-                    onSave(
-                        tilTicketId.editText!!.text.toString(),
-                        tilBill.editText!!.text.toString(), // amount
-                        discount,
-                        netAmount, // net amount
-                        tilName.editText!!.text.toString(), // customer name
-                        tilMobileNo.editText!!.text.toString(), // customer mobile no
-                        tilNote.editText!!.text.toString(),
+                    dashVM.saveBillInfo(
+                        hashMapOf(
+                            "TicketId" to tilTicketId.editText!!.text.toString(),
+                            "BillNote" to tilNote.editText!!.text.toString(), // note
+                            "BillAmount" to tilBill.editText!!.text.toString(), // amount
+                            "Discount" to discount,
+                            "UserId" to userId,
+                            "CustomerName" to tilName.editText!!.text.toString(),
+                            "ContactNo" to tilMobileNo.editText!!.text.toString(),
+                            "Amount" to netAmount, //  netAmount
+                            "GroupId" to orgCode
+                        )
                     )
-                } else
-                    tilBill.error = getString(R.string.required)
+                } else tilBill.error = getString(R.string.required)
             }
             // text change listener
             tilDiscount.editText!!.addTextChangedListener(object : TextWatcher {
@@ -115,15 +119,11 @@ class DialogBillInfo(
                                 binding!!.btnSave.visibility = View.VISIBLE
                                 val totalAmount = tilBill.editText!!.text.toString()
                                     .toInt() - tilDiscount.editText!!.text.toString().toInt()
-                                if (totalAmount >= 0)
-                                    btnSave.text =
-                                        getString(R.string.add_bill, totalAmount.toString())
-                                else
-                                    btnSave.text =
-                                        getString(
-                                            R.string.add_bill,
-                                            tilBill.editText!!.text.toString()
-                                        )
+                                if (totalAmount >= 0) btnSave.text =
+                                    getString(R.string.add_bill, totalAmount.toString())
+                                else btnSave.text = getString(
+                                    R.string.add_bill, tilBill.editText!!.text.toString()
+                                )
                             } else {
                                 binding!!.btnSave.visibility = View.INVISIBLE
                             }
@@ -167,7 +167,106 @@ class DialogBillInfo(
         }
     }
 
-    fun setData(
+    private fun observeData() {
+        // search bill
+        lifecycleScope.launch {
+            dashVM.mBillInfoResponseSF.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        shPB(false)
+                        try {
+                            if (it.data != null) {
+                                if (it.data!!.billInfo != null) {
+                                    setData(
+                                        isEmpty = false, billInfoResponse = it.data!!
+                                    )
+                                } else {
+                                    setData(
+                                        isEmpty = true,
+                                        message = getString(R.string.no_data_available)
+                                    )
+                                }
+                            } else {
+                                setData(
+                                    isEmpty = true, message = getString(R.string.no_data_available)
+                                )
+                            }
+                        } catch (e: Exception) {
+                            setData(
+                                isEmpty = true, message = getString(R.string.network_error)
+                            )
+                        }
+                    }
+
+                    Status.LOADING -> {
+                        shPB(true)
+                    }
+
+                    Status.ERROR -> {
+                        shPB(false)
+                        setData(
+                            isEmpty = true, message = getString(R.string.network_error)
+                        )
+                    }
+
+                    Status.EMPTY -> {
+
+                    }
+                }
+            }
+        }
+        // save bill
+        lifecycleScope.launch {
+            dashVM.mSaveBillInfoResponseSF.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        shPBSave(false)
+                        try {
+                            if (it.data != null) {
+                                if (it.data!!.status) {
+                                    close()
+                                    it.data!!.message.toast(activity)
+                                } else {
+                                    it.data!!.message.toast(activity)
+                                }
+                            }
+                        } catch (e: Exception) {
+                            getString(R.string.network_error).toast(activity)
+                        }
+                    }
+
+                    Status.LOADING -> {
+                        shPBSave(true)
+                    }
+
+                    Status.ERROR -> {
+                        shPBSave(false)
+                        getString(R.string.network_error).toast(activity)
+
+                    }
+
+                    Status.EMPTY -> {
+
+                    }
+                }
+            }
+        }
+    }
+
+    private fun fromAssignView() {
+        // check if its from assign or pending task
+        if (ticketId != null) {
+            binding!!.apply {
+                dashVM.billInfo(ticketId, orgCode)
+                // To disable EditText
+                svAll.isEnabled = false
+                svAll.isClickable = false
+                svAll.isFocusable = false
+            }
+        }
+    }
+
+    private fun setData(
         isError: Boolean = false,
         isEmpty: Boolean,
         message: String = getString(R.string.put_ticket_id_into_searchbox),
@@ -186,8 +285,9 @@ class DialogBillInfo(
                         if (billInfoResponse.billInfo != null) {
                             tilTicketId.editText!!.setText(billInfoResponse.billInfo!!.ticketId)
                             tilProductName.editText!!.setText(billInfoResponse.billInfo!!.productName)
-                            if (billInfoResponse.billInfo!!.problemName != null)
-                                tilProblemName.editText!!.setText(billInfoResponse.billInfo!!.problemName!!.trim())
+                            if (billInfoResponse.billInfo!!.problemName != null) tilProblemName.editText!!.setText(
+                                billInfoResponse.billInfo!!.problemName!!.trim()
+                            )
                             tilName.editText!!.setText(billInfoResponse.billInfo!!.customerName)
                             tilMobileNo.editText!!.setText(billInfoResponse.billInfo!!.customerContactNo)
 
@@ -210,11 +310,11 @@ class DialogBillInfo(
         }
     }
 
-    fun close() {
+    private fun close() {
         dismiss()
     }
 
-    fun shPB(isShowed: Boolean) {
+    private fun shPB(isShowed: Boolean) {
         binding!!.apply {
             clDataContainer.visibility = View.GONE
             error.clEmptyView.visibility = View.VISIBLE
@@ -230,7 +330,7 @@ class DialogBillInfo(
         }
     }
 
-    fun shPBSave(isShowed: Boolean) {
+    private fun shPBSave(isShowed: Boolean) {
         binding!!.apply {
             if (isShowed) {
                 pbSave.visibility = View.VISIBLE

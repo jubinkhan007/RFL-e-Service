@@ -50,445 +50,440 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="ContentDescription,SpeakableTextPresentCheck,TouchTargetSizeCheck" />
     <!-- main container -->
-    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/swipe"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/image_holder">
+        <!-- assigned task -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mcv_assigned_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginEnd="@dimen/_8dp"
+            app:cardBackgroundColor="@android:color/holo_red_light"
+            app:cardCornerRadius="@dimen/_8dp"
+            app:cardElevation="@dimen/_4dp"
+            app:layout_constraintEnd_toStartOf="@+id/mcv_pending_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <!-- assigned task -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mcv_assigned_container"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16dp"
-                android:layout_marginTop="@dimen/_16dp"
-                android:layout_marginEnd="@dimen/_8dp"
-                app:cardBackgroundColor="@android:color/holo_red_light"
-                app:cardCornerRadius="@dimen/_8dp"
-                app:cardElevation="@dimen/_4dp"
-                app:layout_constraintEnd_toStartOf="@+id/mcv_pending_container"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/tv_assigned_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginTop="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:text="..."
+                    android:textColor="@color/white"
+                    android:textSize="48sp"
+                    app:layout_constraintEnd_toStartOf="@+id/iv_task"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="HardcodedText" />
+
+                <ProgressBar
+                    android:id="@+id/pb_assign_count"
+                    android:layout_width="@dimen/pb_count_hw"
+                    android:layout_height="@dimen/pb_count_hw"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginBottom="@dimen/_8dp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_assigned_count"
+                    app:layout_constraintStart_toStartOf="@id/tv_assigned" />
+
+                <ImageView
+                    android:id="@+id/iv_task"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:src="@drawable/ic_task_24"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:id="@+id/tv_assigned"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/assigned_task"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_assigned_count" />
+
+                <TextView
+                    android:id="@+id/tv_view"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:background="#80373737"
+                    android:drawablePadding="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:paddingBottom="@dimen/_8dp"
+                    android:text="@string/tap_for_count"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_12sp"
+                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                    app:drawableStartCompat="@drawable/ic_ads_click_24"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_assigned" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!-- pending task -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mcv_pending_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            app:cardBackgroundColor="@android:color/holo_orange_light"
+            app:cardCornerRadius="@dimen/_8dp"
+            app:cardElevation="@dimen/_4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/mcv_assigned_container"
+            app:layout_constraintTop_toTopOf="parent">
 
-                    <TextView
-                        android:id="@+id/tv_assigned_count"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginTop="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:text="..."
-                        android:textColor="@color/white"
-                        android:textSize="48sp"
-                        app:layout_constraintEnd_toStartOf="@+id/iv_task"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="HardcodedText" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-                    <ProgressBar
-                        android:id="@+id/pb_assign_count"
-                        android:layout_width="@dimen/pb_count_hw"
-                        android:layout_height="@dimen/pb_count_hw"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginBottom="@dimen/_8dp"
-                        android:visibility="gone"
-                        app:layout_constraintBottom_toBottomOf="@+id/tv_assigned_count"
-                        app:layout_constraintStart_toStartOf="@id/tv_assigned" />
+                <TextView
+                    android:id="@+id/tv_pending_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginTop="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:text="..."
+                    android:textColor="@color/white"
+                    android:textSize="48sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="HardcodedText,TextContrastCheck" />
 
-                    <ImageView
-                        android:id="@+id/iv_task"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:layout_marginEnd="@dimen/_16dp"
-                        android:src="@drawable/ic_task_24"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="ContentDescription" />
+                <ImageView
+                    android:id="@+id/iv_pending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:src="@drawable/ic_comment_24"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
-                    <TextView
-                        android:id="@+id/tv_assigned"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:fontFamily="@font/roboto"
-                        android:text="@string/assigned_task"
-                        android:textColor="@color/white"
-                        android:textStyle="bold"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_assigned_count" />
+                <ProgressBar
+                    android:id="@+id/pb_pending_count"
+                    android:layout_width="@dimen/pb_count_hw"
+                    android:layout_height="@dimen/pb_count_hw"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginBottom="@dimen/_8dp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_pending_count"
+                    app:layout_constraintStart_toStartOf="@id/tv_pending" />
 
-                    <TextView
-                        android:id="@+id/tv_view"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:background="#80373737"
-                        android:drawablePadding="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:paddingStart="@dimen/_8dp"
-                        android:paddingEnd="@dimen/_8dp"
-                        android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/tap_for_count"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_12sp"
-                        app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                        app:drawableStartCompat="@drawable/ic_ads_click_24"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_assigned" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-            <!-- pending task -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mcv_pending_container"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_8dp"
-                android:layout_marginTop="@dimen/_16dp"
-                android:layout_marginEnd="@dimen/_16dp"
-                app:cardBackgroundColor="@android:color/holo_orange_light"
-                app:cardCornerRadius="@dimen/_8dp"
-                app:cardElevation="@dimen/_4dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/mcv_assigned_container"
-                app:layout_constraintTop_toTopOf="parent">
+                <TextView
+                    android:id="@+id/tv_pending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/pending_task"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_pending_count"
+                    tools:ignore="TextContrastCheck" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/tv_view2"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:background="#80373737"
+                    android:drawablePadding="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:paddingBottom="@dimen/_8dp"
+                    android:text="@string/tap_for_count"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_12sp"
+                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                    app:drawableStartCompat="@drawable/ic_ads_click_24"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_pending"
+                    tools:ignore="TextContrastCheck" />
 
-                    <TextView
-                        android:id="@+id/tv_pending_count"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginTop="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:text="..."
-                        android:textColor="@color/white"
-                        android:textSize="48sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="HardcodedText,TextContrastCheck" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <ImageView
-                        android:id="@+id/iv_pending"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:layout_marginEnd="@dimen/_16dp"
-                        android:src="@drawable/ic_comment_24"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="ContentDescription,ImageContrastCheck" />
+        </com.google.android.material.card.MaterialCardView>
+        <!-- completed task -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mcv_completed_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginEnd="@dimen/_8dp"
+            app:cardBackgroundColor="@android:color/holo_green_dark"
+            app:cardCornerRadius="@dimen/_8dp"
+            app:cardElevation="@dimen/_4dp"
+            app:layout_constraintEnd_toStartOf="@+id/mcv_issue_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/mcv_assigned_container">
 
-                    <ProgressBar
-                        android:id="@+id/pb_pending_count"
-                        android:layout_width="@dimen/pb_count_hw"
-                        android:layout_height="@dimen/pb_count_hw"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginBottom="@dimen/_8dp"
-                        android:visibility="gone"
-                        app:layout_constraintBottom_toBottomOf="@+id/tv_pending_count"
-                        app:layout_constraintStart_toStartOf="@id/tv_pending" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-                    <TextView
-                        android:id="@+id/tv_pending"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:fontFamily="@font/roboto"
-                        android:text="@string/pending_task"
-                        android:textColor="@color/white"
-                        android:textStyle="bold"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_pending_count"
-                        tools:ignore="TextContrastCheck" />
+                <ProgressBar
+                    android:id="@+id/pb_completed_count"
+                    android:layout_width="@dimen/pb_count_hw"
+                    android:layout_height="@dimen/pb_count_hw"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginBottom="@dimen/_8dp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_completed_count"
+                    app:layout_constraintStart_toStartOf="@id/tv_completed" />
 
-                    <TextView
-                        android:id="@+id/tv_view2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:background="#80373737"
-                        android:drawablePadding="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:paddingStart="@dimen/_8dp"
-                        android:paddingEnd="@dimen/_8dp"
-                        android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/tap_for_count"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_12sp"
-                        app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                        app:drawableStartCompat="@drawable/ic_ads_click_24"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_pending"
-                        tools:ignore="TextContrastCheck" />
+                <TextView
+                    android:id="@+id/tv_completed_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginTop="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:text="..."
+                    android:textColor="@color/white"
+                    android:textSize="48sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="HardcodedText" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:id="@+id/iv_completed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:src="@drawable/done_all_24"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:tint="@color/white"
+                    tools:ignore="ContentDescription" />
 
-            </com.google.android.material.card.MaterialCardView>
-            <!-- completed task -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mcv_completed_container"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16dp"
-                android:layout_marginTop="@dimen/_16dp"
-                android:layout_marginEnd="@dimen/_8dp"
-                app:cardBackgroundColor="@android:color/holo_green_dark"
-                app:cardCornerRadius="@dimen/_8dp"
-                app:cardElevation="@dimen/_4dp"
-                app:layout_constraintEnd_toStartOf="@+id/mcv_issue_container"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/mcv_assigned_container">
+                <TextView
+                    android:id="@+id/tv_completed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/completed_feedback"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_completed_count" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/tv_view3"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:background="#80373737"
+                    android:drawablePadding="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:paddingBottom="@dimen/_8dp"
+                    android:text="@string/tap_for_count"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_12sp"
+                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                    app:drawableStartCompat="@drawable/ic_ads_click_24"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_completed" />
 
-                    <ProgressBar
-                        android:id="@+id/pb_completed_count"
-                        android:layout_width="@dimen/pb_count_hw"
-                        android:layout_height="@dimen/pb_count_hw"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginBottom="@dimen/_8dp"
-                        android:visibility="gone"
-                        app:layout_constraintBottom_toBottomOf="@+id/tv_completed_count"
-                        app:layout_constraintStart_toStartOf="@id/tv_completed" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <TextView
-                        android:id="@+id/tv_completed_count"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginTop="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:text="..."
-                        android:textColor="@color/white"
-                        android:textSize="48sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="HardcodedText" />
+        </com.google.android.material.card.MaterialCardView>
+        <!-- issued item -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mcv_issue_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8dp"
+            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            app:cardBackgroundColor="@android:color/holo_blue_light"
+            app:cardCornerRadius="@dimen/_8dp"
+            app:cardElevation="@dimen/_4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/mcv_completed_container"
+            app:layout_constraintTop_toBottomOf="@+id/mcv_pending_container">
 
-                    <ImageView
-                        android:id="@+id/iv_completed"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:layout_marginEnd="@dimen/_16dp"
-                        android:src="@drawable/done_all_24"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/white"
-                        tools:ignore="ContentDescription" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-                    <TextView
-                        android:id="@+id/tv_completed"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:fontFamily="@font/roboto"
-                        android:text="@string/completed_feedback"
-                        android:textColor="@color/white"
-                        android:textStyle="bold"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_completed_count" />
+                <ProgressBar
+                    android:id="@+id/pb_pickup_count"
+                    android:layout_width="@dimen/pb_count_hw"
+                    android:layout_height="@dimen/pb_count_hw"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginBottom="@dimen/_8dp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_pickup_count"
+                    app:layout_constraintStart_toStartOf="@id/tv_pickup" />
 
-                    <TextView
-                        android:id="@+id/tv_view3"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:background="#80373737"
-                        android:drawablePadding="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:paddingStart="@dimen/_8dp"
-                        android:paddingEnd="@dimen/_8dp"
-                        android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/tap_for_count"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_12sp"
-                        app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                        app:drawableStartCompat="@drawable/ic_ads_click_24"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_completed" />
+                <TextView
+                    android:id="@+id/tv_pickup_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:layout_marginTop="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:text="..."
+                    android:textColor="@color/white"
+                    android:textSize="48sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="HardcodedText,TextContrastCheck" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:id="@+id/iv_pickup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:layout_marginEnd="@dimen/_16dp"
+                    android:src="@drawable/fire_truck_24"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
 
-            </com.google.android.material.card.MaterialCardView>
-            <!-- issued item -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mcv_issue_container"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_8dp"
-                android:layout_marginTop="@dimen/_16dp"
-                android:layout_marginEnd="@dimen/_16dp"
-                app:cardBackgroundColor="@android:color/holo_blue_light"
-                app:cardCornerRadius="@dimen/_8dp"
-                app:cardElevation="@dimen/_4dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/mcv_completed_container"
-                app:layout_constraintTop_toBottomOf="@+id/mcv_pending_container">
+                <TextView
+                    android:id="@+id/tv_pickup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/pick_up"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_pickup_count"
+                    tools:ignore="TextContrastCheck" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/tv_view4"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_16dp"
+                    android:background="#80373737"
+                    android:drawablePadding="@dimen/_8dp"
+                    android:fontFamily="monospace"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:paddingBottom="@dimen/_8dp"
+                    android:text="@string/tap_for_count"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_12sp"
+                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                    app:drawableStartCompat="@drawable/ic_ads_click_24"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_pickup" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!-- warranty -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mcv_warranty_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_32dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            app:cardElevation="@dimen/_2dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/mcv_issue_container">
 
-                    <ProgressBar
-                        android:id="@+id/pb_pickup_count"
-                        android:layout_width="@dimen/pb_count_hw"
-                        android:layout_height="@dimen/pb_count_hw"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginBottom="@dimen/_8dp"
-                        android:visibility="gone"
-                        app:layout_constraintBottom_toBottomOf="@+id/tv_pickup_count"
-                        app:layout_constraintStart_toStartOf="@id/tv_pickup" />
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="@dimen/_8dp">
 
-                    <TextView
-                        android:id="@+id/tv_pickup_count"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:layout_marginTop="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:text="..."
-                        android:textColor="@color/white"
-                        android:textSize="48sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="HardcodedText,TextContrastCheck" />
-
-                    <ImageView
-                        android:id="@+id/iv_pickup"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:layout_marginEnd="@dimen/_16dp"
-                        android:src="@drawable/fire_truck_24"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        tools:ignore="ContentDescription,ImageContrastCheck" />
-
-                    <TextView
-                        android:id="@+id/tv_pickup"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_8dp"
-                        android:fontFamily="@font/roboto"
-                        android:text="@string/pick_up"
-                        android:textColor="@color/white"
-                        android:textStyle="bold"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_pickup_count"
-                        tools:ignore="TextContrastCheck" />
-
-                    <TextView
-                        android:id="@+id/tv_view4"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_16dp"
-                        android:background="#80373737"
-                        android:drawablePadding="@dimen/_8dp"
-                        android:fontFamily="monospace"
-                        android:paddingStart="@dimen/_8dp"
-                        android:paddingEnd="@dimen/_8dp"
-                        android:paddingBottom="@dimen/_8dp"
-                        android:text="@string/tap_for_count"
-                        android:textColor="@color/white"
-                        android:textSize="@dimen/_12sp"
-                        app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                        app:drawableStartCompat="@drawable/ic_ads_click_24"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/tv_pickup" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-            <!-- warranty -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mcv_warranty_container"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16dp"
-                android:layout_marginTop="@dimen/_32dp"
-                android:layout_marginEnd="@dimen/_16dp"
-                app:cardElevation="@dimen/_2dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/mcv_issue_container">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/tv_warranty"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="@dimen/_8dp">
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:text="@string/warranty"
+                    android:textColor="@color/text_color"
+                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                    app:drawableTint="@color/text_color"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!-- bill info -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/mcv_bill_info_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_12dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            app:cardElevation="@dimen/_2dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/mcv_warranty_container">
 
-                    <TextView
-                        android:id="@+id/tv_warranty"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/roboto"
-                        android:paddingStart="@dimen/_8dp"
-                        android:paddingEnd="@dimen/_8dp"
-                        android:text="@string/warranty"
-                        android:textColor="@color/text_color"
-                        app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                        app:drawableTint="@color/text_color"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-            <!-- bill info -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/mcv_bill_info_container"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16dp"
-                android:layout_marginTop="@dimen/_12dp"
-                android:layout_marginEnd="@dimen/_16dp"
-                app:cardElevation="@dimen/_2dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/mcv_warranty_container">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="@dimen/_8dp">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <TextView
+                    android:id="@+id/tv_bill_info"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="@dimen/_8dp">
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:text="@string/bill_info"
+                    android:textColor="@color/text_color"
+                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
+                    app:drawableTint="@color/text_color"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    <TextView
-                        android:id="@+id/tv_bill_info"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/roboto"
-                        android:paddingStart="@dimen/_8dp"
-                        android:paddingEnd="@dimen/_8dp"
-                        android:text="@string/bill_info"
-                        android:textColor="@color/text_color"
-                        app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                        app:drawableTint="@color/text_color"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
