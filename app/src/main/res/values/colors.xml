@@ -27,4 +27,5 @@
     <color name="text_sub_color">#373737</color>
     <color name="shimmer_color">#C2C2C2</color>
     <color name="bg_color">#F4F6F6</color>
+    <color name="bg_color_view">#FFFFFF</color>
 </resources>

@@ -29,13 +29,16 @@
     <string name="requisition">রিকুইজিশন</string>
     <string name="pick_up">পিক আপ</string>
     <string name="warranty">ওয়ারেন্টি</string>
+    <string name="warranty_detail">আইটেম রেজিস্ট্রেশনের বিবরণ নিশ্চিত করুন এবং আইটেম রেজিস্ট্রেশন চালান</string>
     <string name="bill_info">বিল তথ্য</string>
+    <string name="bill_info_detail">মোট বিল প্রদান করার পরে, ব্যবহারকারীগণ একটি কনফার্মেশন বিল এসএমএসে পাবেন</string>
     <string name="enter_total_bill_amount">মোট বিল পরিমাণ লিখুন</string>
     <string name="check">চেক</string>
     <string name="registration">রেজিস্ট্রেশন</string>
     <string name="view">দেখুন</string>
     <string name="tap_for_count">গণনা দেখতে ট্যাপ করুন</string>
     <string name="logout">প্রস্থান</string>
+    <string name="other_features">অন্যান্য ফীচার </string>
 
     <!-- TODO: TASK -->
     <string name="search_by">টিকিট আইডি বা আইটেম নাম</string>
@@ -178,6 +181,6 @@
 
     <!-- selection -->
     <string name="rel_tha">REL THA</string>
-    <string name="rel_rec">REL REC</string>
+    <string name="rel_rac">REL RAC</string>
     <string name="rmil">RMIL</string>
 </resources>

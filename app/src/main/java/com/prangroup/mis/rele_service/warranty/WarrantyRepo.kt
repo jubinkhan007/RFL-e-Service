@@ -6,17 +6,20 @@ import com.prgmis.libservice.utils.ServiceClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import retrofit2.http.Query
 
 object WarrantyRepo {
     suspend fun checkWarranty(
-        barcode: String
+        barcode: String,
+        orgCode: String,
     ): kotlinx.coroutines.flow.Flow<WarrantyItemResponse> = flow {
-        emit(ServiceClient.api.checkWarranty(barcode))
+        emit(ServiceClient.api.checkWarranty(barcode, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun activateWarranty(
-       hashMap: HashMap<String, String>
+        hashMap: HashMap<String, String>,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<JsonObject> = flow {
-        emit(ServiceClient.api.activateWarranty(hashMap))
+        emit(ServiceClient.api.activateWarranty(hashMap, orgCode))
     }.flowOn(Dispatchers.IO)
 }

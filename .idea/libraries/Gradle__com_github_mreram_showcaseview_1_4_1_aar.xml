@@ -1,9 +1,9 @@
 <component name="libraryTable">
-  <library name="Gradle: com.github.mreram:showcaseview:1.4.1@aar">
+  <library name="Gradle: com.github.mreram:showcaseview:1.4.1@aar" external-system-id="GRADLE">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/b7ed337f3d4fbef50c962a46aa3c1a1d/transformed/showcaseview-1.4.1/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/b7ed337f3d4fbef50c962a46aa3c1a1d/transformed/showcaseview-1.4.1/res" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/b7ed337f3d4fbef50c962a46aa3c1a1d/transformed/showcaseview-1.4.1/AndroidManifest.xml" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/b11fa50e47f594dc2d0892cf2705c3f2/transformed/showcaseview-1.4.1/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-3/b11fa50e47f594dc2d0892cf2705c3f2/transformed/showcaseview-1.4.1/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-3/b11fa50e47f594dc2d0892cf2705c3f2/transformed/showcaseview-1.4.1/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

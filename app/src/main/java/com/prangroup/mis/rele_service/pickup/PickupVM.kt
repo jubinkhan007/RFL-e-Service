@@ -1,6 +1,5 @@
 package com.prangroup.mis.rele_service.pickup
 
-import android.app.Activity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
@@ -28,10 +27,10 @@ class PickupVM : ViewModel() {
         pickupPendingResponseSF
 
     fun pickups(
-        activity: Activity, ticketId: String = "5403893"
+        ticketId: String, orgCode: String
     ) = viewModelScope.launch {
         pickupResponseSF.value = ApiState.loading(null)
-        PickupRepo.pickups(ticketId).catch { e ->
+        PickupRepo.pickups(ticketId, orgCode).catch { e ->
             pickupResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             pickupResponseSF.value = ApiState.success(it)
@@ -39,10 +38,10 @@ class PickupVM : ViewModel() {
     }
 
     fun pickupApply(
-        activity: Activity, map: Map<String, String>
+        map: Map<String, String>, orgCode: String
     ) = viewModelScope.launch {
         pickupApplyResponseSF.value = ApiState.loading(null)
-        PickupRepo.sendPickup(map).catch { e ->
+        PickupRepo.sendPickup(map, orgCode).catch { e ->
             pickupApplyResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             pickupApplyResponseSF.value = ApiState.success(it)
@@ -50,10 +49,11 @@ class PickupVM : ViewModel() {
     }
 
     fun pickupPending(
-        userId: String
+        userId: String,
+        orgCode: String
     ) = viewModelScope.launch {
         pickupPendingResponseSF.value = ApiState.loading(null)
-        PickupRepo.pkuPending(userId).catch { e ->
+        PickupRepo.pkuPending(userId, orgCode).catch { e ->
             pickupPendingResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             pickupPendingResponseSF.value = ApiState.success(it)

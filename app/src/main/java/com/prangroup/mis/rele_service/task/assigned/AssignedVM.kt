@@ -19,10 +19,11 @@ class AssignedVM : ViewModel() {
         id: String,
         isSendFeedback: Boolean,
         statusId: Int,
+        orgCode: String,
         isSolved: Boolean = false,
     ) = viewModelScope.launch {
         assignedResponseSF.value = ApiState.loading(null)
-        AssignedRepo.assign(id, isSendFeedback, statusId, isSolved).catch { e ->
+        AssignedRepo.assign(id, isSendFeedback, statusId, isSolved, orgCode).catch { e ->
             assignedResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             assignedResponseSF.value = ApiState.success(it)

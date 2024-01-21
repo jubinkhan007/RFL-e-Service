@@ -416,22 +416,35 @@
                     app:layout_constraintTop_toBottomOf="@+id/tv_pickup" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
+        <!-- other features -->
+        <TextView
+            android:id="@+id/tv_other"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_32dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            android:fontFamily="@font/rubik"
+            android:text="@string/other_features"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@+id/mcv_issue_container" />
         <!-- warranty -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/mcv_warranty_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_16dp"
-            android:layout_marginTop="@dimen/_32dp"
+            android:layout_marginTop="@dimen/_16dp"
             android:layout_marginEnd="@dimen/_16dp"
             app:cardElevation="@dimen/_2dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/mcv_issue_container">
+            app:layout_constraintTop_toBottomOf="@+id/tv_other">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="@drawable/bg_gradient_1"
                 android:padding="@dimen/_8dp">
 
                 <TextView
@@ -443,11 +456,35 @@
                     android:paddingEnd="@dimen/_8dp"
                     android:text="@string/warranty"
                     android:textColor="@color/text_color"
-                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                    app:drawableTint="@color/text_color"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_warranty_details"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:text="@string/warranty_detail"
+                    android:textColor="@color/text_sub_color"
+                    android:textSize="@dimen/_12sp"
+                    app:layout_constraintEnd_toStartOf="@+id/iv_warranty"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_warranty" />
+
+                <ImageView
+                    android:id="@+id/iv_warranty"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_arrow_right_24"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_warranty_details"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tv_warranty"
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
         <!-- bill info -->
@@ -466,6 +503,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="@drawable/bg_gradient_2"
                 android:padding="@dimen/_8dp">
 
                 <TextView
@@ -477,11 +515,35 @@
                     android:paddingEnd="@dimen/_8dp"
                     android:text="@string/bill_info"
                     android:textColor="@color/text_color"
-                    app:drawableEndCompat="@drawable/ic_arrow_right_24"
-                    app:drawableTint="@color/text_color"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_bill_info_details"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:paddingStart="@dimen/_8dp"
+                    android:paddingEnd="@dimen/_8dp"
+                    android:text="@string/bill_info_detail"
+                    android:textColor="@color/text_sub_color"
+                    android:textSize="@dimen/_12sp"
+                    app:layout_constraintEnd_toStartOf="@+id/iv_bill_info"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_bill_info" />
+
+                <ImageView
+                    android:id="@+id/iv_bill_info"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_arrow_right_24"
+                    app:layout_constraintBottom_toBottomOf="@+id/tv_bill_info_details"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/tv_bill_info"
+                    tools:ignore="ContentDescription,ImageContrastCheck" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
     </androidx.constraintlayout.widget.ConstraintLayout>

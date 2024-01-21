@@ -14,6 +14,9 @@ import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanIntentResult
 import com.journeyapps.barcodescanner.ScanOptions
 import com.prangroup.mis.rele_service.R
+import com.prangroup.mis.rele_service.common.Constant
+import com.prangroup.mis.rele_service.common.SP
+import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.hideKeyboard
 import com.prangroup.mis.rele_service.common.fromHtml
 import com.prangroup.mis.rele_service.databinding.FragmentCheckBinding
@@ -27,6 +30,9 @@ class CheckFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val warrantyVM: WarrantyVM by activityViewModels()
+
+    private val sp by lazy { SP(requireActivity()) }
+    private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
 
     private val barcodeLauncher: ActivityResultLauncher<ScanOptions> = registerForActivityResult(
         ScanContract()
@@ -149,7 +155,7 @@ class CheckFragment : Fragment() {
     }
 
     private fun checkWarranty(barcode: String) {
-        warrantyVM.checkWarranty(barcode.trim())
+        warrantyVM.checkWarranty(barcode.trim(), getOrgCode(checkedItem))
         // clear barcode field
         binding.scanner.tilBarCode.editText!!.setText("")
     }

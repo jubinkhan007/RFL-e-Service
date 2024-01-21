@@ -23,24 +23,70 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         //setContentView(R.layout.activity_main)
         observerData()
-        splashVM.checkAppVersion(appVersionCode.toString())
+        splashVM.checkAppVersion()
+        //startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+        //finish()
     }
 
     private fun observerData() {
         lifecycleScope.launch {
-            splashVM.mStatusResponseSF.collect {
+            splashVM.mAppVersionsResponseSF.collect {
                 when (it.status) {
                     Status.SUCCESS -> {
                         if (it.data != null) {
-                            if (it.data!!.status) {
-                                startActivity(Intent(this@MainActivity, LoginActivity::class.java))
-                                finish()
-                            } else {
-                                dialogUpdateMessage(
+                            try {
+                                if (it.data!!.appVersions.isNotEmpty()) {
+                                    if (it.data!!.appVersions[1].isMaintain.toInt() == 0) {
+                                        if (it.data!!.appVersions[1].code.toInt() == appVersionCode) {
+                                            startActivity(
+                                                Intent(
+                                                    this@MainActivity, LoginActivity::class.java
+                                                )
+                                            )
+                                            finish()
+                                        } else {
+                                            val versions =
+                                                getVersions(it.data!!.appVersions[1].versions)
+                                            if (versions.isNotEmpty()) {
+                                                var isCancelable = false
+                                                for (version in versions) {
+                                                    if (version == appVersionCode) {
+                                                        isCancelable = true
+                                                        break
+                                                    }
+                                                }
+                                                dialogUpdateMessage(
+                                                    this@MainActivity,
+                                                    getString(R.string.update_app),
+                                                    getString(R.string.new_version_available),
+                                                    updateLink = it.data!!.appVersions[1].updateLink,
+                                                    isCancelable = isCancelable
+                                                )
+                                            } else {
+                                                dialogUpdateMessage(
+                                                    this@MainActivity,
+                                                    getString(R.string.update_app),
+                                                    getString(R.string.new_version_available),
+                                                    updateLink = it.data!!.appVersions[1].updateLink
+                                                )
+                                            }
+                                        }
+
+                                    } else {
+                                        dialogUpdateMessage(
+                                            this@MainActivity,
+                                            getString(R.string.maintain_app),
+                                            getString(R.string.maintain_state),
+                                            isMaintain = true
+                                        )
+                                    }
+                                }
+                            } catch (e: Exception) {
+                                Utils.customSnackBar(
                                     this@MainActivity,
-                                    getString(R.string.update_app),
-                                    getString(R.string.new_version_available),
-                                    updateLink = it.data!!.message
+                                    getString(R.string.data_not_found),
+                                    R.color.error_color,
+                                    0
                                 )
                             }
 
@@ -75,6 +121,15 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun getVersions(data: String): List<Int> {
+        val intList: List<Int> = if (data.trim('[', ']').isNotEmpty()) {
+            data.trim('[', ']').split(',').map { it.trim().toInt() }
+        } else {
+            return emptyList()
+        }
+        return intList
+    }
+
     /**
      * UPDATE DIALOG*/
     private fun dialogUpdateMessage(
@@ -87,7 +142,9 @@ class MainActivity : AppCompatActivity() {
     ) {
         if (!isMaintain) {
             //MaterialAlertDialogBuilder(activity!!, R.style.AlertDialogTheme)
-            MaterialAlertDialogBuilder(activity!!).setTitle(title).setMessage(message)
+            MaterialAlertDialogBuilder(activity!!)
+                .setTitle(title)
+                .setMessage(message)
                 .setCancelable(isCancelable).setPositiveButton(
                     "UPDATE"
                 ) { _: DialogInterface?, _: Int ->
@@ -96,8 +153,17 @@ class MainActivity : AppCompatActivity() {
                         finish()
                     }
                 }.setNegativeButton(
-                    "EXIT"
-                ) { _: DialogInterface?, _: Int -> finish() }.show()
+                    if (isCancelable) "LATER" else "EXIT"
+                ) { _: DialogInterface?, _: Int ->
+                    if (isCancelable) {
+                        startActivity(
+                            Intent(
+                                this@MainActivity, LoginActivity::class.java
+                            )
+                        )
+                        finish()
+                    } else finish()
+                }.show()
         } else {
             MaterialAlertDialogBuilder(activity!!).setTitle(title).setMessage(message)
                 .setCancelable(isCancelable).setNegativeButton(

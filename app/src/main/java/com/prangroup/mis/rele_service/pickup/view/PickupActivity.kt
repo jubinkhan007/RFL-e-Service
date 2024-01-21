@@ -3,7 +3,6 @@ package com.prangroup.mis.rele_service.pickup.view
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.text.TextUtils
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -13,19 +12,18 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.gson.JsonObject
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant
-import com.prangroup.mis.rele_service.common.Constant.SP_DEPOT_RESPONSE
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_FROM_MENU_TO_PICKUP
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_RL_PICKUP_ACT
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
+import com.prangroup.mis.rele_service.common.DialogPickupDetail
 import com.prangroup.mis.rele_service.common.EntryDialogListener
 import com.prangroup.mis.rele_service.common.LoadingDialog
-import com.prangroup.mis.rele_service.common.DialogPickupDetail
 import com.prangroup.mis.rele_service.common.PickupEntryDialog
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
+import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.hideKeyboard
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
-import com.prangroup.mis.rele_service.common.Utils.Companion.sToDepot
 import com.prangroup.mis.rele_service.databinding.ActivityPickupBinding
 import com.prangroup.mis.rele_service.pickup.PickupAdapter
 import com.prangroup.mis.rele_service.pickup.PickupItemClick
@@ -40,6 +38,9 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
     private val binding by lazy { ActivityPickupBinding.inflate(layoutInflater) }
     private val loadingDialog by lazy { LoadingDialog(this) }
     private val sp by lazy { SP(this) }
+
+    private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
+
     //private val depotResponse by lazy { sToDepot(sp.getStringData(SP_DEPOT_RESPONSE)) }
     private val depotResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)).depotName }
     private val pickupVM by lazy { ViewModelProvider(this)[PickupVM::class.java] }
@@ -153,10 +154,10 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
                                         )
                                         // check if is from menu then not need to set
                                         // true for reload
-                                        if (!isFromMenu())
-                                            sp.saveBooleanValue(SP_IS_RL_PICKUP_ACT, true)
-                                        else
-                                            sp.saveBooleanValue(SP_IS_RL_PICKUP_ACT, false)
+                                        if (!isFromMenu()) sp.saveBooleanValue(
+                                            SP_IS_RL_PICKUP_ACT, true
+                                        )
+                                        else sp.saveBooleanValue(SP_IS_RL_PICKUP_ACT, false)
                                     } else {
                                         customSnackBar(
                                             this@PickupActivity,
@@ -224,7 +225,7 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
     private fun searchByTicket() {
         hideKeyboard(this)
         if (!TextUtils.isEmpty(binding.svAll.query.toString())) {
-            pickupVM.pickups(this, binding.svAll.query.toString())
+            pickupVM.pickups(binding.svAll.query.toString(), getOrgCode(checkedItem))
         } else {
             Toast.makeText(this, getString(R.string.search_field_not_empty), Toast.LENGTH_SHORT)
                 .show()
@@ -288,9 +289,9 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
         feedbackId: String, note: String, depotId: String
     ) {
         pickupVM.pickupApply(
-            this, mapOf(
+            mapOf(
                 "FeedbackId" to feedbackId, "DepotId" to depotId, "PsNote" to note
-            )
+            ), getOrgCode(checkedItem)
         )
     }
 

@@ -28,13 +28,16 @@
     <string name="requisition">Requisition</string>
     <string name="pick_up">Pick up</string>
     <string name="warranty">Warranty</string>
+    <string name="warranty_detail">confirm item registration details and proceed with item registration</string>
     <string name="bill_info">Bill Info</string>
+    <string name="bill_info_detail">upon inserting the total bill, users will receive a confirmation bill via SMS</string>
     <string name="enter_total_bill_amount">Enter total bill amount</string>
     <string name="check">Check</string>
     <string name="registration">Registration</string>
     <string name="view">View</string>
     <string name="tap_for_count">Long tap for count</string>
     <string name="logout">Logout</string>
+    <string name="other_features">Other Features</string>
 
     <!-- TODO: TASK -->
     <string name="search_by">ticket id or item name</string>
@@ -183,7 +186,7 @@
 
     <!-- selection -->
     <string name="rel_tha">REL THA</string>
-    <string name="rel_rec">REL REC</string>
+    <string name="rel_rac">REL RAC</string>
     <string name="rmil">RMIL</string>
 
     <!--
@@ -191,7 +194,7 @@
     -->
     <string-array name="selection">
         <item>@string/rel_tha</item>
-        <item>@string/rel_rec</item>
+        <item>@string/rel_rac</item>
         <item>@string/rmil</item>
     </string-array>
 </resources>

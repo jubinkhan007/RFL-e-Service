@@ -3,11 +3,8 @@ package com.prangroup.mis.rele_service.task.list
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.DialogInterface
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.Bitmap
 import android.os.Bundle
-import android.provider.MediaStore
 import android.text.SpannableStringBuilder
 import android.text.TextUtils
 import android.transition.AutoTransition
@@ -21,7 +18,6 @@ import android.widget.ArrayAdapter
 import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.Toast
-import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -37,10 +33,6 @@ import com.google.android.flexbox.FlexboxLayoutManager
 import com.google.android.flexbox.JustifyContent
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
-import com.google.firebase.ml.vision.FirebaseVision
-import com.google.firebase.ml.vision.common.FirebaseVisionImage
-import com.google.firebase.ml.vision.text.FirebaseVisionText
-import com.google.firebase.ml.vision.text.FirebaseVisionTextRecognizer
 import com.google.gson.JsonObject
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanIntentResult
@@ -55,7 +47,6 @@ import com.prangroup.mis.rele_service.common.Constant.IT_LOCATION
 import com.prangroup.mis.rele_service.common.Constant.IT_NAME
 import com.prangroup.mis.rele_service.common.Constant.IT_TICKET_ID
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_RL_ASSIGNED_ACT
-import com.prangroup.mis.rele_service.common.Constant.SP_SERIAL_NO_SHOWCASE_COUNT
 import com.prangroup.mis.rele_service.common.DialogCommon
 import com.prangroup.mis.rele_service.common.DialogCommon2
 import com.prangroup.mis.rele_service.common.DialogCommonListener
@@ -68,6 +59,7 @@ import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.SearchDialog
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.datePickerDialog
+import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.hideKeyboard
 import com.prangroup.mis.rele_service.common.Utils.Companion.nextAnimation
 import com.prangroup.mis.rele_service.common.Utils.Companion.previousAnimation
@@ -104,8 +96,6 @@ import com.prgmis.libservice.models.WarrantyStatus
 import com.prgmis.libservice.models.WarrantyStatusResponse1
 import com.prgmis.libservice.utils.Status
 import kotlinx.coroutines.launch
-import smartdevelop.ir.eram.showcaseviewlib.GuideView
-import smartdevelop.ir.eram.showcaseviewlib.config.DismissType
 
 
 class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter.TechItemClick,
@@ -174,10 +164,10 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     }
     private val toBottom: Animation by lazy { AnimationUtils.loadAnimation(this, R.anim.bottom_to) }
 
-    private var detailDialog: DialogImageToTextDetection? = null
-    private lateinit var imageCaptureLauncher: ActivityResultLauncher<Intent>
-    private lateinit var cameraPermissionLauncher: ActivityResultLauncher<String>
-
+    //private var detailDialog: DialogImageToTextDetection? = null
+    //private lateinit var imageCaptureLauncher: ActivityResultLauncher<Intent>
+    //private lateinit var cameraPermissionLauncher: ActivityResultLauncher<String>
+    private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -224,7 +214,8 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                             resetBarcodeScannerData(1)
                             //taskVM.setIndexBrandName(position - 1)
                             taskVM.groupNames(
-                                brandNames[taskVM.selectedIndexBrandName.value!!].id
+                                brandNames[taskVM.selectedIndexBrandName.value!!].id,
+                                getOrgCode(checkedItem)
                             )
                         }
                     }
@@ -245,7 +236,8 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                             resetBarcodeScannerData(2)
                             //taskVM.setIndexGroupName(position - 1)
                             taskVM.productNames(
-                                groupNames[taskVM.selectedIndexGroupName.value!!].id
+                                groupNames[taskVM.selectedIndexGroupName.value!!].id,
+                                getOrgCode(checkedItem)
                             )
                         }
                     }
@@ -267,12 +259,12 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                             resetBarcodeScannerData(3)
                             //taskVM.setIndexFGName(position - 1)
                             taskVM.productCodes(
-                                productNames[taskVM.selectedIndexFGName.value!!].id
+                                productNames[taskVM.selectedIndexFGName.value!!].id,
+                                getOrgCode(checkedItem)
                             )
                         }
                     }
-                }
-            /*page1.spValueFgCode.onItemSelectedListener =
+                }/*page1.spValueFgCode.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
                     override fun onNothingSelected(parent: AdapterView<*>?) {
                     }
@@ -284,8 +276,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                         */
             /**
              * FG name -> load problems
-             * FG code -> spare parts*/
-            /*
+             * FG code -> spare parts*//*
                         if (position > 0) taskVM.setIndexFGCode(position - 1)
                         // load problems, spare parts according to product id
                         //if (!taskVM.isDataExist.value!! && position > 0) {
@@ -306,7 +297,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             page2.actActual.setOnItemClickListener { _, _, position, _ ->
                 taskVM.setIndexProblem(position)
                 if (taskVM.selectedIndexProblem.value!! > -1) taskVM.subProblems(
-                    problems[taskVM.selectedIndexProblem.value!!].id
+                    problems[taskVM.selectedIndexProblem.value!!].id, getOrgCode(checkedItem)
                 )
                 // remove previous sub problems
                 //resetRVSubProblem()
@@ -384,8 +375,10 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             // save
             fabSave.setOnClickListener {
                 if (userResponse.users != null) {
-                    if (taskVM.isInUpdateState.value!!) taskVM.updateFeedback(setupFeedbackData())
-                    else taskVM.saveFeedback(setupFeedbackData())
+                    if (taskVM.isInUpdateState.value!!) taskVM.updateFeedback(
+                        setupFeedbackData(), getOrgCode(checkedItem)
+                    )
+                    else taskVM.saveFeedback(setupFeedbackData(), getOrgCode(checkedItem))
                 }
                 //val gson = Gson()
                 //Log.i("TAG", "onCreate: ${gson.toJson(setupFeedbackData())}")
@@ -494,7 +487,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     private fun loadCommonData(ticketId: String, zoneId: String) {
         loadingDialog.show()
         //taskVM.getCommonData(this, zoneId)
-        taskVM.getInitData(ticketId, zoneId)
+        taskVM.getInitData(ticketId, zoneId, getOrgCode(checkedItem))
     }
 
     private fun observeData() {
@@ -540,8 +533,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                     // check if its from update state
                                     // then set the data
                                     binding.page2.edtAmount.setText(it.data!!.tranAmount)
-                                    if (!TextUtils.isEmpty(it.data!!.tranId))
-                                        binding.page2.edtId.setText(it.data!!.tranId)
+                                    if (!TextUtils.isEmpty(it.data!!.tranId)) binding.page2.edtId.setText(
+                                        it.data!!.tranId
+                                    )
                                 } /*else {
                                     // showcase: let user know the entry part
                                     if (sp.getIntData(SP_SERIAL_NO_SHOWCASE_COUNT) < 3) showShowcaseForSerialId()
@@ -983,10 +977,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                 }
                                 spareParts.addAll(it.data!!.spareParts)
                                 // set into adapter
-                                val adapterSpareACT =
-                                    AdapterSpareACT(
-                                        this@TaskActivity, spareParts
-                                    )
+                                val adapterSpareACT = AdapterSpareACT(
+                                    this@TaskActivity, spareParts
+                                )
                                 binding.page4.actParts.setAdapter(adapterSpareACT)
                                 //}
                             } else {
@@ -1183,11 +1176,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                 assistants.clear()
             }
             assistants.addAll(assistantResponse.assistants)
-            val adapterAssistantACT =
-                AdapterAssistantACT(
-                    this,
-                    assistants
-                )
+            val adapterAssistantACT = AdapterAssistantACT(
+                this, assistants
+            )
             binding.page3.actSolvedBy.setAdapter(adapterAssistantACT)
             // check if its updated id exist
             if (isUpdateEnable) {
@@ -1212,11 +1203,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             }
             otherParts.addAll(uOtherPartResponse.otherParts)
             // set into adapter
-            val adapterOtherACT =
-                AdapterOtherACT(
-                    this@TaskActivity,
-                    otherParts
-                )
+            val adapterOtherACT = AdapterOtherACT(
+                this@TaskActivity, otherParts
+            )
             binding.page4.actOthers.setAdapter(adapterOtherACT)
             // check if its updated id exist
             if (isUpdateEnable) {
@@ -1236,11 +1225,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             }
             spareParts.addAll(uSparePartResponse.spareParts)
             // set into adapter
-            val adapterSpareACT =
-                AdapterSpareACT(
-                    this@TaskActivity,
-                    spareParts
-                )
+            val adapterSpareACT = AdapterSpareACT(
+                this@TaskActivity, spareParts
+            )
             binding.page4.actParts.setAdapter(adapterSpareACT)
             // check if its updated id exist
             if (isUpdateEnable) {
@@ -1538,10 +1525,10 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             if (!taskVM.isInUpdateState.value!!) {
                 //taskVM.setIndexFGCode(position - 1)
                 if (productNames.size > 0) taskVM.problems(
-                    productNames[taskVM.selectedIndexFGName.value!!].id
+                    productNames[taskVM.selectedIndexFGName.value!!].id, getOrgCode(checkedItem)
                 )
                 if (codes.size > 0) taskVM.spareParts(
-                    codes[taskVM.selectedIndexFGCode.value!!].id
+                    codes[taskVM.selectedIndexFGCode.value!!].id, getOrgCode(checkedItem)
                 )
             }
         } else {
@@ -1590,7 +1577,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     ) { result: ScanIntentResult ->
         if (result.contents != null) {
             binding.page1.tilBarCode.editText!!.setText(result.contents)
-            taskVM.barcodeScanData(result.contents)
+            taskVM.barcodeScanData(result.contents, getOrgCode(checkedItem))
             //taskVM.barcodeScanData(this)
         } else {
             Toast.makeText(this, getString(R.string.no_data_available), Toast.LENGTH_SHORT).show()
@@ -1686,10 +1673,10 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         if (!taskVM.isInUpdateState.value!! && i >= 0) {
             //taskVM.setIndexFGCode(position - 1)
             taskVM.problems(
-                productNames[taskVM.selectedIndexFGName.value!!].id
+                productNames[taskVM.selectedIndexFGName.value!!].id, getOrgCode(checkedItem)
             )
             taskVM.spareParts(
-                codes[taskVM.selectedIndexFGCode.value!!].id
+                codes[taskVM.selectedIndexFGCode.value!!].id, getOrgCode(checkedItem)
             )
         }
         //Log.i("TAG", "clickOnItem: $i ${taskVM.isInUpdateState.value}")
@@ -1870,8 +1857,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     }
 
     /**
-     * IMAGE PERMISSION & CAPTURE*/
-    private fun setupCameraPermissionLauncher() {
+     * IMAGE PERMISSION & CAPTURE*//*private fun setupCameraPermissionLauncher() {
         cameraPermissionLauncher =
             registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
                 if (isGranted) {
@@ -1880,9 +1866,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                     Log.e("TAG", "Camera permission denied")
                 }
             }
-    }
+    }*/
 
-    private fun openCamera() {
+    /*private fun openCamera() {
         val permission = Manifest.permission.CAMERA
         if (ContextCompat.checkSelfPermission(
                 this, permission
@@ -1895,9 +1881,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         } else {
             cameraPermissionLauncher.launch(permission)
         }
-    }
+    }*/
 
-    private fun setupImageCaptureLauncher() {
+    /*private fun setupImageCaptureLauncher() {
         imageCaptureLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
                 if (result.resultCode == RESULT_OK) {
@@ -1916,11 +1902,10 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                     }
                 }
             }
-    }
+    }*/
 
     /**
-     * IMAGE DETECTION*/
-    private fun detectImg(bitmap: Bitmap) {
+     * IMAGE DETECTION*//*private fun detectImg(bitmap: Bitmap) {
         // create a FirebaseVisionImage object from the Bitmap
         val image = FirebaseVisionImage.fromBitmap(bitmap)
         // get an instance of the text recognizer
@@ -1946,29 +1931,27 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                 //Log.d("TAG", "detectImg: $lineText")
             }
         }
-    }
+    }*/
 
     /**
-     * SERIAL DIALOG*/
-    private fun showSerialEntryDialog() {
+     * SERIAL DIALOG*//*private fun showSerialEntryDialog() {
         detailDialog = DialogImageToTextDetection(this, this)
         if (detailDialog != null) detailDialog!!.show()
         hideKeyboard(this)
-    }
+    }*/
 
     override fun clickOnScanButton() {
-        openCamera()
+        //openCamera()
     }
 
     override fun clickOnOkButton(text: String) {
         binding.page1.tilBarCode.editText!!.setText(text)
-        taskVM.barcodeScanData(text)
+        taskVM.barcodeScanData(text, getOrgCode(checkedItem))
         //text.toast(this)
     }
 
     /**
-     * SHOWCASE*/
-    private fun showShowcaseForSerialId() {
+     * SHOWCASE*//*private fun showShowcaseForSerialId() {
         GuideView.Builder(this).setTitle(getString(R.string.serial_no_entry))
             .setContentText(getString(R.string.serial_no_entry_details))
             .setDismissType(DismissType.anywhere) //optional - default DismissType.targetView
@@ -1977,12 +1960,12 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             .setGuideListener {
                 sp.saveIntValue(
                     SP_SERIAL_NO_SHOWCASE_COUNT, sp.getIntData(SP_SERIAL_NO_SHOWCASE_COUNT) + 1
-                )/*Toast.makeText(
+                )*//*Toast.makeText(
                     this,
                     sp.getIntData(SP_SERIAL_NO_SHOWCASE_COUNT).toString(),
                     Toast.LENGTH_SHORT
-                ).show()*/
+                ).show()*//*
             }.build().show()
-    }
+    }*/
 
 }

@@ -10,21 +10,23 @@ import kotlinx.coroutines.flow.flowOn
 
 object PickupRepo {
     suspend fun pkuPending(
-        userId: String
+        userId: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<PickupPendingResponse> = flow {
-        emit(ServiceClient.api.pickupPending(userId))
+        emit(ServiceClient.api.pickupPending(userId, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun pickups(
-        ticketId: String
+        ticketId: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<PickupResponse> = flow {
-        emit(ServiceClient.api.pickups(ticketId))
+        emit(ServiceClient.api.pickups(ticketId, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun sendPickup(
-        map: Map<String, String>
+        map: Map<String, String>, orgCode: String
     ): kotlinx.coroutines.flow.Flow<JsonObject> = flow {
-        emit(ServiceClient.api.pickupApply(map))
+        emit(ServiceClient.api.pickupApply(map, orgCode))
     }.flowOn(Dispatchers.IO)
 
 }

@@ -214,11 +214,10 @@ class TaskVM : ViewModel() {
     // --- normal value declaration and method end --- \\
 
     fun getInitData(
-        ticketId: String, zoneId: String
-
+        ticketId: String, zoneId: String, orgCode: String
     ) = viewModelScope.launch {
         initDataResponseSF.value = ApiState.loading(null)
-        TaskRepo.initCall(ticketId, zoneId).catch { e ->
+        TaskRepo.initCall(ticketId, zoneId, orgCode).catch { e ->
             initDataResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             initDataResponseSF.value = ApiState.success(it)
@@ -226,10 +225,10 @@ class TaskVM : ViewModel() {
     }
 
     fun barcodeScanData(
-        barcode: String = "2112261830493491"
+        barcode: String, orgCode: String
     ) = viewModelScope.launch {
         scanDataResponseSF.value = ApiState.loading(null)
-        TaskRepo.barcodeScanData(barcode).catch { e ->
+        TaskRepo.barcodeScanData(barcode, orgCode).catch { e ->
             scanDataResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             scanDataResponseSF.value = ApiState.success(it)
@@ -237,10 +236,10 @@ class TaskVM : ViewModel() {
     }
 
     fun groupNames(
-        brandId: String
+        brandId: String, orgCode: String
     ) = viewModelScope.launch {
         groupNameResponseSF.value = ApiState.loading(null)
-        TaskRepo.groupNames(brandId).catch { e ->
+        TaskRepo.groupNames(brandId, orgCode).catch { e ->
             groupNameResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             groupNameResponseSF.value = ApiState.success(it)
@@ -248,10 +247,10 @@ class TaskVM : ViewModel() {
     }
 
     fun productNames(
-        itemId: String
+        itemId: String, orgCode: String
     ) = viewModelScope.launch {
         productNameResponseSF.value = ApiState.loading(null)
-        TaskRepo.productNames(itemId).catch { e ->
+        TaskRepo.productNames(itemId, orgCode).catch { e ->
             productNameResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             productNameResponseSF.value = ApiState.success(it)
@@ -259,10 +258,10 @@ class TaskVM : ViewModel() {
     }
 
     fun productCodes(
-        productId: String
+        productId: String, orgCode: String
     ) = viewModelScope.launch {
         productCodeResponseSF.value = ApiState.loading(null)
-        TaskRepo.productCodes(productId).catch { e ->
+        TaskRepo.productCodes(productId, orgCode).catch { e ->
             productCodeResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             productCodeResponseSF.value = ApiState.success(it)
@@ -270,10 +269,10 @@ class TaskVM : ViewModel() {
     }
 
     fun problems(
-        productId: String = "12"
+        productId: String = "12", orgCode: String
     ) = viewModelScope.launch {
         problemResponseSF.value = ApiState.loading(null)
-        TaskRepo.problems(productId).catch { e ->
+        TaskRepo.problems(productId, orgCode).catch { e ->
             problemResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             problemResponseSF.value = ApiState.success(it)
@@ -281,10 +280,10 @@ class TaskVM : ViewModel() {
     }
 
     fun subProblems(
-        productId: String = "12"
+        productId: String = "12", orgCode: String
     ) = viewModelScope.launch {
         subProblemResponseSF.value = ApiState.loading(null)
-        TaskRepo.subProblems(productId).catch { e ->
+        TaskRepo.subProblems(productId, orgCode).catch { e ->
             subProblemResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             subProblemResponseSF.value = ApiState.success(it)
@@ -292,10 +291,10 @@ class TaskVM : ViewModel() {
     }
 
     fun spareParts(
-        productId: String = "12"
+        productId: String = "12", orgCode: String
     ) = viewModelScope.launch {
         sparePartsResponseSF.value = ApiState.loading(null)
-        TaskRepo.spareParts(productId).catch { e ->
+        TaskRepo.spareParts(productId, orgCode).catch { e ->
             sparePartsResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             sparePartsResponseSF.value = ApiState.success(it)
@@ -303,18 +302,18 @@ class TaskVM : ViewModel() {
     }
 
     // save feedback
-    fun saveFeedback(feedbackData: FeedbackData) = viewModelScope.launch {
+    fun saveFeedback(feedbackData: FeedbackData, orgCode: String) = viewModelScope.launch {
         feedbackDataResponseSF.value = ApiState.loading(null)
-        TaskRepo.sendFeedback(feedbackData).catch { e ->
+        TaskRepo.sendFeedback(feedbackData, orgCode).catch { e ->
             feedbackDataResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             feedbackDataResponseSF.value = ApiState.success(it)
         }
     }
 
-    fun updateFeedback(feedbackData: FeedbackData) = viewModelScope.launch {
+    fun updateFeedback(feedbackData: FeedbackData, orgCode: String) = viewModelScope.launch {
         feedbackDataResponseSF.value = ApiState.loading(null)
-        TaskRepo.updateFeedback(feedbackData).catch { e ->
+        TaskRepo.updateFeedback(feedbackData, orgCode).catch { e ->
             feedbackDataResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             feedbackDataResponseSF.value = ApiState.success(it)

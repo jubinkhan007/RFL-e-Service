@@ -12,9 +12,3 @@ data class Result(
     val success: Boolean
 )
 
-data class NullTable(
-    @SerializedName("Table")
-    val users: List<Unit>,
-    @SerializedName("Result")
-    val result: Result
-)

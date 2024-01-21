@@ -11,10 +11,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
-import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.DialogPickupPendingDetail
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils
+import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
 import com.prangroup.mis.rele_service.databinding.ActivityPickupPendingBinding
 import com.prangroup.mis.rele_service.pickup.PickupAdapter2
@@ -31,6 +31,8 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
 
     //private val loadingDialog by lazy { LoadingDialog(this) }
     private val sp by lazy { SP(this) }
+    private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
+
     private val user by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
     private val pickups: MutableList<Pickup> = mutableListOf()
     private val pickupAdapter by lazy { PickupAdapter2(this, pickups, this) }
@@ -40,8 +42,7 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
         setContentView(binding.root)
         init()
         observeData()
-        if (user.users != null)
-            pickupVM.pickupPending(user.users!!.userId)
+        if (user.users != null) pickupVM.pickupPending(user.users!!.userId, getOrgCode(checkedItem))
         // click event
         binding.apply {
             toolbar.ibBack.setOnClickListener { finish() }
@@ -59,8 +60,9 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
     override fun onResume() {
         super.onResume()
         if (sp.getBooleanData(Constant.SP_IS_RL_PICKUP_ACT)) {
-            if (user.users != null)
-                pickupVM.pickupPending(user.users!!.userId)
+            if (user.users != null) pickupVM.pickupPending(
+                user.users!!.userId, getOrgCode(checkedItem)
+            )
             sp.saveBooleanValue(Constant.SP_IS_RL_PICKUP_ACT, false)
         }
     }

@@ -11,66 +11,76 @@ import com.prgmis.libservice.utils.ServiceClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import retrofit2.http.Query
 
 object TaskRepo {
     suspend fun initCall(
-        ticketId: String, zoneId: String
+        ticketId: String, zoneId: String, orgCode: String
     ): kotlinx.coroutines.flow.Flow<InitResponse> = flow {
-        emit(ServiceClient.api.initCall(ticketId, zoneId))
+        emit(ServiceClient.api.initCall(ticketId, zoneId, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun barcodeScanData(
-        barcode: String
+        barcode: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<ScanDataResponse> = flow {
-        emit(ServiceClient.api.barcodeScanData(barcode))
+        emit(ServiceClient.api.barcodeScanData(barcode, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun groupNames(
-        brandId: String
+        brandId: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<ScanDataResponse> = flow {
-        emit(ServiceClient.api.groupNames(brandId))
+        emit(ServiceClient.api.groupNames(brandId, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun productNames(
-        itemId: String
+        itemId: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<ScanDataResponse> = flow {
-        emit(ServiceClient.api.productNames(itemId))
+        emit(ServiceClient.api.productNames(itemId, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun productCodes(
-        productId: String
+        productId: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<ScanDataResponse> = flow {
-        emit(ServiceClient.api.productCodes(productId))
+        emit(ServiceClient.api.productCodes(productId, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun problems(
-        code: String
+        code: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<ProblemResponse> = flow {
-        emit(ServiceClient.api.problems(code))
+        emit(ServiceClient.api.problems(code, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun subProblems(
-        problemId: String
+        problemId: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<SubProblemResponse> = flow {
-        emit(ServiceClient.api.subProblems(problemId))
+        emit(ServiceClient.api.subProblems(problemId, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun spareParts(
-        code: String
+        code: String,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<SparePartResponse> = flow {
-        emit(ServiceClient.api.spareParts(code))
+        emit(ServiceClient.api.spareParts(code, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun sendFeedback(
-        feedbackData: FeedbackData
+        feedbackData: FeedbackData,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<JsonObject> = flow {
-        emit(ServiceClient.api.saveFeedback(feedbackData))
+        emit(ServiceClient.api.saveFeedback(feedbackData, orgCode))
     }.flowOn(Dispatchers.IO)
 
     suspend fun updateFeedback(
-        feedbackData: FeedbackData
+        feedbackData: FeedbackData,
+        orgCode: String
     ): kotlinx.coroutines.flow.Flow<JsonObject> = flow {
-        emit(ServiceClient.api.updateFeedback(feedbackData))
+        emit(ServiceClient.api.updateFeedback(feedbackData, orgCode))
     }.flowOn(Dispatchers.IO)
 
 }

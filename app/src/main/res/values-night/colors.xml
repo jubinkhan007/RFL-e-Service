@@ -9,4 +9,5 @@
     <color name="text_color">#FFFFFFFF</color>
     <color name="text_sub_color">#F4F6F6</color>
     <color name="bg_color">#373737</color>
+    <color name="bg_color_view">#000000</color>
 </resources>

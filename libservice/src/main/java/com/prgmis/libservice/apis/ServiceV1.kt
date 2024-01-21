@@ -1,13 +1,12 @@
 package com.prgmis.libservice.apis
 
 import com.google.gson.JsonObject
+import com.prgmis.libservice.models.AppVersionResponse
 import com.prgmis.libservice.models.AssignedResponse
 import com.prgmis.libservice.models.BillInfoResponse
 import com.prgmis.libservice.models.DepotResponse
-import com.prgmis.libservice.models.ErrorStatus
 import com.prgmis.libservice.models.FeedbackData
 import com.prgmis.libservice.models.InitResponse
-import com.prgmis.libservice.models.OtherPartResponse
 import com.prgmis.libservice.models.PickupPendingResponse
 import com.prgmis.libservice.models.PickupResponse
 import com.prgmis.libservice.models.ProblemResponse
@@ -17,7 +16,6 @@ import com.prgmis.libservice.models.Status2
 import com.prgmis.libservice.models.SubProblemResponse
 import com.prgmis.libservice.models.UserResponse
 import com.prgmis.libservice.models.WarrantyItemResponse
-import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -26,17 +24,12 @@ import retrofit2.http.Query
 
 interface ServiceV1 {
     // TODO: APP VERSION CHECK
-    @GET("Feedback/AppVersionCheck")
+    @POST("GetData")
     suspend fun checkAppVersion(
-        @Query("clientVersion") version: String,
-    ): ErrorStatus
+        @Body map: Map<String, String> = mapOf("VMENU" to "appversion")
+    ): AppVersionResponse
 
     // TODO: USER AUTH
-    /*@POST("Login")
-    suspend fun login(
-        @Body queries: Common
-    ): UserResponse2*/
-
     @POST("Auth/Login")
     suspend fun login(
         @Body map: Map<String, String>
@@ -56,30 +49,35 @@ interface ServiceV1 {
     suspend fun assigned(
         @Query("staffId") staffId: String,
         @Query("IsSendFeedback") isSendFeedBack: Boolean,
-        @Query("statusId") statusId: Int
+        @Query("statusId") statusId: Int,
+        @Query("groupId") orgCode: String,
     ): AssignedResponse
 
     @GET("Feedback/GetSolveComplainListForTechnicianCurrentMonth")
     suspend fun assignedSolved(
         @Query("staffId") staffId: String,
         @Query("IsSendFeedback") isSendFeedBack: Boolean,
-        @Query("statusId") statusId: Int
+        @Query("statusId") statusId: Int,
+        @Query("groupId") orgCode: String,
     ): AssignedResponse
 
     // TODO: PICKUP
     @GET("Feedback/GetDataForPickupApply")
     suspend fun pickups(
-        @Query("ticketId") ticketId: String
+        @Query("ticketId") ticketId: String,
+        @Query("groupId") orgCode: String,
     ): PickupResponse
 
-    @PUT("Feedback/PickApply")
+    @PUT("Feedback/PickApply") // need to add  @Query("groupId") orgCode: String,
     suspend fun pickupApply(
-        @Body map: Map<String, String>
+        @Body map: Map<String, String>,
+        @Query("groupId") orgCode: String
     ): JsonObject
 
     @GET("Feedback/GetPickupListAndCount")
     suspend fun pickupPending(
-        @Query("userId") userId: String
+        @Query("userId") userId: String,
+        @Query("groupId") orgCode: String,
     ): PickupPendingResponse
 
     /**
@@ -87,69 +85,90 @@ interface ServiceV1 {
     // update or insert
     @GET("Feedback/GetDataForUpdateAndSave")
     suspend fun initCall(
-        @Query("ticketId") ticketId: String, @Query("zoneId") zoneId: String
+        @Query("ticketId") ticketId: String,
+        @Query("zoneId") zoneId: String,
+        @Query("groupId") orgCode: String,
     ): InitResponse
 
     // scan result
     @GET("Feedback/GetProductByBarcode")
     suspend fun barcodeScanData(
-        @Query("barcode") barcode: String
+        @Query("barcode") barcode: String,
+        @Query("groupId") orgCode: String,
     ): ScanDataResponse
 
     @GET("Feedback/GetClassNameByBrandId")
     suspend fun groupNames(
-        @Query("brandId") brandId: String
+        @Query("brandId") brandId: String,
+        @Query("groupId") orgCode: String,
     ): ScanDataResponse
 
     @GET("Feedback/GetProductNameByItemId")
     suspend fun productNames(
-        @Query("itemId") itemId: String
+        @Query("itemId") itemId: String,
+        @Query("groupId") orgCode: String,
     ): ScanDataResponse
 
     @GET("Feedback/GetProductModelByProductId")
     suspend fun productCodes(
-        @Query("productId") productId: String
+        @Query("productId") productId: String,
+        @Query("groupId") orgCode: String,
     ): ScanDataResponse
 
     // problem
     @GET("Feedback/GetProblemByProductId")
     suspend fun problems(
-        @Query("productId") productId: String
+        @Query("productId") productId: String,
+        @Query("groupId") orgCode: String,
     ): ProblemResponse
 
     // sub problem
     @GET("Feedback/GetSubproblemByProblemId")
     suspend fun subProblems(
-        @Query("problemId") problemId: String
+        @Query("problemId") problemId: String,
+        @Query("groupId") orgCode: String,
     ): SubProblemResponse
 
     // spare parts
     @GET("Feedback/GetSparePartsListByProductId")
     suspend fun spareParts(
-        @Query("productModelId") problemId: String
+        @Query("productModelId") problemId: String,
+        @Query("groupId") orgCode: String,
     ): SparePartResponse
 
     // other parts
-    @GET("Feedback/GetOtherSpareParts")
-    suspend fun otherParts(): Response<OtherPartResponse>
+    /*@GET("Feedback/GetOtherSpareParts")
+    suspend fun otherParts(): Response<OtherPartResponse>*/
 
     // save & update feedback
     @POST("Feedback/SaveData")
-    suspend fun saveFeedback(@Body feedbackData: FeedbackData): JsonObject
+    suspend fun saveFeedback(
+        @Body feedbackData: FeedbackData,
+        @Query("groupId") orgCode: String
+    ): JsonObject
 
     @PUT("Feedback/UpdataData")
-    suspend fun updateFeedback(@Body feedbackData: FeedbackData): JsonObject
+    suspend fun updateFeedback(
+        @Body feedbackData: FeedbackData,
+        @Query("groupId") orgCode: String
+    ): JsonObject
 
     /**
      * TODO: WARRANTY */
 
     // check warranty
     @GET("Warranty/GetWarrantyRegistrationInfo")
-    suspend fun checkWarranty(@Query("barcodeNo") barcode: String): WarrantyItemResponse
+    suspend fun checkWarranty(
+        @Query("barcodeNo") barcode: String,
+        @Query("groupId") orgCode: String,
+    ): WarrantyItemResponse
 
     // activate warranty
     @POST("Warranty/ActivateWarranty")
-    suspend fun activateWarranty(@Body hashMap: HashMap<String, String>): JsonObject
+    suspend fun activateWarranty(
+        @Body hashMap: HashMap<String, String>,
+        @Query("groupId") orgCode: String
+    ): JsonObject
 
     /**
      * TODO: BILL INFO */

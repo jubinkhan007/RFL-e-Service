@@ -25,7 +25,6 @@ import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
 import com.prangroup.mis.rele_service.common.DialogBillInfo
 import com.prangroup.mis.rele_service.common.DialogTaskDetail
-import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils.Companion.copyText
 import com.prangroup.mis.rele_service.common.Utils.Companion.customerCall
@@ -42,7 +41,8 @@ import kotlinx.coroutines.launch
 class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     DialogTaskDetail.DetailDialogListener {
     private val binding by lazy { ActivityAssignedBinding.inflate(layoutInflater) }
-    private val loadingDialog by lazy { LoadingDialog(this) }
+
+    //private val loadingDialog by lazy { LoadingDialog(this) }
     private val assignedVM by lazy { ViewModelProvider(this)[AssignedVM::class.java] }
     private val sp by lazy { SP(this) }
     private val userResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
@@ -54,8 +54,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     private val assignedAdapter by lazy { AssignedAdapter(assignedList, this) }
     private val dialog by lazy {
         Dialog(
-            this,
-            android.R.style.Theme_DeviceDefault_Light_NoActionBar_Fullscreen
+            this, android.R.style.Theme_DeviceDefault_Light_NoActionBar_Fullscreen
         )
     }
     private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
@@ -85,8 +84,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         // date time
         /*val sdf = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault())
         val parser = SimpleDateFormat("yyyy-MM-dd")
-        val formatter = SimpleDateFormat("MM/dd/yyyy")*/
-        /*val output = SimpleDateFormat(
+        val formatter = SimpleDateFormat("MM/dd/yyyy")*//*val output = SimpleDateFormat(
             "MM/dd/yyyy",
             Locale.getDefault()
         ).format(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse("2023-07-16"))
@@ -117,42 +115,34 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
 
     private fun setupToolbar() {
         // Set toolbar
-        if (isSendFeedBack && statusId == 2)
-            binding.toolbar.tvTitle.text = getString(R.string.pending_task)
-        else if (!isSendFeedBack && statusId == 2)
-            binding.toolbar.tvTitle.text = getString(R.string.assigned_task)
-        else
-            binding.toolbar.tvTitle.text = getString(R.string.completed_feedback)
+        if (isSendFeedBack && statusId == 2) binding.toolbar.tvTitle.text =
+            getString(R.string.pending_task)
+        else if (!isSendFeedBack && statusId == 2) binding.toolbar.tvTitle.text =
+            getString(R.string.assigned_task)
+        else binding.toolbar.tvTitle.text = getString(R.string.completed_feedback)
     }
 
     private fun setupCountRow(count: Int) {
         // Set toolbar
-        if (isSendFeedBack && statusId == 2)
-            binding.tvTotalRow.text = getString(
-                R.string.total_row_found,
-                count.toString(),
-                getString(R.string.pending_task)
-            )
-        else if (!isSendFeedBack && statusId == 2)
-            binding.tvTotalRow.text = getString(
-                R.string.total_row_found,
-                count.toString(),
-                getString(R.string.assigned_task)
-            )
-        else
-            binding.tvTotalRow.text = getString(
-                R.string.total_row_found,
-                count.toString(),
-                getString(R.string.completed_feedback)
-            )
+        if (isSendFeedBack && statusId == 2) binding.tvTotalRow.text = getString(
+            R.string.total_row_found, count.toString(), getString(R.string.pending_task)
+        )
+        else if (!isSendFeedBack && statusId == 2) binding.tvTotalRow.text = getString(
+            R.string.total_row_found, count.toString(), getString(R.string.assigned_task)
+        )
+        else binding.tvTotalRow.text = getString(
+            R.string.total_row_found, count.toString(), getString(R.string.completed_feedback)
+        )
     }
 
     private fun loadData() {
         if (userResponse.users != null) {
-            if (statusId == 2)
-                assignedVM.assign(userResponse.users!!.userId, isSendFeedBack, statusId)
-            else
-                assignedVM.assign(userResponse.users!!.userId, isSendFeedBack, statusId, true)
+            if (statusId == 2) assignedVM.assign(
+                userResponse.users!!.userId, isSendFeedBack, statusId, getOrgCode(checkedItem)
+            )
+            else assignedVM.assign(
+                userResponse.users!!.userId, isSendFeedBack, statusId, getOrgCode(checkedItem), true
+            )
         }
     }
 
@@ -233,8 +223,8 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     private fun filter(text: String) {
         val filteredList: ArrayList<Assigned> = ArrayList()
         for (item in assignedList) {
-            if (item.ticketID.lowercase().contains(text.lowercase())
-                || item.productName.lowercase().contains(text.lowercase())
+            if (item.ticketID.lowercase().contains(text.lowercase()) || item.productName.lowercase()
+                    .contains(text.lowercase())
             ) {
                 filteredList.add(item)
             }
@@ -256,10 +246,10 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         }
     }
 
-    override fun onPause() {
+    /*override fun onPause() {
         super.onPause()
         //loadingDialog.dismiss()
-    }
+    }*/
 
     /**
      * ACTIVITY LIFE CYCLE*/
@@ -293,8 +283,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     override fun onFeedback(position: Int, assigned: Assigned) {
         //loadingDialog.show()
         startActivity(
-            Intent(this, TaskActivity::class.java)
-                .putExtra(IT_TICKET_ID, assigned.ticketID)
+            Intent(this, TaskActivity::class.java).putExtra(IT_TICKET_ID, assigned.ticketID)
                 .putExtra(IT_NAME, assigned.customerName)
                 .putExtra(IT_CONTACT_NO, assigned.customerContactNo)
                 .putExtra(IT_LOCATION, assigned.customerAddress)
@@ -307,13 +296,9 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     }
 
     override fun onBill(position: Int, assigned: Assigned) {
-        val dialogBillInfo =
-            DialogBillInfo(
-                this,
-                userResponse.users!!.userId,
-                getOrgCode(checkedItem),
-                ticketId = assigned.ticketID
-            )
+        val dialogBillInfo = DialogBillInfo(
+            this, userResponse.users!!.userId, getOrgCode(checkedItem), ticketId = assigned.ticketID
+        )
         dialogBillInfo.show(supportFragmentManager, dialogBillInfo.tag)
 
     }

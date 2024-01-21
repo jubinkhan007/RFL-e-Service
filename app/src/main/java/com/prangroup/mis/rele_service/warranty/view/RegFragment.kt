@@ -24,6 +24,7 @@ import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.datePickerDialog
+import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
 import com.prangroup.mis.rele_service.common.Utils.Companion.hideKeyboard
 import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
 import com.prangroup.mis.rele_service.common.toast
@@ -40,6 +41,7 @@ class RegFragment : Fragment() {
     private val loadingDialog by lazy { LoadingDialog(requireActivity()) }
     private val warrantyVM: WarrantyVM by activityViewModels()
     private val sp by lazy { SP(requireActivity()) }
+    private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
     private val userResponse by lazy { sTo(sp.getStringData(Constant.SP_USER_INFO)) }
 
     private val barcodeLauncher: ActivityResultLauncher<ScanOptions> = registerForActivityResult(
@@ -73,7 +75,10 @@ class RegFragment : Fragment() {
         binding.scanner.ibSearch.setOnClickListener {
             if (!TextUtils.isEmpty(binding.scanner.tilBarCode.editText!!.text.toString())) {
                 binding.scanner.tilBarCode.isErrorEnabled = false
-                getRegistrationData(binding.scanner.tilBarCode.editText!!.text.toString().trim())
+                getRegistrationData(
+                    binding.scanner.tilBarCode.editText!!.text.toString().trim(),
+                    getOrgCode(checkedItem)
+                )
                 hideKeyboard(requireActivity())
             } else binding.scanner.tilBarCode.error = getString(R.string.required)
         }
@@ -117,7 +122,7 @@ class RegFragment : Fragment() {
         }
         binding.btnSave.setOnClickListener {
             if (formValidation() && userResponse.users != null) {
-                warrantyVM.activateWarranty(setupActivateData())
+                warrantyVM.activateWarranty(setupActivateData(), getOrgCode(checkedItem))
             }
         }
         // enter click event
@@ -125,7 +130,8 @@ class RegFragment : Fragment() {
             if (event.action == KeyEvent.ACTION_DOWN && keyCode == KeyEvent.KEYCODE_ENTER) {
                 if (!TextUtils.isEmpty(binding.scanner.tilBarCode.editText!!.text.toString())) {
                     getRegistrationData(
-                        binding.scanner.tilBarCode.editText!!.text.toString().trim()
+                        binding.scanner.tilBarCode.editText!!.text.toString().trim(),
+                        getOrgCode(checkedItem)
                     )
                     hideKeyboard(requireActivity())
                 }
@@ -272,8 +278,8 @@ class RegFragment : Fragment() {
         }
     }
 
-    private fun getRegistrationData(barcode: String) {
-        warrantyVM.checkWarranty1(barcode)
+    private fun getRegistrationData(barcode: String, orgCode: String) {
+        warrantyVM.checkWarranty1(barcode, orgCode)
         // clear barcode field
         binding.scanner.tilBarCode.editText!!.setText("")
         binding.tilSalesDate.editText!!.setText("")

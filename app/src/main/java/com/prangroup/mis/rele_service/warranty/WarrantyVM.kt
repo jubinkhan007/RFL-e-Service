@@ -25,8 +25,7 @@ class WarrantyVM : ViewModel() {
 
     private val activateWarrantyResponseSF: MutableStateFlow<ApiState<JsonObject>> =
         MutableStateFlow(ApiState.empty(null))
-    val mActivateWarrantyResponseSF: StateFlow<ApiState<JsonObject>> =
-        activateWarrantyResponseSF
+    val mActivateWarrantyResponseSF: StateFlow<ApiState<JsonObject>> = activateWarrantyResponseSF
 
     private val _toolbarTitle = MutableLiveData<String>()
     val toolbarTitle: LiveData<String> = _toolbarTitle
@@ -35,27 +34,27 @@ class WarrantyVM : ViewModel() {
         _toolbarTitle.value = text
     }
 
-    fun checkWarranty(barcode: String) = viewModelScope.launch {
+    fun checkWarranty(barcode: String, orgCode: String) = viewModelScope.launch {
         warrantyItemResponseSF.value = ApiState.loading(null)
-        WarrantyRepo.checkWarranty(barcode).catch { e ->
+        WarrantyRepo.checkWarranty(barcode, orgCode).catch { e ->
             warrantyItemResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             warrantyItemResponseSF.value = ApiState.success(it)
         }
     }
 
-    fun checkWarranty1(barcode: String) = viewModelScope.launch {
+    fun checkWarranty1(barcode: String, orgCode: String) = viewModelScope.launch {
         warrantyItemResponseSF1.value = ApiState.loading(null)
-        WarrantyRepo.checkWarranty(barcode).catch { e ->
+        WarrantyRepo.checkWarranty(barcode, orgCode).catch { e ->
             warrantyItemResponseSF1.value = ApiState.error(e.toString(), null)
         }.collect {
             warrantyItemResponseSF1.value = ApiState.success(it)
         }
     }
 
-    fun activateWarranty(hashMap: HashMap<String, String>) = viewModelScope.launch {
+    fun activateWarranty(hashMap: HashMap<String, String>, orgCode: String) = viewModelScope.launch {
         activateWarrantyResponseSF.value = ApiState.loading(null)
-        WarrantyRepo.activateWarranty(hashMap).catch { e ->
+        WarrantyRepo.activateWarranty(hashMap, orgCode).catch { e ->
             activateWarrantyResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             activateWarrantyResponseSF.value = ApiState.success(it)
