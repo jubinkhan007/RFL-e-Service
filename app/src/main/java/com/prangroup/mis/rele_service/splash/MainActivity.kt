@@ -44,7 +44,8 @@ class MainActivity : AppCompatActivity() {
                                                 )
                                             )
                                             finish()
-                                        } else {
+                                        }
+                                        else {
                                             val versions =
                                                 getVersions(it.data!!.appVersions[1].versions)
                                             if (versions.isNotEmpty()) {
