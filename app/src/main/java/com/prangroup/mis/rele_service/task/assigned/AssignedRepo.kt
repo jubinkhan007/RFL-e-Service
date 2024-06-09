@@ -13,11 +13,12 @@ object AssignedRepo {
         statusId: Int,
         isSolved: Boolean,
         orgCode: String,
+        zoneId: String
     ): kotlinx.coroutines.flow.Flow<AssignedResponse> = flow {
         if (!isSolved) emit(
             ServiceClient.api.assigned(
-                staffId, isSendFeedback, statusId, orgCode
+                staffId, isSendFeedback, statusId, orgCode, zoneId
             )
-        ) else emit(ServiceClient.api.assignedSolved(staffId, isSendFeedback, statusId, orgCode))
+        ) else emit(ServiceClient.api.assignedSolved(staffId, isSendFeedback, statusId, orgCode, zoneId))
     }.flowOn(Dispatchers.IO)
 }

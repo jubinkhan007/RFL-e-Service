@@ -58,6 +58,94 @@
             app:layout_constraintStart_toEndOf="@+id/tv_sales_date"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- for rmil -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_rmil_date_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16dp"
+        android:layout_marginTop="@dimen/_4dp"
+        android:layout_marginEnd="@dimen/_16dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cl_sales_date_container">
+        <!-- complain date -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_complain_date_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_rectangle"
+            android:padding="@dimen/box_padding"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tv_complain_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto"
+                android:text="@string/complain_date"
+                android:textColor="@color/sub_text_color"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="TextContrastCheck" />
+
+            <TextView
+                android:id="@+id/tv_value_complain_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8dp"
+                android:fontFamily="@font/roboto"
+                android:text="@string/select_date"
+                android:textAlignment="textEnd"
+                android:textColor="@color/black"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/tv_complain_date"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- attend date -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_attend_date_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4dp"
+            android:background="@drawable/bg_rectangle"
+            android:padding="@dimen/box_padding"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cl_complain_date_container">
+
+            <TextView
+                android:id="@+id/tv_attend_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto"
+                android:text="@string/attend_date"
+                android:textColor="@color/sub_text_color"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="TextContrastCheck" />
+
+            <TextView
+                android:id="@+id/tv_value_attend_date"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8dp"
+                android:fontFamily="@font/roboto"
+                android:text="@string/select_date"
+                android:textAlignment="textEnd"
+                android:textColor="@color/black"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/tv_attend_date"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
     <!-- warranty status -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_warranty_status_container"
@@ -68,7 +156,7 @@
         android:layout_marginEnd="@dimen/_16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_sales_date_container">
+        app:layout_constraintTop_toBottomOf="@id/cl_rmil_date_info">
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/til_warranty_status"
@@ -90,39 +178,34 @@
         </com.google.android.material.textfield.TextInputLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <!-- transaction -->
-    <TextView
-        android:id="@+id/tv_bill_info"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16dp"
-        android:layout_marginTop="@dimen/_16dp"
-        android:fontFamily="@font/roboto"
-        android:text="@string/transaction"
-        android:textColor="@color/sub_text_color"
-        android:textStyle="bold"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cl_warranty_status_container"
-        tools:ignore="TextContrastCheck" />
-    <!-- amount & id -->
+    <!-- transaction container -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/cl_transaction_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16dp"
-        android:layout_marginTop="@dimen/_8dp"
+        android:layout_marginTop="@dimen/_16dp"
         android:layout_marginEnd="@dimen/_16dp"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_bill_info">
+        app:layout_constraintTop_toBottomOf="@id/cl_warranty_status_container">
+        <TextView
+            android:id="@+id/tv_bill_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto"
+            android:text="@string/transaction"
+            app:layout_constraintTop_toTopOf="parent"
+            android:textColor="@color/sub_text_color"
+            android:textStyle="bold"
+            tools:ignore="TextContrastCheck" />
         <!-- amount -->
         <EditText
             android:id="@+id/edt_amount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_4dp"
+            android:layout_marginTop="@dimen/_8dp"
             android:autofillHints=""
             android:background="@drawable/bg_rectangle"
             android:fontFamily="@font/roboto"
@@ -130,7 +213,7 @@
             android:inputType="numberDecimal"
             android:padding="@dimen/box_padding"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_bill_info"
             tools:ignore="TextContrastCheck" />
         <!-- id -->
         <EditText
@@ -213,7 +296,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/roboto"
-                    android:hint="@string/sub"
                     android:inputType="none"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     tools:ignore="LabelFor,TextContrastCheck,SpeakableTextPresentCheck" />

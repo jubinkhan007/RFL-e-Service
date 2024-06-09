@@ -11,6 +11,7 @@ import org.junit.Test
 class ServiceV1 {
     private val api = ServiceClient.api
     private val api2 = ServiceClientMain.create(PLUMBER_BASE_URL).api
+    private val api3 = ServiceClientMain.create("https://www.jsonkeeper.com/b/").api
 
     @Test
     fun checkAppVersionTest() = runBlocking {
@@ -36,12 +37,17 @@ class ServiceV1 {
     @Test
     fun assignTest() = runBlocking {
         val response =
-            api.assigned("244680", false, 2, "8")
+            api.assigned("244680", false, 2, "8", "3")
         assertNotNull(response)
     }
 
     // TODO: WARRANTY API
-
+    @Test
+    fun checkWarrantyTest() = runBlocking {
+        val response =
+            api3.checkWarranty("244680", "8")
+        assertNotNull(response)
+    }
 
     // TODO: BILL INFO
     @Test

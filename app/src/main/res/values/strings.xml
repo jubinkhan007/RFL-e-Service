@@ -74,6 +74,9 @@
     <string name="problem">PROBLEM</string>
     <string name="actual">Actual</string>
     <string name="sub">Sub</string>
+    <string name="action_taken">Action taken</string>
+    <string name="service_charge">Service charge</string>
+    <string name="money_receive_no">Money receive no</string>
     <string name="solved">SOLVED</string>
     <string name="assist">ASSIST</string>
     <string name="by">by</string>
@@ -91,12 +94,15 @@
 
     <string name="product_name">Product name</string>
     <string name="complain_date">Complain date</string>
+    <string name="attend_date">Attend date</string>
     <string name="mobile_no">Mobile no</string>
     <string name="address">Address</string>
     <string name="assign">ASSIGN</string>
     <string name="zone">Zone</string>
 
     <string name="spare_part">SPARE PARTS</string>
+    <string name="main_part">MAIN PARTS</string>
+    <string name="sub_part">SUB PARTS</string>
     <string name="discount">Discount</string>
     <string name="percent">%</string>
     <string name="discount_reason">Reason</string>
@@ -106,6 +112,10 @@
     <string name="message">Message</string>
     <string name="no_data_found_for_this_barcode">No data found for this Barcode, Manual Entry is enabled. Please select the Brand Name and proceed further</string>
     <string name="select">--- Select ---</string>
+    <string name="select_engineer">Select Engineer</string>
+    <string name="select_zone">Select Zone</string>
+    <string name="or">-- or --</string>
+
     <!-- TODO: WARRANTY -->
     <string name="product_info">PRODUCT INFO</string>
     <string name="date">DATE</string>
@@ -188,6 +198,13 @@
     <string name="rel_tha">REL THA</string>
     <string name="rel_rac">REL RAC</string>
     <string name="rmil">RMIL</string>
+    <string name="staff_info">STAFF INFO</string>
+    <string name="type_staff_id">type staff id</string>
+    <string name="staff_id">Staff id</string>
+    <string name="base">Base</string>
+    <string name="company">Company</string>
+    <string name="product_model">Product model</string>
+    <string name="model_code">Model code</string>
 
     <!--
         THA=8, RAC=7, RMIL=0

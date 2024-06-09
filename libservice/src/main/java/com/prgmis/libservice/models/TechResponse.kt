@@ -2,12 +2,12 @@ package com.prgmis.libservice.models
 
 import com.google.gson.annotations.SerializedName
 
-data class TechResponse(
+/*data class TechResponse(
     @SerializedName("Result")
     val result: Result,
     @SerializedName("Table")
     val techs: List<Tech>
-)
+)*/
 
 data class Tech(
     @SerializedName("Active")
@@ -45,7 +45,7 @@ data class Tech(
     @SerializedName("TechnicianCode")
     val technicianCode: Any?,
     @SerializedName("TechnicianId")
-    val technicianId: Int,
+    val technicianId: String,
     @SerializedName("TechnicianId1")
     val technicianId1: Int,
     @SerializedName("TechnicianName")

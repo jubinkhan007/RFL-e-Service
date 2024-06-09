@@ -12,10 +12,8 @@ import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SEND_FEEDBACK
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SOLVED_UNSOLVED
-import com.prangroup.mis.rele_service.common.Constant.SOLVED
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_FROM_MENU_TO_PICKUP
 import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
-import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
 import com.prangroup.mis.rele_service.common.DialogBillInfo
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.TapFlag
@@ -27,6 +25,7 @@ import com.prangroup.mis.rele_service.login.LoginActivity
 import com.prangroup.mis.rele_service.pickup.view.PickupActivity
 import com.prangroup.mis.rele_service.pickup.view.PickupPendingActivity
 import com.prangroup.mis.rele_service.task.assigned.AssignedActivity
+import com.prangroup.mis.rele_service.task.assigned.OrgMenu
 import com.prangroup.mis.rele_service.warranty.WarrantyHolderActivity
 import com.prgmis.libservice.utils.Status
 import kotlinx.coroutines.launch
@@ -38,6 +37,7 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
 
     private val dashVM by lazy { ViewModelProvider(this)[DashVM::class.java] }
     private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
+    private val orgCode by lazy { getOrgCode(checkedItem).toInt() }
 
     //private val loadingDialog by lazy { LoadingDialog(this) }
     private var longPressFlag = ""
@@ -80,7 +80,11 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                 startActivity(
                     Intent(this, AssignedActivity::class.java).putExtra(
                         IT_IS_SEND_FEEDBACK, false
-                    ).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
+                        //).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
+                    ).putExtra(
+                        IT_IS_SOLVED_UNSOLVED,
+                        if (orgCode == OrgMenu.THA.orgCode || orgCode == OrgMenu.RAC.orgCode) OrgMenu.THA.unSolveCode else OrgMenu.RMIL.unSolveCode
+                    )
                 )
             }
 
@@ -88,7 +92,11 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                 startActivity(
                     Intent(this, AssignedActivity::class.java).putExtra(
                         IT_IS_SEND_FEEDBACK, true
-                    ).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
+                        //).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
+                    ).putExtra(
+                        IT_IS_SOLVED_UNSOLVED,
+                        if (orgCode == OrgMenu.THA.orgCode || orgCode == OrgMenu.RAC.orgCode) OrgMenu.THA.unSolveCode else OrgMenu.RMIL.unSolveCode
+                    )
                 )
             }
 
@@ -96,7 +104,11 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
                 startActivity(
                     Intent(this, AssignedActivity::class.java).putExtra(
                         IT_IS_SEND_FEEDBACK, true
-                    ).putExtra(IT_IS_SOLVED_UNSOLVED, SOLVED)
+                        //).putExtra(IT_IS_SOLVED_UNSOLVED, SOLVED)
+                    ).putExtra(
+                        IT_IS_SOLVED_UNSOLVED,
+                        if (orgCode == OrgMenu.THA.orgCode || orgCode == OrgMenu.RAC.orgCode) OrgMenu.THA.solveCode else OrgMenu.RMIL.solveCode
+                    )
                 )
             }
 
@@ -199,9 +211,16 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
     }
 
     private fun counter(type: String) {
-        if (userResponse.users != null) dashVM.counter(
-            userResponse.users!!.userId, type, getOrgCode(checkedItem)
-        )
+        // if its from RMIL, then userId will be the zoneId
+        if (orgCode == OrgMenu.THA.orgCode || orgCode == OrgMenu.RAC.orgCode) {
+            if (userResponse.users != null) dashVM.counter(
+                userResponse.users!!.userId, type, getOrgCode(checkedItem)
+            )
+        } else {
+            if (userResponse.users != null) dashVM.counter(
+                userResponse.users!!.zoneId.toString(), type, getOrgCode(checkedItem)
+            )
+        }
     }
 
     private fun showPopupMenu(view: View) {

@@ -51,6 +51,7 @@ interface ServiceV1 {
         @Query("IsSendFeedback") isSendFeedBack: Boolean,
         @Query("statusId") statusId: Int,
         @Query("groupId") orgCode: String,
+        @Query("zoneId") zoneId: String,
     ): AssignedResponse
 
     @GET("Feedback/GetSolveComplainListForTechnicianCurrentMonth")
@@ -59,6 +60,7 @@ interface ServiceV1 {
         @Query("IsSendFeedback") isSendFeedBack: Boolean,
         @Query("statusId") statusId: Int,
         @Query("groupId") orgCode: String,
+        @Query("zoneId") zoneId: String,
     ): AssignedResponse
 
     // TODO: PICKUP
@@ -106,6 +108,13 @@ interface ServiceV1 {
     @GET("Feedback/GetProductNameByItemId")
     suspend fun productNames(
         @Query("itemId") itemId: String,
+        @Query("groupId") orgCode: String,
+    ): ScanDataResponse
+
+    ///TODO:: RMIL
+    @GET("Feedback/GetClassNameByBrandIdRmil")
+    suspend fun rmilProductModels(
+        @Query("brandId") itemId: String,
         @Query("groupId") orgCode: String,
     ): ScanDataResponse
 

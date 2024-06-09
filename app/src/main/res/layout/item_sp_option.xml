@@ -4,6 +4,7 @@
     android:id="@+id/tv_sp_option"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:textSize="@dimen/_12sp"
     android:fontFamily="@font/rubik"
     android:padding="@dimen/_4dp"
     android:textAppearance="@style/TextAppearance.AppCompat.Small"

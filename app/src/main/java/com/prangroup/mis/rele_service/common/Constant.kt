@@ -29,5 +29,6 @@ object Constant {
     const val IT_CONTACT_NO = "intent_contact_no"
     const val IT_LOCATION = "intent_location"
     const val IT_ZONE_ID = "intent_zone_id"
+    const val IT_COMPLAIN_DATE = "intent_complain_date"
 
 }

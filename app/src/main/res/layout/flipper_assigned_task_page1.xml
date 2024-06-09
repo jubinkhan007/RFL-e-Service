@@ -8,6 +8,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/_8dp"
         android:orientation="vertical">
         <!-- customer details -->
         <TextView
@@ -15,7 +16,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_16dp"
-            android:layout_marginTop="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_8dp"
             android:fontFamily="@font/roboto"
             android:text="@string/customer_details"
             android:textColor="@color/sub_text_color"
@@ -182,6 +183,144 @@
                 app:layout_constraintStart_toEndOf="@+id/tv_location"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="634 Queen Street, EDINBURGH EH99, 4BZ" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- staff info for RMIL -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_staff_info_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_16dp"
+            android:layout_marginTop="@dimen/_8dp"
+            android:layout_marginEnd="@dimen/_16dp"
+            android:visibility="gone">
+            <!-- staff info -->
+            <TextView
+                android:id="@+id/tv_staff_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto"
+                android:text="@string/staff_info"
+                android:textColor="@color/sub_text_color"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="TextContrastCheck" />
+            <!-- staff id -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_staff_id_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:background="@drawable/bg_rectangle"
+                android:padding="@dimen/box_padding"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_staff_info">
+
+                <TextView
+                    android:id="@+id/tv_staff_id"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/staff_id"
+                    android:textColor="@color/sub_text_color"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="TextContrastCheck" />
+
+                <EditText
+                    android:id="@+id/tv_value_staff_id"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:background="@null"
+                    android:fontFamily="@font/roboto"
+                    android:hint="@string/type_staff_id"
+                    android:textAlignment="textEnd"
+                    android:textColor="@color/black"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/tv_staff_id"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <!-- zone -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_zone_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:background="@drawable/bg_rectangle"
+                android:padding="@dimen/box_padding"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cl_staff_id_container">
+
+                <TextView
+                    android:id="@+id/tv_zone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/zone"
+                    android:textColor="@color/sub_text_color"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="TextContrastCheck" />
+
+                <Spinner
+                    android:id="@+id/sp_value_zone"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:background="@color/zxing_transparent"
+                    android:fontFamily="@font/roboto"
+                    android:textAlignment="textEnd"
+                    android:textColor="@color/black"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/tv_zone"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Samsung" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <!-- base -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_base_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8dp"
+                android:background="@drawable/bg_rectangle"
+                android:padding="@dimen/box_padding"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cl_zone_container">
+
+                <TextView
+                    android:id="@+id/tv_base"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:text="@string/base"
+                    android:textColor="@color/sub_text_color"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:ignore="TextContrastCheck" />
+
+                <Spinner
+                    android:id="@+id/sp_value_base"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8dp"
+                    android:background="@color/zxing_transparent"
+                    android:fontFamily="@font/roboto"
+                    android:textAlignment="textEnd"
+                    android:textColor="@color/black"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/tv_base"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="Samsung" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
         <!-- item details -->
         <TextView

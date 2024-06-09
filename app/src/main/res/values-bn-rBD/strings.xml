@@ -75,6 +75,9 @@
     <string name="problem">সমস্যা</string>
     <string name="actual">আসল</string>
     <string name="sub">উপ</string>
+    <string name="action_taken">ব্যবস্থা নেওয়া হয়েছে</string>
+    <string name="service_charge">সেবা চার্জ</string>
+    <string name="money_receive_no">মানি রিসিভ সংখ্যা</string>
     <string name="solved">সমাধান করেছে</string>
     <string name="assist">সহায়তা করেছে</string>
     <string name="by">যিনি</string>
@@ -92,12 +95,15 @@
 
     <string name="product_name">পণ্যের নাম</string>
     <string name="complain_date">অভিযোগের তারিখ</string>
+    <string name="attend_date">হাজিরা তারিখ</string>
     <string name="mobile_no">মোবাইল নাম্বার</string>
     <string name="address">ঠিকানা</string>
     <string name="assign">এসাইন</string>
     <string name="zone">জোন</string>
 
     <string name="spare_part">খুচরা যন্ত্রাংশ</string>
+    <string name="main_part">প্রধান যন্ত্রাংশ</string>
+    <string name="sub_part">সাব যন্ত্রাংশ</string>
     <string name="discount">ছাড়</string>
     <string name="percent">%</string>
     <string name="discount_reason">কারণ</string>
@@ -107,6 +113,10 @@
     <string name="message">মেসেজ</string>
     <string name="no_data_found_for_this_barcode">এই বারকোডে সম্পর্কিত কোন ডাটা পাওয়া যায়নি, ম্যানুয়াল এন্ট্রি সক্ষম করা হয়েছে। দয়া করে ব্র্যান্ড নাম নির্বাচন করুন এবং আরও অগ্রসর হন</string>
     <string name="select">--- নির্বাচন করুন ---</string>
+    <string name="select_engineer">ইঞ্জিনিয়ার নির্বাচন করুন</string>
+    <string name="select_zone">জোন নির্বাচন করুন</string>
+    <string name="or">-- বা --</string>
+
     <!-- TODO: WARRANTY -->
     <string name="product_info">পণ্যর বিবরণ</string>
     <string name="date">তারিখ</string>
@@ -183,4 +193,12 @@
     <string name="rel_tha">REL THA</string>
     <string name="rel_rac">REL RAC</string>
     <string name="rmil">RMIL</string>
+
+    <string name="staff_info">STAFF INFO</string>
+    <string name="type_staff_id">type staff id</string>
+    <string name="staff_id">Staff id</string>
+    <string name="base">Base</string>
+    <string name="company">Company</string>
+    <string name="product_model">Product model</string>
+    <string name="model_code">Model code</string>
 </resources>

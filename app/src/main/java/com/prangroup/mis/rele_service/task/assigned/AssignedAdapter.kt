@@ -11,7 +11,9 @@ import com.prangroup.mis.rele_service.databinding.ItemTicketBinding
 import com.prgmis.libservice.models.Assigned
 
 class AssignedAdapter(
-    private var items: MutableList<Assigned>, private val assignedItemClick: AssignedItemClick
+    private var items: MutableList<Assigned>,
+    private val assignedItemClick: AssignedItemClick,
+    private val orgMenu: Int = OrgMenu.THA.orgCode
 ) : RecyclerView.Adapter<AssignedAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemTicketBinding) : RecyclerView.ViewHolder(binding.root)
@@ -28,38 +30,74 @@ class AssignedAdapter(
             binding.tvTicketId.text = item.ticketID
             binding.tvItemName.text = item.productName
             val dayCount = compareDate(date2 = item.entryDate)
-            // due day
-            if (dayCount > 0 && item.statusId == 2) {
-                binding.tvDueDays.visibility = View.VISIBLE
-                binding.tvDueDays.text = "$dayCount days"
+            if (orgMenu == OrgMenu.THA.orgCode || orgMenu == OrgMenu.RAC.orgCode) {
+                // due day
+                //if (dayCount > 0 && item.statusId == 2) {
+                if (dayCount > 0 && item.statusId == OrgMenu.THA.unSolveCode) {
+                    binding.tvDueDays.visibility = View.VISIBLE
+                    binding.tvDueDays.text = "$dayCount days"
+                } else {
+                    binding.tvDueDays.visibility = View.GONE
+                    binding.tvDueDays.text = ""
+                }
+                // complain date
+                try {
+                    binding.tvComplainDate.text = "Complain Date# ${item.entryDate.split("T")[0]}"
+                } catch (e: Exception) {
+                    binding.tvComplainDate.text = "Complain Date# ${item.entryDate}"
+                }
+                binding.tvCustomerName.text = "${item.customerName} [${item.customerContactNo}]"
+                // check for status
+                //if (item.sendFeedback && item.statusId == 2) { // submitted
+                if (item.sendFeedback && item.statusId == OrgMenu.THA.unSolveCode) { // submitted
+                    binding.divider.setBackgroundColor(Color.parseColor("#F1C40F"))
+                    //binding.clMain.setBackgroundColor(Color.parseColor("#FEF9E7"))
+                    binding.ibFeedback.visibility = View.VISIBLE
+                    //} else if (!item.sendFeedback && item.statusId == 2) { // new
+                } else if (!item.sendFeedback && item.statusId == OrgMenu.THA.unSolveCode) { // new
+                    binding.divider.setBackgroundColor(Color.parseColor("#E74C3C"))
+                    //binding.clMain.setBackgroundColor(Color.parseColor("#FDEDEC"))
+                    binding.ibFeedback.visibility = View.VISIBLE
+                } else { // solved
+                    binding.divider.setBackgroundColor(Color.parseColor("#2ECC71"))
+                    //binding.clMain.setBackgroundColor(Color.parseColor("#EAFAF1"))
+                    binding.ibFeedback.visibility = View.GONE
+                    binding.ibBillInfo.visibility = View.GONE
+                }
             } else {
-                binding.tvDueDays.visibility = View.GONE
-                binding.tvDueDays.text = ""
-            }
-            // complain date
-            try {
-                binding.tvComplainDate.text = "Complain Date# ${item.entryDate.split("T")[0]}"
-            } catch (e: Exception) {
-                binding.tvComplainDate.text = "Complain Date# ${item.entryDate}"
-            }
-            binding.tvCustomerName.text = "${item.customerName} [${item.customerContactNo}]"
-            // check for status
-            if (item.sendFeedback && item.statusId == 2) {
-                // submitted
-                binding.divider.setBackgroundColor(Color.parseColor("#F1C40F"))
-                //binding.clMain.setBackgroundColor(Color.parseColor("#FEF9E7"))
-                binding.ibFeedback.visibility = View.VISIBLE
-            } else if (!item.sendFeedback && item.statusId == 2) {
-                // new
-                binding.divider.setBackgroundColor(Color.parseColor("#E74C3C"))
-                //binding.clMain.setBackgroundColor(Color.parseColor("#FDEDEC"))
-                binding.ibFeedback.visibility = View.VISIBLE
-            } else {
-                // solved
-                binding.divider.setBackgroundColor(Color.parseColor("#2ECC71"))
-                //binding.clMain.setBackgroundColor(Color.parseColor("#EAFAF1"))
-                binding.ibFeedback.visibility = View.GONE
-                binding.ibBillInfo.visibility = View.GONE
+                // due day
+                //if (dayCount > 0 && item.statusId == 2) {
+                if (dayCount > 0 && item.statusId == OrgMenu.RMIL.unSolveCode) {
+                    binding.tvDueDays.visibility = View.VISIBLE
+                    binding.tvDueDays.text = "$dayCount days"
+                } else {
+                    binding.tvDueDays.visibility = View.GONE
+                    binding.tvDueDays.text = ""
+                }
+                // complain date
+                try {
+                    binding.tvComplainDate.text = "Complain Date# ${item.entryDate.split("T")[0]}"
+                } catch (e: Exception) {
+                    binding.tvComplainDate.text = "Complain Date# ${item.entryDate}"
+                }
+                binding.tvCustomerName.text = "${item.customerName} [${item.customerContactNo}]"
+                // check for status
+                //if (item.sendFeedback && item.statusId == 2) { // submitted
+                if (item.sendFeedback && item.statusId == OrgMenu.RMIL.unSolveCode) { // submitted
+                    binding.divider.setBackgroundColor(Color.parseColor("#F1C40F"))
+                    //binding.clMain.setBackgroundColor(Color.parseColor("#FEF9E7"))
+                    binding.ibFeedback.visibility = View.VISIBLE
+                    //} else if (!item.sendFeedback && item.statusId == 2) { // new
+                } else if (!item.sendFeedback && item.statusId == OrgMenu.RMIL.unSolveCode) { // new
+                    binding.divider.setBackgroundColor(Color.parseColor("#E74C3C"))
+                    //binding.clMain.setBackgroundColor(Color.parseColor("#FDEDEC"))
+                    binding.ibFeedback.visibility = View.VISIBLE
+                } else { // solved
+                    binding.divider.setBackgroundColor(Color.parseColor("#2ECC71"))
+                    //binding.clMain.setBackgroundColor(Color.parseColor("#EAFAF1"))
+                    binding.ibFeedback.visibility = View.GONE
+                    binding.ibBillInfo.visibility = View.GONE
+                }
             }
             // click event
             binding.tvTicketId.setOnClickListener { assignedItemClick.onTicketId(item.ticketID) }
@@ -89,3 +127,4 @@ interface AssignedItemClick {
     fun onCall(position: Int, assigned: Assigned)
     fun onBill(position: Int, assigned: Assigned)
 }
+

@@ -6,7 +6,11 @@ data class AssignedResponse(
     @SerializedName("Result")
     val result: Result,
     @SerializedName("Table")
-    val list: List<Assigned>
+    val list: List<Assigned>,
+    @SerializedName("Engineer")
+    val engineers: List<Engineer>,
+    @SerializedName("Zone")
+    val zones: List<Zone>,
 )
 
 data class Assigned(
@@ -62,4 +66,22 @@ data class Assigned(
     val usedSpareParts: String,
     @SerializedName("PurchaseDate")
     val purchaseDate: String
+)
+
+data class Engineer(
+    @SerializedName("EngineerName")
+    val engineerName: String,
+    @SerializedName("StaffId")
+    val staffId: String,
+    @SerializedName("ZoneId")
+    val zoneId: String,
+)
+
+data class Zone(
+    @SerializedName("ZoneId")
+    val zoneId: String,
+    @SerializedName("ZoneName")
+    val zoneName: String,
+    @SerializedName("ZoneCode")
+    val zoneCode: String?,
 )

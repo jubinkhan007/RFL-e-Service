@@ -30,4 +30,10 @@
         <item name="android:windowEnterAnimation">@anim/slide_left</item>
         <item name="android:windowExitAnimation">@anim/slide_right</item>
     </style>
+    <!-- text input layout -->
+    <style name="CustomTextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <item name="android:layout_height">200dp</item> <!-- Set your desired width -->
+        <!-- Add other customizations if needed -->
+    </style>
+
 </resources>

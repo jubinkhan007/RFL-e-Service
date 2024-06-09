@@ -419,6 +419,8 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             if (ticketId != null && customerName != null && customerMobileNo != null) setCustomerInfo(
                 ticketId!!, customerName!!, customerMobileNo!!, customerAddress
             )
+            // change act hint text
+            binding.page2.actSub.hint = getString(R.string.sub)
             // barcode not editable
             binding.page1.tilBarCode.editText!!.isFocusable = false
             binding.page1.tilBarCode.editText!!.isClickable = false

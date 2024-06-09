@@ -38,6 +38,11 @@ class TaskVM : ViewModel() {
         MutableStateFlow(ApiState.empty(null))
     val mProductNameResponseSF: StateFlow<ApiState<ScanDataResponse>> = productNameResponseSF
 
+    ///TODO:: RMIL
+    private val rmilProductModelResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mRmilProductModelResponseSF: StateFlow<ApiState<ScanDataResponse>> = rmilProductModelResponseSF
+
     private val productCodeResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
         MutableStateFlow(ApiState.empty(null))
     val mProductCodeResponseSF: StateFlow<ApiState<ScanDataResponse>> = productCodeResponseSF
@@ -91,6 +96,16 @@ class TaskVM : ViewModel() {
     val selectedIndexCTypes: LiveData<Int> = _selectedIndexCTypes
     private var _zoneId = MutableLiveData<Int>()
     //val zoneId: LiveData<Int> = _zoneId
+
+    // RMIL
+    private val _selectedIndexZone = MutableLiveData<Int>()
+    val selectedIndexZone: LiveData<Int> = _selectedIndexZone
+
+    private val _selectedIndexBase = MutableLiveData<Int>()
+    val selectedIndexBase: LiveData<Int> = _selectedIndexBase
+
+    /*private val _selectedIndexCompany = MutableLiveData<Int>()
+    val selectedIndexCompany: LiveData<Int> = _selectedIndexCompany*/
 
     init {
         resetData()
@@ -148,6 +163,18 @@ class TaskVM : ViewModel() {
         _zoneId.value = id
     }*/
 
+    ///TODO:: RMIL
+    fun setIndexZone(index: Int) {
+        _selectedIndexZone.value = index
+    }
+    fun setIndexBase(index: Int) {
+        _selectedIndexBase.value = index
+    }
+
+    /*fun setIndexCompany(index: Int) {
+        _selectedIndexCompany.value = index
+    }*/
+
     fun checkPageValidation(
         activity: Activity,
         //pageCount: Int,
@@ -198,6 +225,9 @@ class TaskVM : ViewModel() {
         _isDataExist.value = false
 
         _feedBackId.value = "0"
+
+        _selectedIndexBase.value = -1
+        _selectedIndexZone.value = -1
 
         _selectedIndexBrandName.value = -1
         _selectedIndexGroupName.value = -1
@@ -254,6 +284,18 @@ class TaskVM : ViewModel() {
             productNameResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             productNameResponseSF.value = ApiState.success(it)
+        }
+    }
+
+    ///TODO:: RMIL
+    fun rmilProductModels(
+        brandId: String, orgCode: String
+    ) = viewModelScope.launch {
+        rmilProductModelResponseSF.value = ApiState.loading(null)
+        TaskRepo.rmilProductModels(brandId, orgCode).catch { e ->
+            rmilProductModelResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            rmilProductModelResponseSF.value = ApiState.success(it)
         }
     }
 

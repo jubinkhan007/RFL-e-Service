@@ -41,6 +41,14 @@ object TaskRepo {
         emit(ServiceClient.api.productNames(itemId, orgCode))
     }.flowOn(Dispatchers.IO)
 
+    ///TODO:: RMIL
+    suspend fun rmilProductModels(
+        brandId: String,
+        orgCode: String
+    ): kotlinx.coroutines.flow.Flow<ScanDataResponse> = flow {
+        emit(ServiceClient.api.rmilProductModels(brandId, orgCode))
+    }.flowOn(Dispatchers.IO)
+
     suspend fun productCodes(
         productId: String,
         orgCode: String

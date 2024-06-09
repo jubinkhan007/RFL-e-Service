@@ -224,6 +224,11 @@ class Utils {
         }
 
         fun getOrgCode(checkedItem: Int): String {
+            // THA 8
+            // RAC 7
+            // 2 = unsolved 1 = solved
+            // RMIL 0
+            // 1 = unsolved 5 = solved
             return if (checkedItem == 0) "8" else if (checkedItem == 1) "7" else "0"
         }
 
