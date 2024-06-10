@@ -75,6 +75,7 @@ import com.prangroup.mis.rele_service.task.list.adapter.SpareOtherItemClick
 import com.prangroup.mis.rele_service.task.list.adapter.SubProblemAdapter
 import com.prgmis.libservice.models.Assistant
 import com.prgmis.libservice.models.AssistantResponse
+import com.prgmis.libservice.models.Base
 import com.prgmis.libservice.models.BrandName
 import com.prgmis.libservice.models.ClassName
 import com.prgmis.libservice.models.Company
@@ -97,6 +98,7 @@ import com.prgmis.libservice.models.USparePartResponse
 import com.prgmis.libservice.models.USubProblemResponse
 import com.prgmis.libservice.models.WarrantyStatus
 import com.prgmis.libservice.models.WarrantyStatusResponse1
+import com.prgmis.libservice.models.Zone
 import com.prgmis.libservice.utils.Status
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -143,6 +145,8 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
     private val cTypes = mutableListOf<ComplainType>()
 
     private val companies = mutableListOf<Company>()
+    private val zones = mutableListOf<Zone>()
+    private val bases = mutableListOf<Base>()
 
     private val assistants = mutableListOf<Assistant>()
     private val selectedAssistants = mutableListOf<Assistant>()
@@ -218,20 +222,13 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                         parent: AdapterView<*>?, view: View?, position: Int, id: Long
                     ) {
                         // get group name according to brand id
-                        if (position > 0) taskVM.setIndexBrandName(position - 1)
-                        // comment out for RMIL
-                        /*if (!taskVM.isDataExist.value!! && position > 0) {
-                            // reset, level 1
-                            resetBarcodeScannerData(1)
-                            //taskVM.setIndexBrandName(position - 1)
-                            taskVM.groupNames(
-                                brandNames[taskVM.selectedIndexBrandName.value!!].id,
-                                getOrgCode(checkedItem)
-                            )
-                        }*/
-
+                        if (position > 0) {
+                            taskVM.setIndexBrandName(position - 1)/*Log.i(
+                                "TAG",
+                                "onItemSelected: ${companies[taskVM.selectedIndexBrandName.value!!]}"
+                            )*/
+                        }
                     }
-
                 }
             page1.spValueGroupName.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
@@ -242,8 +239,12 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                         parent: AdapterView<*>?, view: View?, position: Int, id: Long
                     ) {
                         // get product name according to item id
-                        if (position > 0) taskVM.setIndexGroupName(position - 1)
-                        // comment out for RMIL
+                        if (position > 0) {
+                            taskVM.setIndexGroupName(position - 1)/*Log.i(
+                                "TAG",
+                                "onItemSelected: ${brandNames[taskVM.selectedIndexGroupName.value!!]}"
+                            )*/
+                        }
                         if (!taskVM.isDataExist.value!! && position > 0) {
                             // reset, level 2
                             resetBarcodeScannerData(2)
@@ -256,7 +257,6 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                     }
 
                 }
-
             page1.spValueFgName.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
                     override fun onNothingSelected(parent: AdapterView<*>?) {
@@ -266,17 +266,12 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                         parent: AdapterView<*>?, view: View?, position: Int, id: Long
                     ) {
                         // get product code according to item id
-                        if (position > 0) taskVM.setIndexFGName(position - 1)
-                        // comment out for RMIL
-                        /*if (!taskVM.isDataExist.value!! && position > 0) {
-                            // reset, level 3
-                            resetBarcodeScannerData(3)
-                            //taskVM.setIndexFGName(position - 1)
-                            taskVM.productCodes(
-                                productNames[taskVM.selectedIndexFGName.value!!].id,
-                                getOrgCode(checkedItem)
-                            )
-                        }*/
+                        if (position > 0) {
+                            taskVM.setIndexFGName(position - 1)/*Log.i(
+                                "TAG",
+                                "onItemSelected: ${techs[taskVM.selectedIndexFGName.value!!].technicianId} ${techs[taskVM.selectedIndexFGName.value!!].technicianName}"
+                            )*/
+                        }
                         if (!taskVM.isDataExist.value!! && position > 0) {
                             // reset, level 3
                             resetBarcodeScannerData(3)
@@ -288,7 +283,6 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                         }
                     }
                 }
-
             page1.spValueFgCode.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
                     override fun onNothingSelected(parent: AdapterView<*>?) {
@@ -298,7 +292,12 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                         parent: AdapterView<*>?, view: View?, position: Int, id: Long
                     ) {
                         // get product code according to item id
-                        if (position > 0) taskVM.setIndexFGCode(position - 1)
+                        if (position > 0) {
+                            taskVM.setIndexFGCode(position - 1)/*Log.i(
+                                "TAG",
+                                "onItemSelected: ${codes[taskVM.selectedIndexFGCode.value!!]}"
+                            )*/
+                        }
                     }
                 }
             // RMIL
@@ -309,7 +308,11 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                 override fun onItemSelected(
                     parent: AdapterView<*>?, view: View?, position: Int, id: Long
                 ) {
-                    if (position > 0) taskVM.setIndexZone(position - 1)
+                    if (position > 0) {
+                        taskVM.setIndexZone(position - 1)/*Log.i(
+                            "TAG", "onItemSelected: ${zones[taskVM.selectedIndexZone.value!!]}"
+                        )*/
+                    }
                 }
 
             }
@@ -320,44 +323,19 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                 override fun onItemSelected(
                     parent: AdapterView<*>?, view: View?, position: Int, id: Long
                 ) {
-                    if (position > 0) taskVM.setIndexBase(position - 1)
+                    if (position > 0) {
+                        taskVM.setIndexBase(position - 1)/*Log.i(
+                            "TAG", "onItemSelected: ${bases[taskVM.selectedIndexBase.value!!]}"
+                        )*/
+                    }
                 }
 
-            }/*page1.spValueFgCode.onItemSelectedListener =
-                object : AdapterView.OnItemSelectedListener {
-                    override fun onNothingSelected(parent: AdapterView<*>?) {
-                    }
+            }
 
-                    override fun onItemSelected(
-                        parent: AdapterView<*>?, view: View?, position: Int, id: Long
-                    ) {
-                        //taskVM.setIndexFGCode(position)
-                        */
-            /**
-             * FG name -> load problems
-             * FG code -> spare parts*//*
-                        if (position > 0) taskVM.setIndexFGCode(position - 1)
-                        // load problems, spare parts according to product id
-                        //if (!taskVM.isDataExist.value!! && position > 0) {
-                        if (!taskVM.isInUpdateState.value!! && position > 0) {
-                            //taskVM.setIndexFGCode(position - 1)
-                            taskVM.problems(
-                                this@TaskActivity,
-                                productNames[taskVM.selectedIndexFGName.value!!].id
-                            )
-                            taskVM.spareParts(
-                                this@TaskActivity, codes[taskVM.selectedIndexFGCode.value!!].id
-                            )
-                        }
-                    }
-
-                }*/
             // act click listener
             page2.actActual.setOnItemClickListener { _, _, position, _ ->
-                taskVM.setIndexProblem(position)
-                // comment out for RMIL
-                /*if (taskVM.selectedIndexProblem.value!! > -1) taskVM.subProblems(
-                    problems[taskVM.selectedIndexProblem.value!!].id, getOrgCode(checkedItem)
+                taskVM.setIndexProblem(position)/*Log.i(
+                    "TAG", "onItemSelected: ${problems[taskVM.selectedIndexProblem.value!!]}"
                 )*/
                 // remove previous sub problems
                 //resetRVSubProblem()
@@ -378,8 +356,9 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                 }
             }
             page2.actWStatus.setOnItemClickListener { _, _, position, _ ->
-                taskVM.setIndexWStatus(position)
-                Log.i("TAG", "onCreate: ${wStatus[position]}")
+                taskVM.setIndexWStatus(position)/*Log.i(
+                    "TAG", "onItemSelected: ${wStatus[position]}"
+                )*/
                 // if wStatus is not available,
                 // show the transaction container
                 // comment out for RMIL
@@ -389,7 +368,9 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             }
 
             page3.actStatus.setOnItemClickListener { _, _, position, _ ->
-                taskVM.setIndexStatus(position)
+                taskVM.setIndexStatus(position)/*Log.i(
+                    "TAG", "onItemSelected: ${taskStatus[position]}"
+                )*/
             }
             page3.actType.setOnItemClickListener { _, _, position, _ ->
                 taskVM.setIndexCTypes(position)
@@ -517,23 +498,25 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                 )
             }
 
-            R.id.fab_next -> {/*if (taskVM.checkPageValidation(
-                        this,
-                        binding.page2.tvValueSalesDate.text.toString(),
-                        binding.page2.edtAmount.text.toString()
+            R.id.fab_next -> {
+                if (taskVM.checkPageValidationRMIL(
+                        activity = this,
+                        staffId = binding.page1.tvValueStaffId.text.toString(),
+                        isActionTaken = checkedSubProblems.size > 0,
+                        salesDate = binding.page2.tvValueSalesDate.text.toString()
                     )
-                ) {*/
-                nextAnimation(binding.viewFlipper, this)
-                binding.viewFlipper.showNext()
-                // if warranty status is not 'warranty not available'
-                // then clear the field
-                shTranWarrantyCheck()
-                taskVM.setPageCount(taskVM.pageCount.value!! + 1)
-                setToolbar()
-                shNextPreviousFab()
-                // if page count is 4 then visible save button
-                shSaveButton()
-                //}
+                ) {
+                    nextAnimation(binding.viewFlipper, this)
+                    binding.viewFlipper.showNext()
+                    // if warranty status is not 'warranty not available'
+                    // then clear the field
+                    //shTranWarrantyCheck()
+                    taskVM.setPageCount(taskVM.pageCount.value!! + 1)
+                    setToolbar()
+                    shNextPreviousFab()
+                    // if page count is 4 then visible save button
+                    shSaveButton()
+                }
                 //Log.i("TAG", "onClick: ${binding.page2.edtAmount.text.toString()} ${taskVM.pageCount.value}")
             }
 
@@ -589,14 +572,20 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                                 setAssistant(it.data!!.assistantResponse, it.data!!.isUpdate)
                                 setOtherParts(it.data!!.uOtherPartResponse, it.data!!.isUpdate)
                                 // RMIL
+                                if (bases.isNotEmpty()) bases.clear()
+                                bases.addAll(it.data!!.baseResponse.bases)
                                 setupSpinner(
                                     it.data!!.baseResponse.bases.map { it1 -> it1.baseName },
                                     binding.page1.spValueBase
                                 )
+                                if (zones.isNotEmpty()) zones.clear()
+                                zones.addAll(it.data!!.zoneResponse.zones)
                                 setupSpinner(
                                     it.data!!.zoneResponse.zones.map { it1 -> it1.zoneName },
                                     binding.page1.spValueZone
                                 )
+                                if (companies.isNotEmpty()) companies.clear()
+                                companies.addAll(it.data!!.companyResponse.companies)
                                 setupSpinner(
                                     it.data!!.companyResponse.companies.map { it1 -> it1.companyName },
                                     binding.page1.spValueBrandName
@@ -1957,17 +1946,19 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             customerAddress,
 
             binding.page1.tilBarCode.editText!!.text.toString(),
-            brandNames[taskVM.selectedIndexBrandName.value!!].id,
-            groupNames[taskVM.selectedIndexGroupName.value!!].id,
-            productNames[taskVM.selectedIndexFGName.value!!].id,
-            codes[taskVM.selectedIndexFGCode.value!!].id,
+            //brandNames[taskVM.selectedIndexBrandName.value!!].id,
+            companies[taskVM.selectedIndexBrandName.value!!].companyId,
+            brandNames[taskVM.selectedIndexGroupName.value!!].id,
+            techs[taskVM.selectedIndexFGName.value!!].technicianId,
+            codes[taskVM.selectedIndexFGCode.value!!].fgCode,
 
             binding.page2.tvValueSalesDate.text.toString(),
             wStatus[taskVM.selectedIndexWStatus.value!!].id,
             problems[taskVM.selectedIndexProblem.value!!].id,
             checkedSubProblems,
             taskStatus[taskVM.selectedIndexStatus.value!!].id.toInt(),
-            cTypes[taskVM.selectedIndexCTypes.value!!].id.toInt(),
+            //cTypes[taskVM.selectedIndexCTypes.value!!].id.toInt(),
+            0,
             userResponse.users!!.userId,
             selectedAssistants.map { it.id },
             selectedSpareParts,
@@ -1977,8 +1968,13 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             binding.page4.edtDiscountReason.text.toString(),
             taskVM.feedBackId.value!!,
 
-            binding.page2.edtAmount.text.toString(),
-            binding.page2.edtId.text.toString(),
+            tranAmount = binding.page2.edtAmount.text.toString(),
+            tranId = binding.page2.edtId.text.toString(),
+            staffId = binding.page1.tvValueStaffId.text.toString(),
+            zoneId = zones[taskVM.selectedIndexZone.value!!].zoneId,
+            baseId = bases[taskVM.selectedIndexBase.value!!].baseId,
+            complainDate = binding.page2.tvValueComplainDate.text.toString(),
+            attendDate = binding.page2.tvValueAttendDate.text.toString(),
         )
     }
 

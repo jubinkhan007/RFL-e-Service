@@ -37,5 +37,11 @@ data class FeedbackData(
     @SerializedName("BillAmount")
     val tranAmount: String = "",
     @SerializedName("TransactionId")
-    val tranId: String = ""
+    val tranId: String = "",
+    // for RMIL
+    val staffId: String = "",
+    val zoneId: String = "",
+    val baseId: String = "",
+    val complainDate: String = "",
+    val attendDate: String = "",
 )

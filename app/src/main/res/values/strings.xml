@@ -144,9 +144,12 @@
     <string name="mobile_no_error">must be 11 digit</string>
     <string name="without_camera_permission_error">Without camera permission you can\'t scan QR code</string>
     <string name="barcode_scan_item_error">Please select Brand name, Group name, Product name and Product code</string>
+    <string name="barcode_scan_item_error_rmil">Please select Zone, Base, Company, Product name, Product model, Model code and type Staff id</string>
     <string name="sales_info_and_problem_error">Please select Sales date, Warranty status, Actual problem</string>
+    <string name="sales_info_and_problem_error_rmil">Please select Sales date, Warranty status, Actual problem, Action taken</string>
     <string name="transaction_error">Please enter the amount in the transaction section</string>
-    <string name="complain_status_type_error">please select Complaint status and Type</string>
+    <string name="complain_status_type_error">Please select Complaint status and Type</string>
+    <string name="complain_status_type_error_rmil">Please select Complaint status</string>
     <string name="image_capture_error">image capture failed</string>
     <string name="search_field_not_empty">Search field can\'t be empty</string>
 

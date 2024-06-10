@@ -41,7 +41,8 @@ class TaskVM : ViewModel() {
     ///TODO:: RMIL
     private val rmilProductModelResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
         MutableStateFlow(ApiState.empty(null))
-    val mRmilProductModelResponseSF: StateFlow<ApiState<ScanDataResponse>> = rmilProductModelResponseSF
+    val mRmilProductModelResponseSF: StateFlow<ApiState<ScanDataResponse>> =
+        rmilProductModelResponseSF
 
     private val productCodeResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
         MutableStateFlow(ApiState.empty(null))
@@ -167,6 +168,7 @@ class TaskVM : ViewModel() {
     fun setIndexZone(index: Int) {
         _selectedIndexZone.value = index
     }
+
     fun setIndexBase(index: Int) {
         _selectedIndexBase.value = index
     }
@@ -212,6 +214,37 @@ class TaskVM : ViewModel() {
             3 -> {
                 if (salesDate.isNullOrEmpty() || _selectedIndexStatus.value!! <= -1 || _selectedIndexCTypes.value!! <= -1) {
                     activity.getString(R.string.complain_status_type_error).toast(activity)
+                    return false
+                }
+            }
+        }
+        return true
+    }
+
+    fun checkPageValidationRMIL(
+        activity: Activity,
+        staffId: String? = null,
+        isActionTaken: Boolean = false,
+        salesDate: String? = null,
+    ): Boolean {
+        when (_pageCount.value) {
+            1 -> {
+                if (staffId.isNullOrEmpty() || _selectedIndexZone.value!! <= -1 || _selectedIndexBase.value!! <= -1 || _selectedIndexBrandName.value!! <= -1 || _selectedIndexGroupName.value!! <= -1 || _selectedIndexFGName.value!! <= -1 || _selectedIndexFGCode.value!! <= -1) {
+                    activity.getString(R.string.barcode_scan_item_error_rmil).toast(activity)
+                    return false
+                }
+            }
+
+            2 -> {
+                if (((salesDate.isNullOrEmpty() || salesDate == activity.getString(R.string.select_date))) || _selectedIndexWStatus.value!! <= -1 || _selectedIndexProblem.value!! <= -1 || !isActionTaken) {
+                    activity.getString(R.string.sales_info_and_problem_error_rmil).toast(activity)
+                    return false
+                }
+            }
+
+            3 -> {
+                if (_selectedIndexStatus.value!! <= -1) {
+                    activity.getString(R.string.complain_status_type_error_rmil).toast(activity)
                     return false
                 }
             }

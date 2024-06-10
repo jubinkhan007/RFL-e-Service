@@ -145,10 +145,13 @@
     <string name="mobile_no_error">১১ সংখ্যা হতে হবে</string>
     <string name="without_camera_permission_error">ক্যামেরার অ্যাক্সেস অনুমতি ছাড়া আপনি কিউ-আর কোড স্ক্যান করতে পারবেন না</string>
     <string name="barcode_scan_item_error">অনুগ্রহ করে ব্র্যান্ড নাম, গ্রুপের নাম, পণ্যর নাম এবং পণ্যর কোড নির্বাচন করুন</string>
+    <string name="barcode_scan_item_error_rmil">অনুগ্রহ করে জোন, বেস, কোম্পানি, পণ্যের নাম, পণ্যের মডেল, মডেল কোড নির্বাচন করুন এবং স্টাফ আইডি টাইপ করুন</string>
     <string name="sales_info_and_problem_error">অনুগ্রহ করে বিক্রয় তারিখ, ওয়ারেন্টি স্থিতি, প্রকৃত সমস্যা নির্বাচন করুন</string>
+    <string name="sales_info_and_problem_error_rmil">অনুগ্রহ করে বিক্রয়ের তারিখ, ওয়ারেন্টি স্থিতি, প্রকৃত সমস্যা, পদক্ষেপ নির্বাচন করুন</string>
     <string name="transaction_error">অনুগ্রহ করে লেনদেন শ্রেণিতে পরিমাণ লিখুন</string>
     <string name="complain_status_type_error">অনুগ্রহ করে অভিযোগের স্থিতি এবং প্রকার নির্বাচন করুন</string>
-    <string name="image_capture_error">image capture failed</string>
+    <string name="complain_status_type_error_rmil">অনুগ্রহ করে অভিযোগের স্থিতি নির্বাচন করুন</string>
+    <string name="image_capture_error">ছবি ক্যাপচার ব্যর্থ হয়েছে</string>
     <string name="search_field_not_empty">অনুসন্ধান ক্ষেত্র খালি হতে পারে না</string>
 
     <string name="unauthorized_access">অননুমোদিত অ্যাক্সেস, আপনার আইডি এবং পাসওয়ার্ড চেক করুন</string>
@@ -194,11 +197,11 @@
     <string name="rel_rac">REL RAC</string>
     <string name="rmil">RMIL</string>
 
-    <string name="staff_info">STAFF INFO</string>
-    <string name="type_staff_id">type staff id</string>
-    <string name="staff_id">Staff id</string>
-    <string name="base">Base</string>
-    <string name="company">Company</string>
-    <string name="product_model">Product model</string>
-    <string name="model_code">Model code</string>
+    <string name="staff_info">স্টাফ তথ্য</string>
+    <string name="type_staff_id">স্টাফ আইডি টাইপ করুন</string>
+    <string name="staff_id">স্টাফ আইডি</string>
+    <string name="base">বেস</string>
+    <string name="company">প্রতিষ্ঠান</string>
+    <string name="product_model">পণ্যের ধরণ</string>
+    <string name="model_code">মডেল কোড</string>
 </resources>
