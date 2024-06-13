@@ -24,9 +24,9 @@ object PickupRepo {
     }.flowOn(Dispatchers.IO)
 
     suspend fun sendPickup(
-        map: Map<String, String>, orgCode: String
+        map: Map<String, String>, orgCode: String, userId: String
     ): kotlinx.coroutines.flow.Flow<JsonObject> = flow {
-        emit(ServiceClient.api.pickupApply(map, orgCode))
+        emit(ServiceClient.api.pickupApply(map, orgCode, userId))
     }.flowOn(Dispatchers.IO)
 
 }

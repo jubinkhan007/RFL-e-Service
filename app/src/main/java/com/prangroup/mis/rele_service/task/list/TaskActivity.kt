@@ -480,7 +480,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
 
             R.id.tv_value_sales_date -> {
                 if (!taskVM.isDataExist.value!!) {
-                    datePickerDialog(this@TaskActivity, binding.page2.tvValueSalesDate)
+                    datePickerDialog(this@TaskActivity, binding.page2.tvValueSalesDate) {}
                 }
             }
         }

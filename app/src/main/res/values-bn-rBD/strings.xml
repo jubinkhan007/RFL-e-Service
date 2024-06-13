@@ -67,6 +67,7 @@
     <string name="group_name">গ্রুপ নাম</string>
     <string name="fg_name">পণ্যের নাম</string>
     <string name="fg_code">পণ্যের কোড</string>
+    <string name="model_qty">মডেল সংখ্যা</string>
 
     <string name="sales_info">সেলস ইনফো</string>
     <string name="sales_date">সেলস তারিখ</string>
@@ -116,6 +117,8 @@
     <string name="select_engineer">ইঞ্জিনিয়ার নির্বাচন করুন</string>
     <string name="select_zone">জোন নির্বাচন করুন</string>
     <string name="or">-- বা --</string>
+    <string name="duration_between_sales_complaint">"বিক্রয় এবং অভিযোগের মধ্যে সময়কাল: %s মাস"</string>
+    <string name="must_come_before_complaint_date">বিক্রয়ের তারিখ অবশ্যই অভিযোগের তারিখের আগে হতে হবে</string>
 
     <!-- TODO: WARRANTY -->
     <string name="product_info">পণ্যর বিবরণ</string>
@@ -145,7 +148,7 @@
     <string name="mobile_no_error">১১ সংখ্যা হতে হবে</string>
     <string name="without_camera_permission_error">ক্যামেরার অ্যাক্সেস অনুমতি ছাড়া আপনি কিউ-আর কোড স্ক্যান করতে পারবেন না</string>
     <string name="barcode_scan_item_error">অনুগ্রহ করে ব্র্যান্ড নাম, গ্রুপের নাম, পণ্যর নাম এবং পণ্যর কোড নির্বাচন করুন</string>
-    <string name="barcode_scan_item_error_rmil">অনুগ্রহ করে জোন, বেস, কোম্পানি, পণ্যের নাম, পণ্যের মডেল, মডেল কোড নির্বাচন করুন এবং স্টাফ আইডি টাইপ করুন</string>
+    <string name="barcode_scan_item_error_rmil">অনুগ্রহ করে জোন, বেস, কোম্পানি, পণ্যের নাম, পণ্যের মডেল, মডেল কোড, মডেল সংখ্যা নির্বাচন করুন এবং স্টাফ আইডি টাইপ করুন</string>
     <string name="sales_info_and_problem_error">অনুগ্রহ করে বিক্রয় তারিখ, ওয়ারেন্টি স্থিতি, প্রকৃত সমস্যা নির্বাচন করুন</string>
     <string name="sales_info_and_problem_error_rmil">অনুগ্রহ করে বিক্রয়ের তারিখ, ওয়ারেন্টি স্থিতি, প্রকৃত সমস্যা, পদক্ষেপ নির্বাচন করুন</string>
     <string name="transaction_error">অনুগ্রহ করে লেনদেন শ্রেণিতে পরিমাণ লিখুন</string>

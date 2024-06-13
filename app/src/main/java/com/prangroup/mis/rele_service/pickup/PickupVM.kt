@@ -38,10 +38,10 @@ class PickupVM : ViewModel() {
     }
 
     fun pickupApply(
-        map: Map<String, String>, orgCode: String
+        map: Map<String, String>, orgCode: String, userId: String
     ) = viewModelScope.launch {
         pickupApplyResponseSF.value = ApiState.loading(null)
-        PickupRepo.sendPickup(map, orgCode).catch { e ->
+        PickupRepo.sendPickup(map, orgCode, userId).catch { e ->
             pickupApplyResponseSF.value = ApiState.error(e.toString(), null)
         }.collect {
             pickupApplyResponseSF.value = ApiState.success(it)

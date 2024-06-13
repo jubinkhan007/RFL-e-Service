@@ -73,7 +73,8 @@ interface ServiceV1 {
     @PUT("Feedback/PickApply") // need to add  @Query("groupId") orgCode: String,
     suspend fun pickupApply(
         @Body map: Map<String, String>,
-        @Query("groupId") orgCode: String
+        @Query("groupId") orgCode: String,
+        @Query("userId") userId: String,
     ): JsonObject
 
     @GET("Feedback/GetPickupListAndCount")

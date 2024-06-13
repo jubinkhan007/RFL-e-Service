@@ -38,6 +38,7 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
     private val binding by lazy { ActivityPickupBinding.inflate(layoutInflater) }
     private val loadingDialog by lazy { LoadingDialog(this) }
     private val sp by lazy { SP(this) }
+    private val userResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
 
     private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
 
@@ -271,7 +272,11 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
 
     override fun onPickup(position: Int, pickup: Pickup2) {
         val pickupEntryDialog = PickupEntryDialog(
-            this@PickupActivity, this@PickupActivity, depotResponse, pickup.feedbackId
+            this@PickupActivity,
+            this@PickupActivity,
+            depotResponse,
+            if (getOrgCode(checkedItem) == "0") pickup.ticketId else pickup.feedbackId,
+            userResponse.users!!.userId
         )
         pickupEntryDialog.showDialog()
         //Log.i("TAG", "onPickup: ${pickup.feedbackId} ${pickup.ticketId}")
@@ -286,12 +291,12 @@ class PickupActivity : AppCompatActivity(), View.OnClickListener, PickupItemClic
     /**
      * FROM PICKUP ENTRY DIALOG*/
     override fun clickOnSaveButton(
-        feedbackId: String, note: String, depotId: String
+        feedbackId: String, note: String, depotId: String, userId: String
     ) {
         pickupVM.pickupApply(
             mapOf(
                 "FeedbackId" to feedbackId, "DepotId" to depotId, "PsNote" to note
-            ), getOrgCode(checkedItem)
+            ), getOrgCode(checkedItem), userId
         )
     }
 

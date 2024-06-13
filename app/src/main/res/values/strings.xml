@@ -66,6 +66,7 @@
     <string name="group_name">Group name</string>
     <string name="fg_name">Product name</string>
     <string name="fg_code">Product code</string>
+    <string name="model_qty">Model qty</string>
 
     <string name="sales_info">SALES INFO</string>
     <string name="sales_date">Sales date</string>
@@ -115,6 +116,8 @@
     <string name="select_engineer">Select Engineer</string>
     <string name="select_zone">Select Zone</string>
     <string name="or">-- or --</string>
+    <string name="duration_between_sales_complaint">duration between sales and complaint date: %s months</string>
+    <string name="must_come_before_complaint_date">sales date must come before complaint date</string>
 
     <!-- TODO: WARRANTY -->
     <string name="product_info">PRODUCT INFO</string>
@@ -144,7 +147,7 @@
     <string name="mobile_no_error">must be 11 digit</string>
     <string name="without_camera_permission_error">Without camera permission you can\'t scan QR code</string>
     <string name="barcode_scan_item_error">Please select Brand name, Group name, Product name and Product code</string>
-    <string name="barcode_scan_item_error_rmil">Please select Zone, Base, Company, Product name, Product model, Model code and type Staff id</string>
+    <string name="barcode_scan_item_error_rmil">Please select Zone, Base, Company, Product name, Product model, Model code, Model qty and type Staff id</string>
     <string name="sales_info_and_problem_error">Please select Sales date, Warranty status, Actual problem</string>
     <string name="sales_info_and_problem_error_rmil">Please select Sales date, Warranty status, Actual problem, Action taken</string>
     <string name="transaction_error">Please enter the amount in the transaction section</string>

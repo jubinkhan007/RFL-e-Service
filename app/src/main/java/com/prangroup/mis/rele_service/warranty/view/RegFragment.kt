@@ -97,7 +97,7 @@ class RegFragment : Fragment() {
                         activity = requireActivity(),
                         edtText = binding.tilSalesDate.editText,
                         pastDate = it1
-                    )
+                    ){}
                 }
         }
         binding.tilSalesDate.setErrorIconOnClickListener {
@@ -107,7 +107,7 @@ class RegFragment : Fragment() {
                         activity = requireActivity(),
                         edtText = binding.tilSalesDate.editText,
                         pastDate = it1
-                    )
+                    ) {}
                 }
         }
         binding.tilSalesDate.editText!!.setOnClickListener {
@@ -117,7 +117,7 @@ class RegFragment : Fragment() {
                         activity = requireActivity(),
                         edtText = binding.tilSalesDate.editText,
                         pastDate = it1
-                    )
+                    ) {}
                 }
         }
         binding.btnSave.setOnClickListener {

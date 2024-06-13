@@ -9,6 +9,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.text.TextUtils
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
@@ -147,7 +148,8 @@ class Utils {
             activity: Activity,
             tv: TextView? = null,
             edtText: EditText? = null,
-            pastDate: Long = 0
+            pastDate: Long = 0,
+            okClickEvent: (() -> Unit)
         ) {
             val calendar = Calendar.getInstance()
             val mYear = calendar[Calendar.YEAR]
@@ -164,12 +166,13 @@ class Utils {
                 // set value
                 tv?.text = sdf.format(calendar.time)
                 edtText?.setText(sdf.format(calendar.time))
+                // set ok click event
+                okClickEvent()
 
             }, mYear, mMonth, mDay)
             datePickerDialog.datePicker.maxDate = System.currentTimeMillis()
             // if past date given
-            if (pastDate > 0)
-                datePickerDialog.datePicker.minDate = pastDate
+            if (pastDate > 0) datePickerDialog.datePicker.minDate = pastDate
             datePickerDialog.show()
         }
 
@@ -185,8 +188,7 @@ class Utils {
         ): Long {
             try {
                 val output = SimpleDateFormat(
-                    "MM/dd/yyyy",
-                    Locale.getDefault()
+                    "MM/dd/yyyy", Locale.getDefault()
                 ).format(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(date2))
                 // creating a date format
                 val sdf = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault())
@@ -203,6 +205,32 @@ class Utils {
             } catch (e: Exception) {
                 return 0
             }
+        }
+
+        fun calculateWarrantyMonth(
+            salesDate: String,
+            complainDate: String,
+        ): Pair<Boolean, Int> {
+            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            val startDate = sdf.parse(salesDate)
+            val endDate = sdf.parse(complainDate)
+
+            val startCal = Calendar.getInstance()
+            val endCal = Calendar.getInstance()
+            startCal.time = startDate
+            endCal.time = endDate
+            var monthBetween = 0
+            var yearDiff = endCal.get(Calendar.YEAR) - startCal.get(Calendar.YEAR)
+            var monthDiff = endCal.get(Calendar.MONTH) - startCal.get(Calendar.MONTH)
+            //Log.i("TAG", "onClick: $yearDiff $monthDiff")
+            if (startDate.time < endDate.time) {
+                monthBetween = yearDiff * 12 + monthDiff
+                if (startCal.get(Calendar.DAY_OF_MONTH) > endCal.get(Calendar.DAY_OF_MONTH)) {
+                    monthBetween--
+                }
+                return Pair(true, monthBetween)
+            }
+            return Pair(false, monthBetween)
         }
 
         fun customerCall(activity: Activity, phoneNumber: String) {

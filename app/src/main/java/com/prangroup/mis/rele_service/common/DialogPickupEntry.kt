@@ -14,7 +14,8 @@ class PickupEntryDialog(
     private var activity: Activity,
     entryDialogListener: EntryDialogListener,
     private val depots: List<DepotName>,
-    private val feedbackId: String = ""
+    private val feedbackId: String = "",
+    private val userId: String
 ) {
 
     private val binding by lazy { DlPickupEntryBinding.inflate(LayoutInflater.from(activity)) }
@@ -42,7 +43,8 @@ class PickupEntryDialog(
                 entryDialogListener.clickOnSaveButton(
                     feedbackId,
                     binding.edtNote.text.toString(),
-                    depots[selectedIndex].id.toString()
+                    depots[selectedIndex].id.toString(),
+                    userId
                 )
                 alertDialog.dismiss()
             } else {
@@ -67,5 +69,5 @@ class PickupEntryDialog(
 }
 
 interface EntryDialogListener {
-    fun clickOnSaveButton(feedbackId: String, note: String, depotId: String)
+    fun clickOnSaveButton(feedbackId: String, note: String, depotId: String, userId: String)
 }

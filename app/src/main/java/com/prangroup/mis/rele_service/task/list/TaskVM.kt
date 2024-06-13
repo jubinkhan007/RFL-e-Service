@@ -224,12 +224,13 @@ class TaskVM : ViewModel() {
     fun checkPageValidationRMIL(
         activity: Activity,
         staffId: String? = null,
+        modelQty: String? = null,
         isActionTaken: Boolean = false,
         salesDate: String? = null,
     ): Boolean {
         when (_pageCount.value) {
             1 -> {
-                if (staffId.isNullOrEmpty() || _selectedIndexZone.value!! <= -1 || _selectedIndexBase.value!! <= -1 || _selectedIndexBrandName.value!! <= -1 || _selectedIndexGroupName.value!! <= -1 || _selectedIndexFGName.value!! <= -1 || _selectedIndexFGCode.value!! <= -1) {
+                if (staffId.isNullOrEmpty()|| modelQty.isNullOrEmpty()  || _selectedIndexZone.value!! <= -1 || _selectedIndexBase.value!! <= -1 || _selectedIndexBrandName.value!! <= -1 || _selectedIndexGroupName.value!! <= -1 || _selectedIndexFGName.value!! <= -1 || _selectedIndexFGCode.value!! <= -1) {
                     activity.getString(R.string.barcode_scan_item_error_rmil).toast(activity)
                     return false
                 }

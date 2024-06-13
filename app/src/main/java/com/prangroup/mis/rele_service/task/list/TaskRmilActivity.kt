@@ -58,6 +58,7 @@ import com.prangroup.mis.rele_service.common.FgCodeDialogItemListener
 import com.prangroup.mis.rele_service.common.LoadingDialog
 import com.prangroup.mis.rele_service.common.SP
 import com.prangroup.mis.rele_service.common.SearchDialog
+import com.prangroup.mis.rele_service.common.Utils.Companion.calculateWarrantyMonth
 import com.prangroup.mis.rele_service.common.Utils.Companion.customSnackBar
 import com.prangroup.mis.rele_service.common.Utils.Companion.datePickerDialog
 import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
@@ -444,6 +445,8 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             binding.page1.tvGroupName.text = getString(R.string.product_name)
             binding.page1.tvFgName.text = getString(R.string.product_model)
             binding.page1.tvFgCode.text = getString(R.string.model_code)
+            binding.page1.clModelQtyContainer.visibility = View.VISIBLE
+            binding.page1.edtModelQty.setText("1")
             binding.page2.tvBillInfo.visibility = View.VISIBLE
             binding.page2.clRmilDateInfo.visibility = View.VISIBLE
             binding.page2.clTransactionContainer.visibility = View.VISIBLE
@@ -501,6 +504,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             R.id.fab_next -> {
                 if (taskVM.checkPageValidationRMIL(
                         activity = this,
+                        modelQty = binding.page1.edtModelQty.text.toString(),
                         staffId = binding.page1.tvValueStaffId.text.toString(),
                         isActionTaken = checkedSubProblems.size > 0,
                         salesDate = binding.page2.tvValueSalesDate.text.toString()
@@ -536,7 +540,17 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
 
             R.id.tv_value_sales_date -> {
                 if (!taskVM.isDataExist.value!!) {
-                    datePickerDialog(this@TaskRmilActivity, binding.page2.tvValueSalesDate)
+                    datePickerDialog(this@TaskRmilActivity, binding.page2.tvValueSalesDate) {
+                        val pair = calculateWarrantyMonth(binding.page2.tvValueSalesDate.text.toString(),
+                            binding.page2.tvValueComplainDate.text.toString())
+                        if (pair.first) {
+                            binding.page2.tilWarrantyStatus.helperText = getString(R.string.duration_between_sales_complaint, pair.second.toString())
+                        } else {
+                            binding.page2.tvValueSalesDate.text = ""
+                            binding.page2.tilWarrantyStatus.helperText = getString(R.string.must_come_before_complaint_date)
+                        }
+                        //Log.i("TAG", "onClick: called date ${pair.first} ${pair.second}")
+                    }
                 }
             }
         }
@@ -953,7 +967,8 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                                     binding.page1.tvValueFgCode.visibility = View.INVISIBLE
                                     setupSpinner(
                                         it.data!!.modelCode.map { it.fgCode },
-                                        binding.page1.spValueFgCode
+                                        binding.page1.spValueFgCode,
+                                        isNeedAutoSelection = true
                                     )
                                     //setupFgCodeView(it.data!!.modelCode)
                                 }
@@ -1638,7 +1653,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
 
     /**
      * SETUP SPINNER DATA*/
-    private fun setupSpinner(lists: List<String>, spinner: Spinner) {
+    private fun setupSpinner(lists: List<String>, spinner: Spinner, isNeedAutoSelection: Boolean = false) {
         val tempList = mutableListOf<String>()
         if (lists.isNotEmpty()) {
             tempList.addAll(lists)
@@ -1650,7 +1665,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
         dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = dataAdapter
         // select 1st value, if barcode found
-        if (taskVM.isDataExist.value!! && tempList.size > 0) spinner.setSelection(1)
+        if ((taskVM.isDataExist.value!! && tempList.size > 0) || isNeedAutoSelection) spinner.setSelection(1)
     }
 
     @SuppressLint("SetTextI18n")
