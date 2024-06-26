@@ -47,6 +47,7 @@ import com.prangroup.mis.rele_service.common.Constant.IT_CONTACT_NO
 import com.prangroup.mis.rele_service.common.Constant.IT_LOCATION
 import com.prangroup.mis.rele_service.common.Constant.IT_NAME
 import com.prangroup.mis.rele_service.common.Constant.IT_TICKET_ID
+import com.prangroup.mis.rele_service.common.Constant.IT_ZONE_ID
 import com.prangroup.mis.rele_service.common.Constant.SP_IS_RL_ASSIGNED_ACT
 import com.prangroup.mis.rele_service.common.DialogCommon
 import com.prangroup.mis.rele_service.common.DialogCommon2
@@ -123,6 +124,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
     private var customerMobileNo: String? = null
     private var customerAddress: String = ""
     private var complainDate: String = ""
+    private var assignZoneId: String = ""
     private var attendDate: String = SimpleDateFormat("yyyy-MM-dd").format(Date())
 
     private val assistantAdapter by lazy { AssistantAdapter(selectedAssistants, this) }
@@ -310,9 +312,10 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                     parent: AdapterView<*>?, view: View?, position: Int, id: Long
                 ) {
                     if (position > 0) {
-                        taskVM.setIndexZone(position - 1)/*Log.i(
-                            "TAG", "onItemSelected: ${zones[taskVM.selectedIndexZone.value!!]}"
-                        )*/
+                        taskVM.setIndexZone(position - 1)
+                        taskVM.bases(zones[position - 1].zoneId, getOrgCode(checkedItem))
+                        //Log.i("TAG", "onItemSelected: ${zones[taskVM.selectedIndexZone.value!!]}")
+                        //Log.i("TAG", "onItemSelected: ${zones[position - 1].zoneId}  ${zones[position - 1].zoneName}")
                     }
                 }
 
@@ -439,6 +442,8 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             customerMobileNo = bundle.getString(IT_CONTACT_NO).toString()
             customerAddress = bundle.getString(IT_LOCATION).toString()
             complainDate = bundle.getString(IT_COMPLAIN_DATE).toString()
+            assignZoneId = bundle.getInt(IT_ZONE_ID).toString()
+
             // init setup for RMIL
             binding.page1.clStaffInfoContainer.visibility = View.VISIBLE
             binding.page1.tvBrandName.text = getString(R.string.company)
@@ -541,13 +546,19 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             R.id.tv_value_sales_date -> {
                 if (!taskVM.isDataExist.value!!) {
                     datePickerDialog(this@TaskRmilActivity, binding.page2.tvValueSalesDate) {
-                        val pair = calculateWarrantyMonth(binding.page2.tvValueSalesDate.text.toString(),
-                            binding.page2.tvValueComplainDate.text.toString())
+                        val pair = calculateWarrantyMonth(
+                            binding.page2.tvValueSalesDate.text.toString(),
+                            binding.page2.tvValueComplainDate.text.toString()
+                        )
                         if (pair.first) {
-                            binding.page2.tilWarrantyStatus.helperText = getString(R.string.duration_between_sales_complaint, pair.second.toString())
+                            binding.page2.tilWarrantyStatus.helperText = getString(
+                                R.string.duration_between_sales_complaint,
+                                pair.second.toString()
+                            )
                         } else {
                             binding.page2.tvValueSalesDate.text = ""
-                            binding.page2.tilWarrantyStatus.helperText = getString(R.string.must_come_before_complaint_date)
+                            binding.page2.tilWarrantyStatus.helperText =
+                                getString(R.string.must_come_before_complaint_date)
                         }
                         //Log.i("TAG", "onClick: called date ${pair.first} ${pair.second}")
                     }
@@ -570,7 +581,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             taskVM.mInitDataResponseSF.collect {
                 when (it.status) {
                     Status.SUCCESS -> {
-                        loadingDialog.dismiss()
+                        //loadingDialog.dismiss()
                         try {
                             if (it.data != null) {
                                 taskVM.isInUpdateState(it.data!!.isUpdate)
@@ -592,11 +603,14 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                                     it.data!!.baseResponse.bases.map { it1 -> it1.baseName },
                                     binding.page1.spValueBase
                                 )
+                                // zone list
                                 if (zones.isNotEmpty()) zones.clear()
                                 zones.addAll(it.data!!.zoneResponse.zones)
                                 setupSpinner(
                                     it.data!!.zoneResponse.zones.map { it1 -> it1.zoneName },
-                                    binding.page1.spValueZone
+                                    binding.page1.spValueZone,
+                                    isNeedAutoSelection = true,
+                                    autoSelectionIndex = zones.indexOfFirst { zone -> zone.zoneId == assignZoneId } + 1
                                 )
                                 if (companies.isNotEmpty()) companies.clear()
                                 companies.addAll(it.data!!.companyResponse.companies)
@@ -604,6 +618,8 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                                     it.data!!.companyResponse.companies.map { it1 -> it1.companyName },
                                     binding.page1.spValueBrandName
                                 )
+                                // set star into toolbar
+                                setupStar(it.data!!.discountReason)
                                 // if is update state not enabled, then no need to
                                 // execute below code
                                 if (it.data!!.isUpdate) {
@@ -631,15 +647,18 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                                     // showcase: let user know the entry part
                                     if (sp.getIntData(SP_SERIAL_NO_SHOWCASE_COUNT) < 3) showShowcaseForSerialId()
                                 }*/
+                            } else {
+                                loadingDialog.dismiss()
                             }
                         } catch (e: Exception) {
+                            loadingDialog.dismiss()
                             customSnackBar(
                                 this@TaskRmilActivity,
                                 getString(R.string.network_error),
                                 R.color.error_color,
                                 0
                             )
-                            Log.i("TAG", "observeData:1 ${e.message}")
+                            //Log.i("TAG", "observeData: ${e.message}")
                         }
                     }
 
@@ -891,6 +910,58 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             }
         }
         ///TODO::RMIL
+        // base by zone id
+        lifecycleScope.launch {
+            taskVM.mBaseResponseSF.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        loadingDialog.dismiss()
+                        try {
+                            if (it.data != null) {
+                                if (bases.isNotEmpty()) bases.clear()
+                                bases.addAll(it.data!!.bases)
+                                setupSpinner(
+                                    it.data!!.bases.map { it1 -> it1.baseName },
+                                    binding.page1.spValueBase
+                                )
+                            } else {
+                                customSnackBar(
+                                    this@TaskRmilActivity,
+                                    getString(R.string.no_data_available),
+                                    R.color.error_color,
+                                    0
+                                )
+                            }
+                        } catch (e: Exception) {
+                            customSnackBar(
+                                this@TaskRmilActivity,
+                                getString(R.string.network_error),
+                                R.color.error_color,
+                                0
+                            )
+                        }
+                    }
+
+                    Status.LOADING -> {
+                        loadingDialog.show()
+                    }
+
+                    Status.ERROR -> {
+                        loadingDialog.dismiss()
+                        customSnackBar(
+                            this@TaskRmilActivity,
+                            getString(R.string.network_error),
+                            R.color.error_color,
+                            0
+                        )
+                    }
+
+                    Status.EMPTY -> {
+
+                    }
+                }
+            }
+        }
         lifecycleScope.launch {
             taskVM.mRmilProductModelResponseSF.collect {
                 when (it.status) {
@@ -1628,6 +1699,36 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
         }
     }
 
+    /**
+     * SETUP STAR*/
+    private fun setupStar(count: String) {
+        binding.toolbar.llStarContainer.visibility = View.VISIBLE
+        val drawable = ContextCompat.getDrawable(this, R.drawable.ic_star)
+        when (count) {
+            "1" -> {
+                binding.toolbar.star1.setImageDrawable(drawable)
+            }
+
+            "2" -> {
+                binding.toolbar.star1.setImageDrawable(drawable)
+                binding.toolbar.star2.setImageDrawable(drawable)
+            }
+
+            "3" -> {
+                binding.toolbar.star1.setImageDrawable(drawable)
+                binding.toolbar.star2.setImageDrawable(drawable)
+                binding.toolbar.star3.setImageDrawable(drawable)
+            }
+
+            "4" -> {
+                binding.toolbar.star1.setImageDrawable(drawable)
+                binding.toolbar.star2.setImageDrawable(drawable)
+                binding.toolbar.star3.setImageDrawable(drawable)
+                binding.toolbar.star4.setImageDrawable(drawable)
+            }
+        }
+    }
+
     private fun setMainAssistantName() {
         val color = ContextCompat.getColor(this, R.color.text_color)
         if (userResponse.users != null) {
@@ -1653,7 +1754,12 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
 
     /**
      * SETUP SPINNER DATA*/
-    private fun setupSpinner(lists: List<String>, spinner: Spinner, isNeedAutoSelection: Boolean = false) {
+    private fun setupSpinner(
+        lists: List<String>,
+        spinner: Spinner,
+        isNeedAutoSelection: Boolean = false,
+        autoSelectionIndex: Int = 1
+    ) {
         val tempList = mutableListOf<String>()
         if (lists.isNotEmpty()) {
             tempList.addAll(lists)
@@ -1665,7 +1771,9 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
         dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = dataAdapter
         // select 1st value, if barcode found
-        if ((taskVM.isDataExist.value!! && tempList.size > 0) || isNeedAutoSelection) spinner.setSelection(1)
+        if ((taskVM.isDataExist.value!! && tempList.size > 0) || isNeedAutoSelection) spinner.setSelection(
+            autoSelectionIndex
+        )
     }
 
     @SuppressLint("SetTextI18n")

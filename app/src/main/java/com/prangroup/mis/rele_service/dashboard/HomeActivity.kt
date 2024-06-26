@@ -225,10 +225,14 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
 
     private fun showPopupMenu(view: View) {
         val popupMenu = PopupMenu(this, view)
-        popupMenu.menuInflater.inflate(R.menu.popup, popupMenu.menu)
+        if (orgCode == OrgMenu.RMIL.orgCode)
+            popupMenu.menuInflater.inflate(R.menu.popup_rmil, popupMenu.menu)
+        else
+            popupMenu.menuInflater.inflate(R.menu.popup, popupMenu.menu)
         popupMenu.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 R.id.pickup -> {
+
                     startActivity(
                         Intent(this, PickupActivity::class.java).putExtra(
                             SP_IS_FROM_MENU_TO_PICKUP, true

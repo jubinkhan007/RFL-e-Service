@@ -3,6 +3,7 @@ package com.prgmis.libservice.apis
 import com.google.gson.JsonObject
 import com.prgmis.libservice.models.AppVersionResponse
 import com.prgmis.libservice.models.AssignedResponse
+import com.prgmis.libservice.models.BaseResponse
 import com.prgmis.libservice.models.BillInfoResponse
 import com.prgmis.libservice.models.DepotResponse
 import com.prgmis.libservice.models.FeedbackData
@@ -113,6 +114,12 @@ interface ServiceV1 {
     ): ScanDataResponse
 
     ///TODO:: RMIL
+    @GET("Feedback/GetBaseByZoneIdRmil")
+    suspend fun bases(
+        @Query("zoneId") zoneId: String,
+        @Query("groupId") orgCode: String,
+    ): BaseResponse
+
     @GET("Feedback/GetClassNameByBrandIdRmil")
     suspend fun rmilProductModels(
         @Query("brandId") itemId: String,

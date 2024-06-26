@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonObject
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.toast
+import com.prgmis.libservice.models.BaseResponse
 import com.prgmis.libservice.models.FeedbackData
 import com.prgmis.libservice.models.InitResponse
 import com.prgmis.libservice.models.ProblemResponse
@@ -39,6 +40,10 @@ class TaskVM : ViewModel() {
     val mProductNameResponseSF: StateFlow<ApiState<ScanDataResponse>> = productNameResponseSF
 
     ///TODO:: RMIL
+    private val baseResponseSF: MutableStateFlow<ApiState<BaseResponse>> =
+        MutableStateFlow(ApiState.empty(null))
+    val mBaseResponseSF: StateFlow<ApiState<BaseResponse>> = baseResponseSF
+
     private val rmilProductModelResponseSF: MutableStateFlow<ApiState<ScanDataResponse>> =
         MutableStateFlow(ApiState.empty(null))
     val mRmilProductModelResponseSF: StateFlow<ApiState<ScanDataResponse>> =
@@ -230,7 +235,7 @@ class TaskVM : ViewModel() {
     ): Boolean {
         when (_pageCount.value) {
             1 -> {
-                if (staffId.isNullOrEmpty()|| modelQty.isNullOrEmpty()  || _selectedIndexZone.value!! <= -1 || _selectedIndexBase.value!! <= -1 || _selectedIndexBrandName.value!! <= -1 || _selectedIndexGroupName.value!! <= -1 || _selectedIndexFGName.value!! <= -1 || _selectedIndexFGCode.value!! <= -1) {
+                if (staffId.isNullOrEmpty() || modelQty.isNullOrEmpty() || _selectedIndexZone.value!! <= -1 || _selectedIndexBase.value!! <= -1 || _selectedIndexBrandName.value!! <= -1 || _selectedIndexGroupName.value!! <= -1 || _selectedIndexFGName.value!! <= -1 || _selectedIndexFGCode.value!! <= -1) {
                     activity.getString(R.string.barcode_scan_item_error_rmil).toast(activity)
                     return false
                 }
@@ -322,6 +327,15 @@ class TaskVM : ViewModel() {
     }
 
     ///TODO:: RMIL
+    fun bases(zoneId: String, orgCode: String) = viewModelScope.launch {
+        baseResponseSF.value = ApiState.loading(null)
+        TaskRepo.bases(zoneId, orgCode).catch { e ->
+            baseResponseSF.value = ApiState.error(e.toString(), null)
+        }.collect {
+            baseResponseSF.value = ApiState.success(it)
+        }
+    }
+
     fun rmilProductModels(
         brandId: String, orgCode: String
     ) = viewModelScope.launch {

@@ -20,6 +20,7 @@ import com.prangroup.mis.rele_service.databinding.ActivityPickupPendingBinding
 import com.prangroup.mis.rele_service.pickup.PickupAdapter2
 import com.prangroup.mis.rele_service.pickup.PickupVM
 import com.prangroup.mis.rele_service.pickup.PkuItemClick
+import com.prangroup.mis.rele_service.task.assigned.OrgMenu
 import com.prgmis.libservice.models.Pickup
 import com.prgmis.libservice.utils.Status
 import kotlinx.coroutines.launch
@@ -32,6 +33,7 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
     //private val loadingDialog by lazy { LoadingDialog(this) }
     private val sp by lazy { SP(this) }
     private val checkedItem by lazy { sp.getIntData(Constant.SP_ORG_SELECTION_SHOWCASE_COUNT) }
+    private val orgCode by lazy { getOrgCode(checkedItem).toInt() }
 
     private val user by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
     private val pickups: MutableList<Pickup> = mutableListOf()
@@ -71,6 +73,9 @@ class PickupPendingActivity : AppCompatActivity(), PkuItemClick {
         binding.apply {
             toolbar.tvTitle.text = getString(R.string.pending_pickup)
             setupRV(binding)
+            // if RMIL then disable,
+            // apply button
+            if(orgCode == OrgMenu.RMIL.orgCode) binding.extendedFab.visibility = View.GONE
         }
     }
 

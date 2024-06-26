@@ -64,6 +64,8 @@ class AssignedAdapter(
                     binding.ibFeedback.visibility = View.GONE
                     binding.ibBillInfo.visibility = View.GONE
                 }
+                // pickup button
+                binding.ibPickUp.visibility = View.GONE
             } else {
                 // due day
                 //if (dayCount > 0 && item.statusId == 2) {
@@ -98,6 +100,9 @@ class AssignedAdapter(
                     binding.ibFeedback.visibility = View.GONE
                     binding.ibBillInfo.visibility = View.GONE
                 }
+
+                // pickup button
+                binding.ibPickUp.visibility = View.VISIBLE
             }
             // click event
             binding.tvTicketId.setOnClickListener { assignedItemClick.onTicketId(item.ticketID) }
@@ -105,6 +110,7 @@ class AssignedAdapter(
             binding.ibFeedback.setOnClickListener { assignedItemClick.onFeedback(position, item) }
             binding.ibCall.setOnClickListener { assignedItemClick.onCall(position, item) }
             binding.ibBillInfo.setOnClickListener { assignedItemClick.onBill(position, item) }
+            binding.ibPickUp.setOnClickListener { assignedItemClick.onPickUp(position, item) }
         }
     }
 
@@ -126,5 +132,6 @@ interface AssignedItemClick {
     fun onFeedback(position: Int, assigned: Assigned)
     fun onCall(position: Int, assigned: Assigned)
     fun onBill(position: Int, assigned: Assigned)
+    fun onPickUp(position: Int, assigned: Assigned)
 }
 

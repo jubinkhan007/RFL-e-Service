@@ -1,6 +1,7 @@
 package com.prangroup.mis.rele_service.task.list
 
 import com.google.gson.JsonObject
+import com.prgmis.libservice.models.BaseResponse
 import com.prgmis.libservice.models.FeedbackData
 import com.prgmis.libservice.models.InitResponse
 import com.prgmis.libservice.models.ProblemResponse
@@ -42,6 +43,13 @@ object TaskRepo {
     }.flowOn(Dispatchers.IO)
 
     ///TODO:: RMIL
+    suspend fun bases(
+        zoneId: String,
+        orgCode: String
+    ): kotlinx.coroutines.flow.Flow<BaseResponse> = flow {
+        emit(ServiceClient.api.bases(zoneId, orgCode))
+    }.flowOn(Dispatchers.IO)
+
     suspend fun rmilProductModels(
         brandId: String,
         orgCode: String

@@ -12,6 +12,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.gson.JsonObject
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_COMPLAIN_DATE
@@ -27,7 +28,11 @@ import com.prangroup.mis.rele_service.common.Constant.SP_USER_INFO
 import com.prangroup.mis.rele_service.common.Constant.UNSOLVED
 import com.prangroup.mis.rele_service.common.DialogBillInfo
 import com.prangroup.mis.rele_service.common.DialogTaskDetail
+import com.prangroup.mis.rele_service.common.EntryDialogListener
+import com.prangroup.mis.rele_service.common.LoadingDialog
+import com.prangroup.mis.rele_service.common.PickupEntryDialog
 import com.prangroup.mis.rele_service.common.SP
+import com.prangroup.mis.rele_service.common.Utils
 import com.prangroup.mis.rele_service.common.Utils.Companion.copyText
 import com.prangroup.mis.rele_service.common.Utils.Companion.customerCall
 import com.prangroup.mis.rele_service.common.Utils.Companion.getOrgCode
@@ -36,6 +41,7 @@ import com.prangroup.mis.rele_service.common.Utils.Companion.sTo
 import com.prangroup.mis.rele_service.common.Utils.Companion.showErrorContainer
 import com.prangroup.mis.rele_service.common.toast
 import com.prangroup.mis.rele_service.databinding.ActivityAssignedBinding
+import com.prangroup.mis.rele_service.pickup.PickupVM
 import com.prangroup.mis.rele_service.task.assigned.adapter.EngineerDropDownAdapter
 import com.prangroup.mis.rele_service.task.assigned.adapter.ZoneDropDownAdapter
 import com.prangroup.mis.rele_service.task.list.TaskActivity
@@ -47,13 +53,15 @@ import com.prgmis.libservice.utils.Status
 import kotlinx.coroutines.launch
 
 class AssignedActivity : AppCompatActivity(), AssignedItemClick,
-    DialogTaskDetail.DetailDialogListener {
+    DialogTaskDetail.DetailDialogListener, EntryDialogListener {
     private val binding by lazy { ActivityAssignedBinding.inflate(layoutInflater) }
 
-    //private val loadingDialog by lazy { LoadingDialog(this) }
+    private val loadingDialog by lazy { LoadingDialog(this) }
     private val assignedVM by lazy { ViewModelProvider(this)[AssignedVM::class.java] }
+    private val pickupVM by lazy { ViewModelProvider(this)[PickupVM::class.java] }
     private val sp by lazy { SP(this) }
     private val userResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)) }
+    private val depotResponse by lazy { sTo(sp.getStringData(SP_USER_INFO)).depotName }
 
     private var isSendFeedBack: Boolean = false
     private var statusId: Int = UNSOLVED
@@ -152,8 +160,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
             binding.searchContainer.visibility = View.VISIBLE
             if (userResponse.users != null) {
                 // if RMIL and admin
-                if (userResponse.users!!.userTypeId == 1)
-                    binding.tilZone.visibility = View.VISIBLE
+                if (userResponse.users!!.userTypeId == 1) binding.tilZone.visibility = View.VISIBLE
                 else binding.tilZone.visibility = View.GONE
             }
         }
@@ -253,8 +260,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                             if (it.data!!.zones != null) if (it.data!!.zones.isNotEmpty()) setZoneSpinnerData(
                                 it.data!!.zones
                             )
-                            if (it.data!!.list.isNotEmpty()) {
-                                /*showErrorContainer(
+                            if (it.data!!.list.isNotEmpty()) {/*showErrorContainer(
                                     cl = binding.error.clEmptyView,
                                     tv = binding.error.tvEmpty,
                                     clMain = binding.clMainContainer
@@ -334,6 +340,81 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                 }
             }
         }
+        // pickup apply response
+        lifecycleScope.launch {
+            pickupVM.mPickupApplyResponseSF.collect {
+                when (it.status) {
+                    Status.SUCCESS -> {
+                        loadingDialog.dismiss()
+                        try {
+                            if (it.data != null) {
+                                //Log.i("TAG", "observeData: ${it.data}")
+                                val result: JsonObject = it.data!!
+                                if (result.has("Status")) {
+                                    if (result.get("Status").asBoolean) {
+                                        Utils.customSnackBar(
+                                            this@AssignedActivity,
+                                            getString(R.string.successfully_send_for_approval),
+                                            R.color.success_color,
+                                            0
+                                        )
+                                    } else {
+                                        Utils.customSnackBar(
+                                            this@AssignedActivity,
+                                            result.get("Message").toString(),
+                                            R.color.error_color,
+                                            0
+                                        )
+                                    }
+                                } else {
+                                    Utils.customSnackBar(
+                                        this@AssignedActivity,
+                                        getString(R.string.no_data_available),
+                                        R.color.error_color,
+                                        0
+                                    )
+                                }
+                            } else {
+                                Utils.customSnackBar(
+                                    this@AssignedActivity,
+                                    getString(R.string.no_data_available),
+                                    R.color.error_color,
+                                    0
+                                )
+                            }
+
+                        } catch (e: Exception) {
+                            Utils.customSnackBar(
+                                this@AssignedActivity,
+                                getString(R.string.network_error),
+                                R.color.error_color,
+                                0
+                            )
+                            //Log.i("TAG", "observeData: ${it.message}")
+                        }
+                    }
+
+                    Status.LOADING -> {
+                        loadingDialog.show()
+                    }
+
+                    Status.ERROR -> {
+                        loadingDialog.dismiss()
+                        Utils.customSnackBar(
+                            this@AssignedActivity,
+                            getString(R.string.network_error),
+                            R.color.error_color,
+                            0
+                        )
+                        //Log.i("TAG", "observeData: ${it.message}")
+                    }
+
+                    Status.EMPTY -> {
+
+                    }
+                }
+            }
+        }
     }
 
     private fun filter(text: String) {
@@ -408,7 +489,8 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
             )
         } else {
             startActivity(
-                Intent(this, TaskRmilActivity::class.java).putExtra(IT_TICKET_ID, assigned.ticketID)
+                Intent(this, TaskRmilActivity::class.java)
+                    .putExtra(IT_TICKET_ID, assigned.ticketID)
                     .putExtra(IT_NAME, assigned.customerName)
                     .putExtra(IT_CONTACT_NO, assigned.customerContactNo)
                     .putExtra(IT_LOCATION, assigned.customerAddress)
@@ -428,6 +510,17 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         )
         dialogBillInfo.show(supportFragmentManager, dialogBillInfo.tag)
 
+    }
+
+    override fun onPickUp(position: Int, assigned: Assigned) {
+        val pickupEntryDialog = PickupEntryDialog(
+            this@AssignedActivity,
+            this@AssignedActivity,
+            depotResponse,
+            assigned.ticketID,
+            userResponse.users!!.userId
+        )
+        pickupEntryDialog.showDialog()
     }
 
     override fun onTicketId(ticketId: String) {
@@ -459,6 +552,18 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         this.zones.addAll(zones)
         val zoneDropDownAdapter = ZoneDropDownAdapter(this, this.zones)
         binding.actZone.setAdapter(zoneDropDownAdapter)
+    }
+
+    /**
+     * PICKUP APPLY*/
+    override fun clickOnSaveButton(
+        feedbackId: String, note: String, depotId: String, userId: String
+    ) {
+        pickupVM.pickupApply(
+            mapOf(
+                "FeedbackId" to feedbackId, "DepotId" to depotId, "PsNote" to note
+            ), getOrgCode(checkedItem), userId
+        )
     }
 
 
