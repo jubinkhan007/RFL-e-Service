@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
                             try {
                                 if (it.data!!.appVersions.isNotEmpty()) {
                                     if (it.data!!.appVersions[1].isMaintain.toInt() == 0) {
-                                        if (it.data!!.appVersions[1].code.toInt() == appVersionCode) {
+                                        if (it.data!!.appVersions[1].code.toInt() <= appVersionCode) {
                                             startActivity(
                                                 Intent(
                                                     this@MainActivity, LoginActivity::class.java
@@ -91,7 +91,8 @@ class MainActivity : AppCompatActivity() {
                                 )
                             }
 
-                        } else {
+                        }
+                        else {
                             Utils.customSnackBar(
                                 this@MainActivity,
                                 getString(R.string.server_error),

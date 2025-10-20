@@ -157,7 +157,8 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         if (orgCode == OrgMenu.RAC.orgCode || orgCode == OrgMenu.THA.orgCode) {
             binding.searchContainer.visibility = View.GONE
         } else {
-            binding.searchContainer.visibility = View.VISIBLE
+            if (OrgMenu.RMIL.solveCode == statusId) binding.searchContainer.visibility = View.GONE
+            else binding.searchContainer.visibility = View.VISIBLE
             if (userResponse.users != null) {
                 // if RMIL and admin
                 if (userResponse.users!!.userTypeId == 1) binding.tilZone.visibility = View.VISIBLE
@@ -205,12 +206,10 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                     zoneId = zoneId
                 )
                 else assignedVM.assign(
-                    engineerId,
-                    isSendFeedBack,
-                    statusId,
-                    getOrgCode(checkedItem),
-                    true,
-                    zoneId = zoneId
+                    //engineerId,
+                    zoneId, isSendFeedBack, statusId, getOrgCode(checkedItem), true,
+                    //zoneId = zoneId
+                    zoneId = engineerId
                 )
             } else {
                 if (statusId == OrgMenu.THA.unSolveCode) assignedVM.assign(
@@ -478,6 +477,8 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     }
 
     override fun onFeedback(position: Int, assigned: Assigned) {
+        // clear search box
+        binding.svAll.setQuery("", true)
         //loadingDialog.show()
         if (orgCode == OrgMenu.RAC.orgCode || orgCode == OrgMenu.THA.orgCode) {
             startActivity(
@@ -489,8 +490,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
             )
         } else {
             startActivity(
-                Intent(this, TaskRmilActivity::class.java)
-                    .putExtra(IT_TICKET_ID, assigned.ticketID)
+                Intent(this, TaskRmilActivity::class.java).putExtra(IT_TICKET_ID, assigned.ticketID)
                     .putExtra(IT_NAME, assigned.customerName)
                     .putExtra(IT_CONTACT_NO, assigned.customerContactNo)
                     .putExtra(IT_LOCATION, assigned.customerAddress)

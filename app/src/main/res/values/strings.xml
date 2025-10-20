@@ -38,6 +38,7 @@
     <string name="tap_for_count">Long tap for count</string>
     <string name="logout">Logout</string>
     <string name="other_features">Other Features</string>
+    <string name="this_is_currently_in_development_phase">This is currently in the development phase.</string>
 
     <!-- TODO: TASK -->
     <string name="search_by">ticket id or item name</string>
@@ -131,7 +132,7 @@
     <string name="specification">Specification</string>
     <string name="loading">loading …</string>
     <string name="product_detail">&lt;b>Barcode#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Brand Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Model Name#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Sales Code#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Color#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Grade#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Weight#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Specification#&lt;/b> %s</string>
-    <string name="date_detail">&lt;b>Production#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Sales#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Warranty#&lt;/b> %s</string>
+    <string name="date_detail">&lt;b>Production#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Sales#&lt;/b> %s&lt;br>&lt;/br>&lt;b>Warranty#&lt;/b> %s&lt;br>&lt;/br>&lt;b>OC Send#&lt;/b> %s</string>
     <!-- CD -->
     <string name="_null">@null</string>
     <!-- Button -->

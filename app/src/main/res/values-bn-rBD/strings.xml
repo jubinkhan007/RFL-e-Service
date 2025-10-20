@@ -39,6 +39,7 @@
     <string name="tap_for_count">গণনা দেখতে ট্যাপ করুন</string>
     <string name="logout">প্রস্থান</string>
     <string name="other_features">অন্যান্য ফীচার </string>
+    <string name="this_is_currently_in_development_phase">এটা বর্তমানে ডেভেলপমেন্ট পর্যায়ে রয়েছে।</string>
 
     <!-- TODO: TASK -->
     <string name="search_by">টিকিট আইডি বা আইটেম নাম</string>
@@ -132,7 +133,7 @@
     <string name="specification">স্পেসিফিকেশন</string>
     <string name="loading">লোড হচ্ছে …</string>
     <string name="product_detail">&lt;b>বারকোড#&lt;/b> %s&lt;br>&lt;b>পরিচিতিমুলক নাম#&lt;/b> %s&lt;br>&lt;/br>&lt;b>মডেলের নাম#&lt;/b> %s&lt;br>&lt;/br>&lt;b>বিক্রয় কোড#&lt;/b> %s&lt;br>&lt;/br>&lt;b>রঙ#&lt;/b> %s&lt;br>&lt;/br>&lt;b>শ্রেণী#&lt;/b> %s&lt;br>&lt;/br>&lt;b>ওজন#&lt;/b> %s&lt;br>&lt;/br>&lt;b>স্পেসিফিকেশন#&lt;/b> %s</string>
-    <string name="date_detail">&lt;b>উৎপাদন#&lt;/b> %s&lt;br>&lt;/br>&lt;b>বিক্রয়#&lt;/b> %s&lt;br>&lt;/br>&lt;b>ওয়ারেন্টি#&lt;/b> %s</string>
+    <string name="date_detail">&lt;b>উৎপাদন#&lt;/b> %s&lt;br>&lt;/br>&lt;b>বিক্রয়#&lt;/b> %s&lt;br>&lt;/br>&lt;b>ওয়ারেন্টি#&lt;/b> %s&lt;br>&lt;/br>&lt;b>ওসি সেন্ড#&lt;/b> %s</string>
     <!-- CD -->
     <string name="_null">\@null</string>
     <!-- Button -->

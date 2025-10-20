@@ -236,6 +236,7 @@
                     android:background="@null"
                     android:fontFamily="@font/roboto"
                     android:hint="@string/type_staff_id"
+                    android:inputType="number"
                     android:textAlignment="textEnd"
                     android:textColor="@color/black"
                     app:layout_constraintBottom_toBottomOf="parent"

@@ -89,20 +89,22 @@ class AssignedAdapter(
                     binding.divider.setBackgroundColor(Color.parseColor("#F1C40F"))
                     //binding.clMain.setBackgroundColor(Color.parseColor("#FEF9E7"))
                     binding.ibFeedback.visibility = View.VISIBLE
+                    // pickup button
+                    binding.ibPickUp.visibility = View.VISIBLE
                     //} else if (!item.sendFeedback && item.statusId == 2) { // new
                 } else if (!item.sendFeedback && item.statusId == OrgMenu.RMIL.unSolveCode) { // new
                     binding.divider.setBackgroundColor(Color.parseColor("#E74C3C"))
                     //binding.clMain.setBackgroundColor(Color.parseColor("#FDEDEC"))
                     binding.ibFeedback.visibility = View.VISIBLE
+                    // pickup button
+                    binding.ibPickUp.visibility = View.VISIBLE
                 } else { // solved
                     binding.divider.setBackgroundColor(Color.parseColor("#2ECC71"))
                     //binding.clMain.setBackgroundColor(Color.parseColor("#EAFAF1"))
                     binding.ibFeedback.visibility = View.GONE
                     binding.ibBillInfo.visibility = View.GONE
+                    binding.ibPickUp.visibility = View.GONE
                 }
-
-                // pickup button
-                binding.ibPickUp.visibility = View.VISIBLE
             }
             // click event
             binding.tvTicketId.setOnClickListener { assignedItemClick.onTicketId(item.ticketID) }

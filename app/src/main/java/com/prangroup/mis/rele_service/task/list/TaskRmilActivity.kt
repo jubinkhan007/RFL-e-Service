@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.DialogInterface
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.text.InputType
 import android.text.SpannableStringBuilder
 import android.text.TextUtils
 import android.transition.AutoTransition
@@ -350,7 +351,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                 if (problems.isNotEmpty() && taskVM.selectedIndexProblem.value!! > -1) {
                     DialogMultipleSelection(
                         activity = this@TaskRmilActivity,
-                        title = getString(R.string.select_sub_problems),
+                        title = getString(R.string.action_taken),
                         items = subProblems.map { it.name },
                         checked = subProblems.map { it.isChecked },
                         listener = this@TaskRmilActivity
@@ -463,6 +464,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             binding.page3.tilType.visibility = View.GONE
             binding.page4.tvSpare.text = getString(R.string.main_part)
             binding.page4.tvOtherCost.text = getString(R.string.sub_part)
+            binding.page2.edtId.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_NORMAL
             // get init data
             try {
                 //taskVM.setZoneId(bundle.getInt(IT_ZONE_ID))
@@ -2088,7 +2090,8 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
             selectedOtherParts,
             binding.page3.edtRemark.text.toString(),
             binding.page4.edtDiscount.text.toString(),
-            binding.page4.edtDiscountReason.text.toString(),
+            //binding.page4.edtDiscountReason.text.toString(),
+            binding.page1.edtModelQty.text.toString(),
             taskVM.feedBackId.value!!,
 
             tranAmount = binding.page2.edtAmount.text.toString(),

@@ -95,7 +95,8 @@ interface ServiceV1 {
     ): InitResponse
 
     // scan result
-    @GET("Feedback/GetProductByBarcode")
+    //@GET("Feedback/GetProductByBarcode")
+    @GET("Feedback/GetProductByBarcodeNew")
     suspend fun barcodeScanData(
         @Query("barcode") barcode: String,
         @Query("groupId") orgCode: String,

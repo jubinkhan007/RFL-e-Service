@@ -223,7 +223,7 @@ class Utils {
             var yearDiff = endCal.get(Calendar.YEAR) - startCal.get(Calendar.YEAR)
             var monthDiff = endCal.get(Calendar.MONTH) - startCal.get(Calendar.MONTH)
             //Log.i("TAG", "onClick: $yearDiff $monthDiff")
-            if (startDate.time < endDate.time) {
+            if (startDate.time <= endDate.time) {
                 monthBetween = yearDiff * 12 + monthDiff
                 if (startCal.get(Calendar.DAY_OF_MONTH) > endCal.get(Calendar.DAY_OF_MONTH)) {
                     monthBetween--

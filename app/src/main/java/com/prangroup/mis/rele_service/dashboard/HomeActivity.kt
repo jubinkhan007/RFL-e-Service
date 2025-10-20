@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.PopupMenu
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.snackbar.Snackbar
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Constant
 import com.prangroup.mis.rele_service.common.Constant.IT_IS_SEND_FEEDBACK
@@ -89,15 +90,19 @@ class HomeActivity : AppCompatActivity(), View.OnClickListener, View.OnLongClick
             }
 
             R.id.mcv_pending_container -> {
-                startActivity(
-                    Intent(this, AssignedActivity::class.java).putExtra(
-                        IT_IS_SEND_FEEDBACK, true
-                        //).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
-                    ).putExtra(
-                        IT_IS_SOLVED_UNSOLVED,
-                        if (orgCode == OrgMenu.THA.orgCode || orgCode == OrgMenu.RAC.orgCode) OrgMenu.THA.unSolveCode else OrgMenu.RMIL.unSolveCode
+                if (orgCode == OrgMenu.THA.orgCode || orgCode == OrgMenu.RAC.orgCode) {
+                    startActivity(
+                        Intent(this, AssignedActivity::class.java).putExtra(
+                            IT_IS_SEND_FEEDBACK, true
+                            //).putExtra(IT_IS_SOLVED_UNSOLVED, UNSOLVED)
+                        ).putExtra(
+                            IT_IS_SOLVED_UNSOLVED,
+                            if (orgCode == OrgMenu.THA.orgCode || orgCode == OrgMenu.RAC.orgCode) OrgMenu.THA.unSolveCode else OrgMenu.RMIL.unSolveCode
+                        )
                     )
-                )
+                } else {
+                    customSnackBar(this, getString(R.string.this_is_currently_in_development_phase), R.color.error_color, Snackbar.LENGTH_SHORT)
+                }
             }
 
             R.id.mcv_completed_container -> {

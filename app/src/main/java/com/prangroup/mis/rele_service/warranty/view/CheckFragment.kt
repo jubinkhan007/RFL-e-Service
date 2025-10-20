@@ -180,6 +180,8 @@ class CheckFragment : Fragment() {
                         itemInfo.salesDate!!.replace("T00:00:00", "") else "null"
                     val warrantyDate = if (itemInfo.warrantyDate != null)
                         itemInfo.warrantyDate!!.replace("T00:00:00", "") else "null"
+                    val ocSendDate = if (itemInfo.warrantyDate != null)
+                        itemInfo.ocSendDate!!.replace("T00:00:00", "") else "null"
                     binding.tvProductInfoDetail.text = getString(
                         R.string.product_detail,
                         itemInfo.barcode,
@@ -192,7 +194,7 @@ class CheckFragment : Fragment() {
                         itemInfo.specification
                     ).fromHtml()
                     binding.tvDateDetail.text = getString(
-                        R.string.date_detail, productionDate, salesDate, warrantyDate
+                        R.string.date_detail, productionDate, salesDate, warrantyDate, ocSendDate
                     ).fromHtml()
                     binding.tvCustomerDetail.text = getString(
                         R.string.dl_customer_detail,

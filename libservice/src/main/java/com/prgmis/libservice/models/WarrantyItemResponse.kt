@@ -24,6 +24,7 @@ class ItemInfo(
     @SerializedName("Grade") val grade: String?,
     @SerializedName("ModelName") val modelName: String,
     @SerializedName("ProductionDate") val productionDate: String?,
+    @SerializedName("OCSendDate") val ocSendDate: String?,
     @SerializedName("SalesCode") val salesCode: String,
     @SerializedName("SalesDate") val salesDate: String?,
     @SerializedName("Specification") val specification: String,

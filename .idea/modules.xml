@@ -2,14 +2,11 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/REL_e-Service.iml" filepath="$PROJECT_DIR$/.idea/modules/REL_e-Service.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.iml" filepath="$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.androidTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.androidTest.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.main.iml" filepath="$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.main.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.unitTest.iml" filepath="$PROJECT_DIR$/.idea/modules/app/REL_e-Service.app.unitTest.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/libservice/REL_e-Service.libservice.iml" filepath="$PROJECT_DIR$/.idea/modules/libservice/REL_e-Service.libservice.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/libservice/REL_e-Service.libservice.main.iml" filepath="$PROJECT_DIR$/.idea/modules/libservice/REL_e-Service.libservice.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/libservice/REL_e-Service.libservice.test.iml" filepath="$PROJECT_DIR$/.idea/modules/libservice/REL_e-Service.libservice.test.iml" />
     </modules>
   </component>
 </project>
