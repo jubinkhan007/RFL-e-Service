@@ -1034,12 +1034,8 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                 //Log.i("TAG", "observeData: ${it.data}")
                                 val result: JsonObject = it.data!!
                                 if (result.has("Status")) {
-                                    if (result.get("Status").asBoolean) {/*customSnackBar(
-                                            this@TaskActivity,
-                                            result.get("Message").toString().replace("\"", ""),
-                                            R.color.success_color,
-                                            0
-                                        )*/
+                                    if (result.get("Status").asBoolean) {
+                                        Log.d("DEBUG_PENDING", "=== TaskActivity SAVE SUCCESS === message=${result.get("Message")}, selectedStatusIndex=${taskVM.selectedIndexStatus.value}, complainStatusId=${if (taskStatus.isNotEmpty() && taskVM.selectedIndexStatus.value!! >= 0) taskStatus[taskVM.selectedIndexStatus.value!!].id else "N/A"}")
                                         result.get("Message").toString().replace("\"", "")
                                             .toast(this@TaskActivity)
                                         // close the activity and flag value true for reload
@@ -1794,6 +1790,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     /**
      * SETUP DATA*/
     private fun setupFeedbackData(): FeedbackData {
+        Log.d("DEBUG_PENDING", "=== setupFeedbackData === ticketId=$ticketId, complainStatusId=${taskStatus[taskVM.selectedIndexStatus.value!!].id}, statusName=${taskStatus[taskVM.selectedIndexStatus.value!!].name}, isUpdate=${taskVM.isInUpdateState.value}")
         return FeedbackData(
             ticketId!!,
             customerName!!,

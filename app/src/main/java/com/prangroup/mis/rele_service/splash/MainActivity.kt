@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.prangroup.mis.rele_service.BuildConfig
+//import com.prangroup.mis.rele_service.BuildConfig
 import com.prangroup.mis.rele_service.R
 import com.prangroup.mis.rele_service.common.Utils
 import com.prangroup.mis.rele_service.login.LoginActivity
@@ -18,17 +18,17 @@ import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private val splashVM by lazy { ViewModelProvider(this)[SplashVM::class.java] }
-    private val appVersionCode: Int = BuildConfig.VERSION_CODE
+    //private val appVersionCode: Int = BuildConfig.VERSION_CODE
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //setContentView(R.layout.activity_main)
-        observerData()
-        splashVM.checkAppVersion()
-        //startActivity(Intent(this@MainActivity, LoginActivity::class.java))
-        //finish()
+        //observerData()
+        //splashVM.checkAppVersion()
+        startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+        finish()
     }
 
-    private fun observerData() {
+    /*private fun observerData() {
         lifecycleScope.launch {
             splashVM.mAppVersionsResponseSF.collect {
                 when (it.status) {
@@ -121,7 +121,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-    }
+    }*/
 
     private fun getVersions(data: String): List<Int> {
         val intList: List<Int> = if (data.trim('[', ']').isNotEmpty()) {

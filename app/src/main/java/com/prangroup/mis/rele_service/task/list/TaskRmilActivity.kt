@@ -1269,6 +1269,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
                                             R.color.success_color,
                                             0
                                         )*/
+                                        Log.d("DEBUG_PENDING", "=== TaskRmilActivity SAVE SUCCESS === message=${result.get("Message")}, selectedStatusIndex=${taskVM.selectedIndexStatus.value}, complainStatusId=${if (taskStatus.isNotEmpty() && taskVM.selectedIndexStatus.value!! >= 0) taskStatus[taskVM.selectedIndexStatus.value!!].id else "N/A"}")
                                         result.get("Message").toString().replace("\"", "")
                                             .toast(this@TaskRmilActivity)
                                         // close the activity and flag value true for reload
@@ -2064,6 +2065,7 @@ class TaskRmilActivity : AppCompatActivity(), View.OnClickListener, AssistantAda
     /**
      * SETUP DATA*/
     private fun setupFeedbackData(): FeedbackData {
+        Log.d("DEBUG_PENDING", "=== RMIL setupFeedbackData === ticketId=$ticketId, complainStatusId=${taskStatus[taskVM.selectedIndexStatus.value!!].id}, statusName=${taskStatus[taskVM.selectedIndexStatus.value!!].name}, isUpdate=${taskVM.isInUpdateState.value}")
         return FeedbackData(
             ticketId!!,
             customerName!!,

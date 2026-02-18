@@ -153,6 +153,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
             isSendFeedBack = bundle.getBoolean(IT_IS_SEND_FEEDBACK)
             statusId = bundle.getInt(IT_IS_SOLVED_UNSOLVED)
         }
+        Log.d("DEBUG_PENDING", "=== init === isSendFeedBack=$isSendFeedBack, statusId=$statusId, orgCode=$orgCode")
         // hide search view if RAC & THA
         if (orgCode == OrgMenu.RAC.orgCode || orgCode == OrgMenu.THA.orgCode) {
             binding.searchContainer.visibility = View.GONE
@@ -195,6 +196,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
     private fun loadData(
         engineerId: String = "", zoneId: String = userResponse.users!!.zoneId.toString()
     ) {
+        Log.d("DEBUG_PENDING", "=== loadData === orgCode=$orgCode, statusId=$statusId, isSendFeedBack=$isSendFeedBack, engineerId=$engineerId, zoneId=$zoneId")
         if (userResponse.users != null) {
             if (orgCode == OrgMenu.RMIL.orgCode) {
                 if (statusId == OrgMenu.RMIL.unSolveCode) assignedVM.assign(
@@ -241,6 +243,11 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                         //loadingDialog.dismiss()
                         shShimmer(false)
                         if (it.data != null) {
+                            Log.d("DEBUG_PENDING", "=== API SUCCESS === total items returned: ${it.data!!.list.size}")
+                            // Log each item's statusId and sendFeedback
+                            for ((index, item) in it.data!!.list.withIndex()) {
+                                Log.d("DEBUG_PENDING", "  item[$index] ticketID=${item.ticketID}, statusId=${item.statusId}, sendFeedback=${item.sendFeedback}, statusName=${item.statusName}")
+                            }
                             showErrorContainer(
                                 cl = binding.error.clEmptyView,
                                 tv = binding.error.tvEmpty,
@@ -451,11 +458,12 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
      * ACTIVITY LIFE CYCLE*/
     override fun onResume() {
         super.onResume()
-        if (sp.getBooleanData(SP_IS_RL_ASSIGNED_ACT)) {
+        val shouldReload = sp.getBooleanData(SP_IS_RL_ASSIGNED_ACT)
+        Log.d("DEBUG_PENDING", "=== onResume === shouldReload=$shouldReload, statusId=$statusId, isSendFeedBack=$isSendFeedBack, orgCode=$orgCode")
+        if (shouldReload) {
             loadData()
             sp.saveBooleanValue(SP_IS_RL_ASSIGNED_ACT, false)
         }
-        //Log.i("TAG", "onResume: ${sp.getBooleanData(SP_IS_RL_ASSIGNED_ACT)}")
     }
 
     /**

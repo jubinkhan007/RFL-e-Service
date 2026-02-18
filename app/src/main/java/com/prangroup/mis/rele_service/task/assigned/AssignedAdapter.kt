@@ -2,6 +2,7 @@ package com.prangroup.mis.rele_service.task.assigned
 
 import android.annotation.SuppressLint
 import android.graphics.Color
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -27,6 +28,7 @@ class AssignedAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         with(holder) {
             val item = items[position]
+            Log.d("DEBUG_PENDING", "=== Adapter bind [$position] === ticketID=${item.ticketID}, statusId=${item.statusId}, sendFeedback=${item.sendFeedback}, orgMenu=$orgMenu")
             binding.tvTicketId.text = item.ticketID
             binding.tvItemName.text = item.productName
             val dayCount = compareDate(date2 = item.entryDate)
