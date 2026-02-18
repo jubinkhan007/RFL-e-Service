@@ -375,6 +375,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             // save
             fabSave.setOnClickListener {
                 if (userResponse.users != null) {
+                    Log.d("TASK_DEBUG", "fabSave clicked → isUpdate=${taskVM.isInUpdateState.value} | problemIdx=${taskVM.selectedIndexProblem.value} | statusIdx=${taskVM.selectedIndexStatus.value} | cTypeIdx=${taskVM.selectedIndexCTypes.value}")
                     if (taskVM.isInUpdateState.value!!) taskVM.updateFeedback(
                         setupFeedbackData(), getOrgCode(checkedItem)
                     )
@@ -444,6 +445,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             }
 
             R.id.fab_next -> {
+                Log.d("TASK_DEBUG", "fabNext page=${taskVM.pageCount.value} | brandIdx=${taskVM.selectedIndexBrandName.value} | groupIdx=${taskVM.selectedIndexGroupName.value} | fgIdx=${taskVM.selectedIndexFGName.value} | codeIdx=${taskVM.selectedIndexFGCode.value} | wStatusIdx=${taskVM.selectedIndexWStatus.value} | problemIdx=${taskVM.selectedIndexProblem.value} | statusIdx=${taskVM.selectedIndexStatus.value} | cTypeIdx=${taskVM.selectedIndexCTypes.value} | salesDate=${binding.page2.tvValueSalesDate.text}")
                 if (taskVM.checkPageValidation(
                         this,
                         binding.page2.tvValueSalesDate.text.toString(),
@@ -460,8 +462,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                     shNextPreviousFab()
                     // if page count is 4 then visible save button
                     shSaveButton()
+                } else {
+                    Log.w("TASK_DEBUG", "fabNext BLOCKED at page=${taskVM.pageCount.value}")
                 }
-                //Log.i("TAG", "onClick: ${binding.page2.edtAmount.text.toString()} ${taskVM.pageCount.value}")
             }
 
             R.id.fab_previous -> {
@@ -488,6 +491,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
 
     private fun loadCommonData(ticketId: String, zoneId: String) {
         loadingDialog.show()
+        Log.d("TASK_DEBUG", "loadCommonData → ticketId=$ticketId | zoneId=$zoneId | orgCode=${getOrgCode(checkedItem)} | checkedItem=$checkedItem")
         //taskVM.getCommonData(this, zoneId)
         taskVM.getInitData(ticketId, zoneId, getOrgCode(checkedItem))
     }
@@ -501,30 +505,42 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                 when (it.status) {
                     Status.SUCCESS -> {
                         loadingDialog.dismiss()
+                        Log.d("TASK_DEBUG", "initCall SUCCESS → data=${if (it.data == null) "NULL" else "not null"}")
                         try {
                             if (it.data != null) {
+                                Log.d("TASK_DEBUG", "isUpdate=${it.data!!.isUpdate} | feedbackId=${it.data!!.feedbackId}")
                                 taskVM.isInUpdateState(it.data!!.isUpdate)
                                 taskVM.setFeedbackId(it.data!!.feedbackId)
 
+                                Log.d("TASK_DEBUG", "→ setTaskStatusACT")
                                 setTaskStatusACT(it.data!!.taskResponse, it.data!!.isUpdate)
+                                Log.d("TASK_DEBUG", "→ setWarrantyStatusACT")
                                 setWarrantyStatusACT(
                                     it.data!!.warrantyStatusResponse, it.data!!.isUpdate
                                 )
+                                Log.d("TASK_DEBUG", "→ setComplainTypeACT")
                                 setComplainTypeACT(
                                     it.data!!.complainTypeResponse, it.data!!.isUpdate
                                 )
+                                Log.d("TASK_DEBUG", "→ setAssistant")
                                 setAssistant(it.data!!.assistantResponse, it.data!!.isUpdate)
+                                Log.d("TASK_DEBUG", "→ setOtherParts")
                                 setOtherParts(it.data!!.uOtherPartResponse, it.data!!.isUpdate)
                                 // if is update state not enabled, then no need to
                                 // execute below code
                                 if (it.data!!.isUpdate) {
+                                    Log.d("TASK_DEBUG", "→ setSpareParts")
                                     setSpareParts(it.data!!.uSparePartResponse, it.data!!.isUpdate)
+                                    Log.d("TASK_DEBUG", "→ setUDataList")
                                     setUDataList(it.data!!.uScanDataResponse)
+                                    Log.d("TASK_DEBUG", "→ setProblems")
                                     setProblems(it.data!!.uProblemResponse, it.data!!.isUpdate)
+                                    Log.d("TASK_DEBUG", "→ setSubProblems")
                                     setSubProblems(
                                         it.data!!.uSubProblemResponse, it.data!!.isUpdate
                                     )
                                     // set remarks
+                                    Log.d("TASK_DEBUG", "→ setting remarks/discount/barcode fields")
                                     binding.page3.edtRemark.setText(it.data!!.remarks)
                                     binding.page4.edtDiscount.setText(it.data!!.discount)
                                     binding.page4.edtDiscountReason.setText(it.data!!.discountReason)
@@ -542,8 +558,11 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                     // showcase: let user know the entry part
                                     if (sp.getIntData(SP_SERIAL_NO_SHOWCASE_COUNT) < 3) showShowcaseForSerialId()
                                 }*/
+                                Log.d("TASK_DEBUG", "initCall SUCCESS → all steps completed OK")
                             }
                         } catch (e: Exception) {
+                            Log.e("TASK_DEBUG", "initCall SUCCESS → EXCEPTION caught: ${e.javaClass.simpleName}: ${e.message}")
+                            Log.e("TASK_DEBUG", "initCall SUCCESS → stacktrace: ${Log.getStackTraceString(e)}")
                             customSnackBar(
                                 this@TaskActivity,
                                 getString(R.string.network_error),
@@ -560,6 +579,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
 
                     Status.ERROR -> {
                         loadingDialog.dismiss()
+                        Log.e("TASK_DEBUG", "initCall ERROR → ${it.message}")
                         customSnackBar(
                             this@TaskActivity,
                             getString(R.string.network_error),
@@ -1029,19 +1049,23 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                 when (it.status) {
                     Status.SUCCESS -> {
                         loadingDialog.dismiss()
+                        Log.d("TASK_DEBUG", "saveFeedback SUCCESS → raw response: ${it.data}")
                         try {
                             if (it.data != null) {
-                                //Log.i("TAG", "observeData: ${it.data}")
                                 val result: JsonObject = it.data!!
                                 if (result.has("Status")) {
-                                    if (result.get("Status").asBoolean) {
-                                        Log.d("DEBUG_PENDING", "=== TaskActivity SAVE SUCCESS === message=${result.get("Message")}, selectedStatusIndex=${taskVM.selectedIndexStatus.value}, complainStatusId=${if (taskStatus.isNotEmpty() && taskVM.selectedIndexStatus.value!! >= 0) taskStatus[taskVM.selectedIndexStatus.value!!].id else "N/A"}")
+                                    val statusOk = result.get("Status").asBoolean
+                                    val message = result.get("Message")?.toString()
+                                    Log.d("TASK_DEBUG", "saveFeedback → Status=$statusOk | Message=$message")
+                                    if (statusOk) {
+                                        Log.d("DEBUG_PENDING", "=== TaskActivity SAVE SUCCESS === message=$message, selectedStatusIndex=${taskVM.selectedIndexStatus.value}, complainStatusId=${if (taskStatus.isNotEmpty() && taskVM.selectedIndexStatus.value!! >= 0) taskStatus[taskVM.selectedIndexStatus.value!!].id else "N/A"}")
                                         result.get("Message").toString().replace("\"", "")
                                             .toast(this@TaskActivity)
                                         // close the activity and flag value true for reload
                                         sp.saveBooleanValue(SP_IS_RL_ASSIGNED_ACT, true)
                                         finish()
                                     } else {
+                                        Log.w("TASK_DEBUG", "saveFeedback → server returned Status=false | Message=$message")
                                         customSnackBar(
                                             this@TaskActivity,
                                             result.get("Message").toString(),
@@ -1050,6 +1074,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                         )
                                     }
                                 } else {
+                                    Log.w("TASK_DEBUG", "saveFeedback → response has no 'Status' field: $result")
                                     customSnackBar(
                                         this@TaskActivity,
                                         getString(R.string.no_data_available),
@@ -1058,6 +1083,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                                     )
                                 }
                             } else {
+                                Log.w("TASK_DEBUG", "saveFeedback → data is null")
                                 customSnackBar(
                                     this@TaskActivity,
                                     getString(R.string.no_data_available),
@@ -1067,13 +1093,14 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
                             }
 
                         } catch (e: Exception) {
+                            Log.e("TASK_DEBUG", "saveFeedback SUCCESS → EXCEPTION: ${e.javaClass.simpleName}: ${e.message}")
+                            Log.e("TASK_DEBUG", "saveFeedback SUCCESS → stacktrace: ${Log.getStackTraceString(e)}")
                             customSnackBar(
                                 this@TaskActivity,
                                 getString(R.string.network_error),
                                 R.color.error_color,
                                 0
                             )
-                            //Log.i("TAG", "observeData: ${it.message}")
                         }
                     }
 
@@ -1083,13 +1110,13 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
 
                     Status.ERROR -> {
                         loadingDialog.dismiss()
+                        Log.e("TASK_DEBUG", "saveFeedback ERROR → ${it.message}")
                         customSnackBar(
                             this@TaskActivity,
                             getString(R.string.network_error),
                             R.color.error_color,
                             0
                         )
-                        //Log.i("TAG", "observeData: ${it.message}")
                     }
 
                     Status.EMPTY -> {
@@ -1104,6 +1131,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     private fun setTaskStatusACT(taskResponse: TaskResponse, isUpdateEnable: Boolean) {
         if (taskStatus.isNotEmpty()) taskStatus.clear()
         taskStatus.addAll(taskResponse.taskStatus)
+        Log.d("TASK_DEBUG", "setTaskStatusACT → list size=${taskStatus.size} | ids=${taskStatus.map { it.id }}")
         // set into adapter
         val taskStatusAdapter =
             ArrayAdapter(this@TaskActivity, R.layout.item_sp_option, taskStatus.map { it.name })
@@ -1111,12 +1139,20 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         // check if its updated id exist
         if (isUpdateEnable) {
             if (taskResponse.selected.isNotEmpty()) {
+                val selectedId = taskResponse.selected[0].id
                 val index =
-                    taskStatus.indexOf(taskStatus.find { it.id == taskResponse.selected[0].id })
+                    taskStatus.indexOf(taskStatus.find { it.id == selectedId })
                 //taskStatus.indexOf(taskStatus.find { it.id.toInt() == taskResponse.selected[0].id })
-                binding.page3.actStatus.setText(taskStatus[index].name, false)
-                // set index
-                taskVM.setIndexStatus(index)
+                Log.d("TASK_DEBUG", "setTaskStatusACT → selectedId=$selectedId | index=$index")
+                if (index >= 0) {
+                    binding.page3.actStatus.setText(taskStatus[index].name, false)
+                    // set index
+                    taskVM.setIndexStatus(index)
+                } else {
+                    Log.w("TASK_DEBUG", "setTaskStatusACT → selectedId=$selectedId NOT FOUND in list")
+                }
+            } else {
+                Log.d("TASK_DEBUG", "setTaskStatusACT → selected list is empty, skipping pre-fill")
             }
         }
     }
@@ -1126,6 +1162,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     ) {
         if (wStatus.isNotEmpty()) wStatus.clear()
         wStatus.addAll(warrantyStatusResponse.warrantyStatus)
+        Log.d("TASK_DEBUG", "setWarrantyStatusACT → list size=${wStatus.size} | ids=${wStatus.map { it.id }}")
         // set into adapter
         val wStatusAdapter =
             ArrayAdapter(this@TaskActivity, R.layout.item_sp_option, wStatus.map { it.name })
@@ -1133,14 +1170,22 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         // check if its updated id exist
         if (isUpdateEnable) {
             if (warrantyStatusResponse.selected.isNotEmpty()) {
+                val selectedId = warrantyStatusResponse.selected[0].id
                 val index =
-                    wStatus.indexOf(wStatus.find { it.id == warrantyStatusResponse.selected[0].id })
+                    wStatus.indexOf(wStatus.find { it.id == selectedId })
                 //wStatus.indexOf(wStatus.find { it.id.toInt() == warrantyStatusResponse.selected[0].id })
-                binding.page2.actWStatus.setText(wStatus[index].name, false)
-                // set index
-                taskVM.setIndexWStatus(index)
-                // set tran info
-                shTransactionContainer(index == 2)
+                Log.d("TASK_DEBUG", "setWarrantyStatusACT → selectedId=$selectedId | index=$index")
+                if (index >= 0) {
+                    binding.page2.actWStatus.setText(wStatus[index].name, false)
+                    // set index
+                    taskVM.setIndexWStatus(index)
+                    // set tran info
+                    shTransactionContainer(index == 2)
+                } else {
+                    Log.w("TASK_DEBUG", "setWarrantyStatusACT → selectedId=$selectedId NOT FOUND in list")
+                }
+            } else {
+                Log.d("TASK_DEBUG", "setWarrantyStatusACT → selected list is empty, skipping pre-fill")
             }
         }
     }
@@ -1150,6 +1195,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     ) {
         if (cTypes.isNotEmpty()) cTypes.clear()
         cTypes.addAll(complainTypeResponse.complainType)
+        Log.d("TASK_DEBUG", "setComplainTypeACT → list size=${cTypes.size} | ids=${cTypes.map { it.id }}")
         // set into adapter
         val wStatusAdapter =
             ArrayAdapter(this@TaskActivity, R.layout.item_sp_option, cTypes.map { it.name })
@@ -1157,12 +1203,20 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         // check if its updated id exist
         if (isUpdateEnable) {
             if (complainTypeResponse.selected.isNotEmpty()) {
+                val selectedId = complainTypeResponse.selected[0].id
                 val index =
-                    cTypes.indexOf(cTypes.find { it.id == complainTypeResponse.selected[0].id })
+                    cTypes.indexOf(cTypes.find { it.id == selectedId })
                 //cTypes.indexOf(cTypes.find { it.id.toInt() == complainTypeResponse.selected[0].id })
-                binding.page3.actType.setText(cTypes[index].name, false)
-                // set index
-                taskVM.setIndexCTypes(index)
+                Log.d("TASK_DEBUG", "setComplainTypeACT → selectedId=$selectedId | index=$index")
+                if (index >= 0) {
+                    binding.page3.actType.setText(cTypes[index].name, false)
+                    // set index
+                    taskVM.setIndexCTypes(index)
+                } else {
+                    Log.w("TASK_DEBUG", "setComplainTypeACT → selectedId=$selectedId NOT FOUND in list")
+                }
+            } else {
+                Log.d("TASK_DEBUG", "setComplainTypeACT → selected list is empty, skipping pre-fill")
             }
         }
     }
@@ -1238,6 +1292,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     }
 
     private fun setUDataList(it: ScanDataResponse) {
+        Log.d("TASK_DEBUG", "setUDataList → brandName size=${it.brandName?.size} | className size=${it.className?.size} | productName size=${it.productName?.size} | modelCode size=${it.modelCode?.size}")
         taskVM.isDataExist(true)
         setupSpinner(
             it.brandName.map { it1 -> it1.name }, binding.page1.spValueBrandName
@@ -1267,6 +1322,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             problems.clear()
         }
         problems.addAll(uProblemResponse.problems)
+        Log.d("TASK_DEBUG", "setProblems → list size=${problems.size} | ids=${problems.map { it.id }}")
         // set into adapter
         binding.page2.actActual.setAdapter(
             ArrayAdapter(this@TaskActivity,
@@ -1276,12 +1332,20 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         // check if its updated id exist
         if (isUpdateEnable) {
             if (uProblemResponse.selected.isNotEmpty()) {
+                val selectedId = uProblemResponse.selected[0].id
                 val index =
-                    problems.indexOf(problems.find { it.id == uProblemResponse.selected[0].id })
+                    problems.indexOf(problems.find { it.id == selectedId })
                 //problems.indexOf(problems.find { it.id.toInt() == uProblemResponse.selected[0].id })
-                binding.page2.actActual.setText(problems[index].name, false)
-                // set index
-                taskVM.setIndexProblem(index)
+                Log.d("TASK_DEBUG", "setProblems → selectedId=$selectedId | index=$index")
+                if (index >= 0) {
+                    binding.page2.actActual.setText(problems[index].name, false)
+                    // set index
+                    taskVM.setIndexProblem(index)
+                } else {
+                    Log.w("TASK_DEBUG", "setProblems → selectedId=$selectedId NOT FOUND in list")
+                }
+            } else {
+                Log.d("TASK_DEBUG", "setProblems → selected list is empty, skipping pre-fill")
             }
         }
     }
@@ -1290,10 +1354,13 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
         if (subProblems.isNotEmpty()) {
             subProblems.clear()
         }
-        subProblems.addAll(uSubProblemResponse.subProblems)
+        Log.d("TASK_DEBUG", "setSubProblems → subProblems=${uSubProblemResponse.subProblems?.size} | selected=${uSubProblemResponse.selected?.size}")
+        if (!uSubProblemResponse.subProblems.isNullOrEmpty()) {
+            subProblems.addAll(uSubProblemResponse.subProblems)
+        }
         // check if its updated id exist
         if (isUpdateEnable) {
-            if (uSubProblemResponse.selected.isNotEmpty()) {
+            if (!uSubProblemResponse.selected.isNullOrEmpty()) {
                 for (i in uSubProblemResponse.selected) {
                     for (j in subProblems) {
                         if (i.id.lowercase().trim() == j.name.lowercase()
@@ -1790,8 +1857,7 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
     /**
      * SETUP DATA*/
     private fun setupFeedbackData(): FeedbackData {
-        Log.d("DEBUG_PENDING", "=== setupFeedbackData === ticketId=$ticketId, complainStatusId=${taskStatus[taskVM.selectedIndexStatus.value!!].id}, statusName=${taskStatus[taskVM.selectedIndexStatus.value!!].name}, isUpdate=${taskVM.isInUpdateState.value}")
-        return FeedbackData(
+        val data = FeedbackData(
             ticketId!!,
             customerName!!,
             customerMobileNo!!,
@@ -1821,6 +1887,9 @@ class TaskActivity : AppCompatActivity(), View.OnClickListener, AssistantAdapter
             binding.page2.edtAmount.text.toString(),
             binding.page2.edtId.text.toString(),
         )
+        Log.d("TASK_DEBUG", "setupFeedbackData → feedbackId=${data.feedbackId} | ticketId=${data.ticketId} | mainProblemId=${data.mainProblemId} | warrantyStatusId=${data.warrantyStatusId} | complainStatusId=${data.complainStatusId} | complainTypeId=${data.complainTypeId} | brandName=${data.brandName} | groupName=${data.groupName} | productName=${data.productName} | productCode=${data.productCode} | salesDate=${data.salesDate}")
+        Log.d("DEBUG_PENDING", "=== setupFeedbackData === ticketId=${data.ticketId}, complainStatusId=${data.complainStatusId}, isUpdate=${taskVM.isInUpdateState.value}")
+        return data
     }
 
     /**

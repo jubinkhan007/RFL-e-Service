@@ -244,9 +244,11 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
                         shShimmer(false)
                         if (it.data != null) {
                             Log.d("DEBUG_PENDING", "=== API SUCCESS === total items returned: ${it.data!!.list.size}")
+                            Log.d("TASK_DEBUG", "AssignedActivity list reloaded → ${it.data!!.list.size} items | ticket 12795352 still present=${it.data!!.list.any { t -> t.ticketID == "12795352" }}")
                             // Log each item's statusId and sendFeedback
                             for ((index, item) in it.data!!.list.withIndex()) {
                                 Log.d("DEBUG_PENDING", "  item[$index] ticketID=${item.ticketID}, statusId=${item.statusId}, sendFeedback=${item.sendFeedback}, statusName=${item.statusName}")
+                                if (item.ticketID == "12795352") Log.d("TASK_DEBUG", "  ticket 12795352 → statusId=${item.statusId} | statusName=${item.statusName} | sendFeedback=${item.sendFeedback}")
                             }
                             showErrorContainer(
                                 cl = binding.error.clEmptyView,
@@ -460,6 +462,7 @@ class AssignedActivity : AppCompatActivity(), AssignedItemClick,
         super.onResume()
         val shouldReload = sp.getBooleanData(SP_IS_RL_ASSIGNED_ACT)
         Log.d("DEBUG_PENDING", "=== onResume === shouldReload=$shouldReload, statusId=$statusId, isSendFeedBack=$isSendFeedBack, orgCode=$orgCode")
+        Log.d("TASK_DEBUG", "AssignedActivity.onResume → shouldReload=$shouldReload | statusId=$statusId | isSendFeedBack=$isSendFeedBack")
         if (shouldReload) {
             loadData()
             sp.saveBooleanValue(SP_IS_RL_ASSIGNED_ACT, false)
